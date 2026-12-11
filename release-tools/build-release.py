@@ -1,6 +1,7 @@
 """Build the deployable site from the editable Chinese and English source."""
 import re
 import shutil
+import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -10,6 +11,9 @@ from lxml import html
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / 'release-tools'
 SOURCE = ROOT / 'source' / 'dist'
+sys.path.insert(0, str(SOURCE.parent / 'scripts'))
+from build_seo import SiteSeo
+
 REMOVED = {'dashboard.js', 'workspace-demo.js', 'workspace-demo.css',
            'workspace-orders.js', 'workspace-usage.js', 'workspace-affiliate.js',
            'workspace-recharge.js', 'workspace-service.js', 'recovery-preview.js', 'registration-preview.js',
@@ -67,7 +71,7 @@ def purchase_script(content):
     return content.replace(' restorePromo();\n render();\n})();', ' restorePromo();\n render();\n loadCurrentCatalog();\n})();')
 
 
-def rewrite_page(path, target):
+def rewrite_page(path, target, seo):
     relative = path.relative_to(target)
     en = relative.parts[0] == 'en'
     stem = path.stem
@@ -185,7 +189,8 @@ def rewrite_page(path, target):
         for n in ids('auth-email','auth-password'):
             n.attrib.pop('name',None)
         ids('auth-password')[0].set('placeholder',t('请输入密码','Enter password'))
-        set_disabled(ids('auth-email','auth-password','password-toggle','remember-email','login-submit','google-signin'))
+        set_disabled(ids('auth-email','auth-password','password-toggle','remember-email','login-submit'))
+        set_disabled(main.xpath('.//button[@data-signin-provider]'))
         for n in main.xpath('.//noscript'):
             set_text(n,js_required)
 
@@ -196,6 +201,8 @@ def rewrite_page(path, target):
 
     is_workspace = stem == 'dashboard' or 'dashboard' in relative.parts
     if is_workspace:
+        write('ai-proxy-ip-count',t('暂不可用','Unavailable'))
+        remove(ids('ai-proxy-ip-preview'))
         remove(class_nodes('workspace-original'))
         for n in document.xpath('//header//*[normalize-space(text())="预览工作区" or normalize-space(text())="Preview workspace"]'):
             n.text = t('账户','Account')
@@ -444,20 +451,40 @@ def rewrite_page(path, target):
             payment = payment.replace(f'[[{token}]]', t(zh,english))
         main.append(html.fragment_fromstring(payment))
         body.append(html.Element('script',src='/payment-status.js'))
+    seo.rewrite_release_links(document, relative)
+    # An explicit English home link must bypass the EdgeOne location redirect.
+    for link in document.xpath('//a[@href="/"]'):
+        link.set('href', '/?lang=en')
+    seo.update_head(document.find('head'), relative, production=True)
     rendered = html.tostring(document,encoding='unicode',method='html',doctype='<!doctype html>')
     rendered = re.sub(r'<span data-rr-svg="(\d+)"></span>',lambda m:svgs[int(m[1])],rendered)
     path.write_text(rendered,encoding='utf-8')
 
 
 def build():
+    seo = SiteSeo(SOURCE.parent)
     with tempfile.TemporaryDirectory(prefix='release-',dir=ROOT) as workspace:
         target = Path(workspace) / 'dist'
         shutil.copytree(SOURCE,target)
+        public_pages = []
         for path in sorted(target.rglob('*.html')):
             if path.name in PREVIEW_PAGES:
                 path.unlink()
             else:
-                rewrite_page(path,target)
+                rewrite_page(path,target,seo)
+                destination = target / seo.published_file(path.relative_to(target))
+                if destination != path:
+                    public_pages.append((path,destination))
+        # Stage both language trees before moving English documents into the old Chinese paths.
+        staged = Path(workspace) / 'public-pages'
+        for path, _ in public_pages:
+            temporary = staged / path.relative_to(target)
+            temporary.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(temporary)
+        for path, destination in public_pages:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            (staged / path.relative_to(target)).rename(destination)
+        seo.write_sitemaps(target)
         for asset in ('redrock-backend.js','release-runtime.js','release.css','payment-status.js','payment-status.css'):
             shutil.copyfile(TOOLS/asset,target/asset)
         for new in (target,target/'en'):

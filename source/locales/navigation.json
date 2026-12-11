@@ -12,6 +12,8 @@
   "机房网络出口，用于常规自动化任务。": "Datacenter exits for routine automation tasks.",
   "面向直播任务的地区连接配置。": "Regional connection plans for live streaming.",
   "按带宽与时长规划代理访问。": "Plan proxy access by bandwidth and duration.",
+  "AI 专线": "AI Dedicated Line",
+  "面向 AI 应用与模型 API 的网络接入。": "Network access for AI applications and model APIs.",
   "展开产品菜单": "Open product menu",
   "$0.50/GB 起": "From $0.50/GB",
   "可用地区以套餐为准": "Locations depend on the plan",

@@ -14,6 +14,8 @@
 | `sendRecoveryCode` | `{email, challengeId, captcha}` | `{ok: true, retryAfterSeconds?}`，邮箱验证码请求已受理 |
 | `resetPassword` | `{email, code, newPassword}` | `{ok: true}`，密码已重置 |
 | `startGoogleLogin` | `{}` | `{redirect}` 服务端生成的登录地址 |
+| `startGitHubLogin` | `{}` | `{redirect}` GitHub 登录开始地址或服务端生成的授权地址 |
+| `startDiscordLogin` | `{}` | `{redirect}` Discord 登录开始地址或服务端生成的授权地址 |
 | `loadStartingPrices` | `{}` | `{prices}`，产品 ID 对应当地语言的最低单位起价文本 |
 | `loadPurchaseCatalog` | `{}` | `{products}`，结构见下文 |
 | `quotePurchase` | `{productId, planId, quantity, promoCode}` | `{quoteId, totalCents, discountCents}`，服务端校验库存与优惠码，金额以分为单位 |
@@ -24,6 +26,8 @@
 | `loadUsage` | `{productId, days}` | `{rows: [{date, gb}]}`，代理生成页的每日流量 |
 | `loadUnlimitedKeys` | `{}` | `{keys: [{id, label, status?, purchasedAt?}]}`，不限量已购买列表与密钥筛选 |
 | `loadUnlimitedUsage` | `{keyId, range}` | 总流量、上传与下载、带宽、连接数和趋势序列 |
+| `loadAiProxyIpCount` | `{}` | `{count}` 当前登录账号可用的 AI 专线 IP 数量，非负安全整数 |
+| `loadAiProxyResources` | `{}` | `{resources: [{id, label}]}` 当前登录账号可用的 AI 专线资源，ID 和显示名称为字符串 |
 | `requestService` | `{productId, mode, fields}` | `{connection, details}`，`details` 为 `[{label,value}]` |
 | `mountPage` | 单个参数 `{path, language, main, tools}` | 完成相应页面的加载与渲染 |
 
@@ -34,6 +38,14 @@
 注册使用 `getRegistrationCaptcha`、`sendRegistrationCode` 和 `registerAccount`。注册与密码找回应各自绑定验证码用途。注册网址的 `invitecode` 参数可预填邀请码，服务端需要验证邀请码与条款同意状态。成功响应可以提供 `redirect`；省略时页面会显示创建成功与返回登录入口。注册页的条款和隐私链接使用正式站的 `/terms` 和 `/privacy`。
 
 密码找回使用 `getRecoveryCaptcha`、`sendRecoveryCode` 和 `resetPassword`。两种流程的图形挑战 `imageUrl` 可以是同源 URL，或 PNG、JPEG、GIF、WebP 的 Base64 图片，数据 URL 总长度上限为 1.4 MB。请在服务端生成验证码，配置有效期、单次使用与速率限制，并将挑战 ID 与请求绑定。前端按原站的六位邮件验证码与至少六字符密码规则校验，服务端仍需验证。成功受理邮件请求后，前端至少等待 60 秒才开放重发。响应应避免暴露邮箱是否注册。密码重置成功后，用户通过「返回登录」用新密码登录。邮箱验证码和密码只传给你配置的接口。
+
+### GitHub 与 Discord 登录
+
+两个入口分别由 `startGitHubLogin` 和 `startDiscordLogin` 启用。每个方法接收空对象和通用页面上下文，返回 `{redirect}`。优先返回现有账号后端的同源登录开始地址，由该路由建立授权事务并跳转。若直接返回服务端准备的第三方授权地址，请把对应的 HTTPS 源（`https://github.com` 或 `https://discord.com`）加入 `allowedRedirectOrigins`。缺少对应方法时按钮保持停用，邮箱和 Google 登录独立工作。
+
+在 GitHub OAuth Apps 和 Discord Developer Portal 分别注册应用，填入与正式账号服务一致的完整回调 URL。如果后端采用同域名路由，可以使用 `https://redrock-ip.com/auth/github/callback` 和 `https://redrock-ip.com/auth/discord/callback` 作为实现路径。两个应用的 Client Secret 仅通过服务端配置注入。预览域名若要实际授权，应使用单独的测试应用与账号环境。
+
+服务端生成与浏览器、提供方及登录语言绑定的短期一次性 `state`，在回调处消费并校验。使用提供方支持的 PKCE，服务端交换授权码并按提供方的稳定用户 ID 查找已绑定的 REDROCK 账户。现有账号的绑定应由已登录的账户本人确认。服务端按站点现有规则处理未绑定身份，建立原有控制台会话，并按发起时的语言返回 `/dashboard` 或 `/en/dashboard`。取消、过期和失败时返回对应语言的登录页。登录授权范围只申请所需身份权限，GitHub 无需仓库权限，Discord 无需服务器或机器人权限。 [GitHub OAuth 文档](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) · [Discord OAuth2 文档](https://docs.discord.com/developers/topics/oauth2)
 
 ## 产品目录和订单
 
@@ -82,6 +94,10 @@ plans[]    → { id, label, quantity, duration, areaKey, area,
 流量字段使用字节，请求字段使用次数，均返回非负整数。前端根据成功次数和请求数计算成功率。无数据的已授权区间可返回零值汇总和空数组。鉴权失败或查询失败应抛出异常。请在服务端验证日期、产品与账号权限，目标主机只返回当前账号可查看的记录。
 
 ## 账户数据挂载
+
+进入控制台的「AI 专线代理」页时，前端调用 `loadAiProxyIpCount` 和 `loadAiProxyResources`。服务端依据现有会话统计可用 IP 数量并返回该账号可查看的资源。只有确认没有可用 IP 时返回 `{count: 0}`。缺少数量接口或查询失败时，数量显示「暂不可用」。没有可用资源时返回空数组，连接详情按钮保持停用。
+
+选择 AI 专线资源后，由现有 `requestService` 接收 `{productId: 'ai', mode: 'resources', fields: {resource, region, protocol}}`。其中 `resource` 是资源列表返回的 ID。服务端须验证资源属于当前账号，并返回连接格式和相关信息。资源列表只提供 ID 和显示名称。
 
 用 `mountPage` 读取当前登录用户的数据。通过 `main.querySelector()` 获取下列节点，并在返回真实结果后更新内容。静态账务页面的滤镜、分页和导出控件默认停用，按实际接口为控件绑定事件再启用。数据不可用时可保留页面的状态文字。用 `tools.status(main.querySelector('#release-status'), '')` 可清除已经恢复的状态提示。
 

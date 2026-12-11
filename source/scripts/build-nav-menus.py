@@ -9,6 +9,7 @@ parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent
 ROOT = parser.parse_args().root.resolve()
 DIST = ROOT / 'dist'
 products = json.loads((ROOT / 'catalog-products.json').read_text())
+product_pages = json.loads((ROOT / 'data/product-pages.json').read_text())
 evidence = json.loads((ROOT / 'data/pricing-reference.json').read_text())
 checked = datetime.fromisoformat(evidence['checked_at_utc']).astimezone(ZoneInfo('Asia/Shanghai'))
 short_date = checked.strftime('%Y.%m.%d')
@@ -45,13 +46,17 @@ def link_with_menu(path, title, dropdown, active):
             f'{dropdown}</div>')
 
 
+def product_path(key):
+    return '/products/' + product_pages[key]['slug']
+
+
 def pricing_menu(active):
     cards = []
     for product in products:
         key = product['id']
         desc, desc_en = copy[key]
         price = prices[key]
-        cards.append(f'<a class="mega-product" href="pricing.html#price-{key}" data-mega-product="{key}"><span class="mega-product-top"><span class="mega-icon" aria-hidden="true">{icons[key]}</span><span class="mega-product-name">{html.escape(product["name"])}</span><b aria-hidden="true">↗</b></span><span class="mega-description">{word(desc,desc_en)}</span><span class="mega-price"><strong>{word(*starting_price(price))}</strong></span><span class="mega-condition">{word(*coverage(price))}</span></a>')
+        cards.append(f'<a class="mega-product" href="{product_path(key)}" data-mega-product="{key}"><span class="mega-product-top"><span class="mega-icon" aria-hidden="true">{icons[key]}</span><span class="mega-product-name">{html.escape(product["name"])}</span><b aria-hidden="true">↗</b></span><span class="mega-description">{word(desc,desc_en)}</span><span class="mega-price"><strong>{word(*starting_price(price))}</strong></span><span class="mega-condition">{word(*coverage(price))}</span></a>')
     label = word('展开价格菜单','Open pricing menu')
     dropdown = (
         f'<details class="nav-dropdown pricing-mega"><summary id="nav-pricing-label" aria-controls="nav-pricing-panel" aria-label="{label}"></summary>'
@@ -81,14 +86,21 @@ def menu_link(href, title, description, icon=''):
 def products_menu(active):
     groups = (
         (word('住宅线路','Residential proxies'), ('dynamic','static','static-daily','short')),
-        (word('其他网络与方案','Other networks and plans'), ('mobile','datacenter','live','unlimited')),
+        (word('其他网络与方案','Other networks and plans'), ('mobile','datacenter','live','unlimited','ai')),
     )
     by_id = {p['id']:p for p in products}
     panels = []
     for label, keys in groups:
         links = []
         for key in keys:
-            links.append(menu_link(f'products.html#{key}',html.escape(by_id[key]['name']),word(*copy[key]),icons[key]))
+            detail = product_pages[key]
+            destination = product_path(key)
+            if key == 'ai':
+                icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3m-9-6 3 3-3 3-3-3z"/></svg>'
+                links.append(menu_link(destination,word(detail['zh']['title'],detail['en']['title']),
+                                       word(detail['zh']['menu'],detail['en']['menu']),icon))
+            else:
+                links.append(menu_link(destination,html.escape(by_id[key]['name']),word(*copy[key]),icons[key]))
         panels.append(f'<div class="mega-link-group"><h2>{label}</h2>{"".join(links)}</div>')
     label = word('展开产品菜单','Open product menu')
     dropdown = (
@@ -139,16 +151,16 @@ for page in DIST.glob('*.html'):
     source=source[:start]+header+source[end:]
     if 'href="nav-menus.css"' not in source:
         source=source.replace('</head>','<link rel="stylesheet" href="nav-menus.css"></head>')
-    if 'src="nav-menus.js"' not in source:
+    if not re.search(r'\bsrc="nav-menus\.js(?:\?[^"]*)?"', source):
         source=source.replace('</body>','<script src="nav-menus.js"></script></body>')
     page.write_text(source)
 
-# Give every menu card a corresponding, readable price destination.
+# List starting prices with links to the corresponding product pages.
 rows=[]
 for product in products:
     key = product['id']
     price = prices[key]
-    rows.append('<tr id="price-'+key+'"><th scope="row"><a href="products.html#'+key+'">'+html.escape(product['name'])+' <span aria-hidden="true">↗</span></a></th><td class="reference-price">'+word(*starting_price(price))+'</td><td>'+word(*coverage(price))+'</td></tr>')
+    rows.append('<tr id="price-'+key+'"><th scope="row"><a href="'+product_path(key)+'">'+html.escape(product['name'])+' <span aria-hidden="true">↗</span></a></th><td class="reference-price">'+word(*starting_price(price))+'</td><td>'+word(*coverage(price))+'</td></tr>')
 overview='<!-- REDROCK-PRICE-OVERVIEW:START --><section class="page-shell content-section pricing-reference-section" id="all-product-pricing"><div class="section-heading"><div><div class="eyebrow">ALL 08 / STARTING PRICES</div><h2>'+word('八类产品起价','Starting prices for all eight products')+'</h2></div><p>'+word('起价已于 '+date_zh+' 核对。','Starting prices checked on '+date_en+'.')+'</p></div><div class="table-wrap"><table class="data-table pricing-reference-table"><caption class="sr-only">'+word('八类代理产品的起价与地区覆盖','Starting prices and coverage for eight proxy products')+'</caption><thead><tr><th scope="col">产品</th><th scope="col">'+word('起价','Starting price')+'</th><th scope="col">'+word('地区覆盖','Coverage')+'</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><p class="pricing-reference-note">'+word('价格会随地区、数量和使用期限变化，实际报价以原站为准。','Prices vary by location, quantity and duration. Check the original site for the current price.')+'</p></section><!-- REDROCK-PRICE-OVERVIEW:END -->'
 page=DIST/'pricing.html';source=page.read_text()
 if '<!-- REDROCK-PRICE-OVERVIEW:START -->' in source:

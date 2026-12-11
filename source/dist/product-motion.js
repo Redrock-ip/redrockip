@@ -21,7 +21,7 @@
   const progress=wrapper.querySelector('[data-carousel-progress]');
   const fill=progress?.querySelector('span');
   const count=wrapper.querySelector('[data-carousel-count]');
-  let offsets=[],widths=[],queued=false,drag=null,suppressClick=false;
+  let offsets=[],widths=[],queued=false,drag=null,suppressClick=false,wheel=null;
   cards.forEach(card=>card.classList.add('is-visible'));
   if(!track.hasAttribute('tabindex'))track.setAttribute('tabindex','0');
   if(!track.hasAttribute('role'))track.setAttribute('role','region');
@@ -29,11 +29,16 @@
   if(count){count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');}
   progress?.setAttribute('aria-hidden','true');
   const maximum=()=>Math.max(0,track.scrollWidth-track.clientWidth);
-  const position=()=>Math.max(0,Math.min(maximum(),track.scrollLeft));
+  const clamp=left=>Math.max(0,Math.min(maximum(),left));
+  const position=()=>clamp(track.scrollLeft);
   function measure(){
    const first=cards[0].offsetLeft;
    offsets=cards.map(card=>card.offsetLeft-first);
    widths=cards.map(card=>card.offsetWidth);
+   if(wheel){
+    wheel.left=position();
+    wheel.target=clamp(wheel.target);
+   }
    update();
   }
   function update(){
@@ -50,10 +55,39 @@
    queued=false;
   }
   function queue(){if(queued)return;queued=true;window.requestAnimationFrame(update);}
+  function stopWheel(){
+   if(!wheel)return;
+   window.clearTimeout(wheel.timer);
+   if(wheel.frame)window.cancelAnimationFrame(wheel.frame);
+   wheel=null;
+   track.classList.remove('is-wheel-scrolling');
+  }
   function go(left,smooth=true){
-   const target=Math.max(0,Math.min(maximum(),left));
-   track.scrollTo({left:target,behavior:smooth&&motionAllowed()?'smooth':'instant'});
+   stopWheel();
+   track.scrollTo({left:clamp(left),behavior:smooth&&motionAllowed()?'smooth':'instant'});
    queue();
+  }
+  function easeWheel(time){
+   wheel.frame=0;
+   const distance=wheel.target-wheel.left;
+   const arrived=!motionAllowed()||Math.abs(distance)<=.5;
+   if(arrived){
+    wheel.left=wheel.target;
+   }else{
+    const elapsed=Math.min(32,time-(wheel.time??time-1000/60));
+    wheel.left+=distance*(1-Math.exp(-elapsed/48));
+    wheel.time=time;
+   }
+   track.scrollTo({left:wheel.left,behavior:'instant'});
+   queue();
+   if(!arrived)wheel.frame=window.requestAnimationFrame(easeWheel);
+   else if(!wheel.timer)stopWheel();
+  }
+  function scheduleWheel(){
+   if(wheel.frame)return;
+   wheel.time=undefined;
+   if(motionAllowed())wheel.frame=window.requestAnimationFrame(easeWheel);
+   else easeWheel(0);
   }
   function currentIndex(){
    const left=position();let index=0;
@@ -70,6 +104,39 @@
   previous?.addEventListener('click',()=>page(-1));
   next?.addEventListener('click',()=>page(1));
   track.addEventListener('scroll',queue,{passive:true});
+  track.addEventListener('wheel',event=>{
+   if(!event.cancelable||event.ctrlKey||event.metaKey||event.altKey||drag)return;
+   const mode=event.deltaMode;
+   const vertical=event.deltaY;
+   if(event.shiftKey||Math.abs(vertical)<=Math.abs(event.deltaX)){
+    if(wheel)go(position(),false);
+    return;
+   }
+   const left=position(),max=maximum();
+   const target=wheel?.target??left;
+   if(vertical>0?max-Math.min(left,target)<=1:Math.max(left,target)<=1)return;
+
+   let distance=vertical;
+   if(mode===WheelEvent.DOM_DELTA_LINE)distance*=16;
+   else if(mode===WheelEvent.DOM_DELTA_PAGE)distance*=track.clientWidth;
+   event.preventDefault();
+   if(!wheel){
+    wheel={left,target:left,frame:0,timer:0};
+    track.classList.add('is-wheel-scrolling');
+    track.scrollTo({left,behavior:'instant'});
+   }
+   wheel.target=clamp(target+distance);
+
+   window.clearTimeout(wheel.timer);
+   wheel.timer=window.setTimeout(()=>{
+    wheel.timer=0;
+    // Continue from the queued destination when the wheel is still catching up.
+    const stop=vertical>0?offsets.find(offset=>offset>=wheel.target-2):offsets.findLast(offset=>offset<=wheel.target+2);
+    wheel.target=clamp(stop??(vertical>0?maximum():0));
+    scheduleWheel();
+   },140);
+   scheduleWheel();
+  },{passive:false});
   track.addEventListener('keydown',event=>{
    if(event.target!==track||event.altKey||event.ctrlKey||event.metaKey)return;
    let target;
@@ -83,9 +150,10 @@
   const interactive='a,button,input,select,textarea,summary,details,[role="button"],[contenteditable]:not([contenteditable="false"])';
   track.addEventListener('pointerdown',event=>{
    suppressClick=false;
-   if(event.pointerType!=='mouse'||event.button!==0||event.target.closest?.(interactive))return;
-   go(position(),false);
-   drag={pointer:event.pointerId,x:event.clientX,y:event.clientY,left:position(),active:false};
+   if(event.pointerType!=='mouse'||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   const control=event.target.closest?.(interactive);
+   if(control&&!control.hasAttribute('data-product-card'))return;
+   drag={pointer:event.pointerId,x:event.clientX,y:event.clientY,left:0,active:false};
   });
   track.addEventListener('pointermove',event=>{
    if(!drag||event.pointerId!==drag.pointer)return;
@@ -93,7 +161,8 @@
    if(!drag.active){
     if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){drag=null;return;}
     if(Math.abs(dx)<6)return;
-    drag.active=true;track.classList.add('is-dragging');
+    drag.active=true;drag.left=position();track.classList.add('is-dragging');
+    go(drag.left,false);
     track.setPointerCapture?.(event.pointerId);
    }
    if(event.cancelable)event.preventDefault();

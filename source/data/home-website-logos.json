@@ -1,0 +1,890 @@
+[
+  {
+    "name": "Shopify",
+    "asset": "shopify.svg",
+    "width": 256,
+    "height": 292,
+    "source": "https://icon-sets.iconify.design/logos/shopify/",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Amazon",
+    "asset": "amazon.svg",
+    "width": 49,
+    "height": 10,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Amazon_shopping_smile_logo-app.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "AliExpress",
+    "asset": "aliexpress.svg",
+    "width": 384,
+    "height": 97,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/aliexpress.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "eBay",
+    "asset": "ebay.svg",
+    "width": 1000,
+    "height": 401,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Etsy",
+    "asset": "etsy.svg",
+    "width": 48,
+    "height": 24,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/89/Etsy_logo.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Google",
+    "asset": "google.svg",
+    "width": 256,
+    "height": 262,
+    "source": "https://icon-sets.iconify.design/logos/google-icon/"
+  },
+  {
+    "name": "Anthropic",
+    "asset": "anthropic.svg",
+    "width": 256,
+    "height": 176,
+    "source": "https://icon-sets.iconify.design/logos/anthropic-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Bing",
+    "asset": "bing.svg",
+    "width": 256,
+    "height": 388,
+    "source": "https://icon-sets.iconify.design/logos/bing/"
+  },
+  {
+    "name": "DuckDuckGo",
+    "asset": "duckduckgo.svg",
+    "width": 256,
+    "height": 255,
+    "source": "https://icon-sets.iconify.design/logos/duckduckgo/"
+  },
+  {
+    "name": "Yahoo",
+    "asset": "yahoo.svg",
+    "width": 512,
+    "height": 143,
+    "source": "https://icon-sets.iconify.design/logos/yahoo/"
+  },
+  {
+    "name": "Walmart",
+    "asset": "walmart.svg",
+    "width": 384,
+    "height": 97,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/walmart.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "YouTube",
+    "asset": "youtube.svg",
+    "width": 256,
+    "height": 180,
+    "source": "https://icon-sets.iconify.design/logos/youtube-icon/",
+    "category": "live-commerce"
+  },
+  {
+    "name": "Netflix",
+    "asset": "netflix.svg",
+    "width": 512,
+    "height": 138,
+    "source": "https://icon-sets.iconify.design/logos/netflix/"
+  },
+  {
+    "name": "Claude",
+    "asset": "claude.svg",
+    "width": 24,
+    "height": 24,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/claude.svg",
+    "category": "ai",
+    "front_row": true
+  },
+  {
+    "name": "Vimeo",
+    "asset": "vimeo.svg",
+    "width": 256,
+    "height": 223,
+    "source": "https://icon-sets.iconify.design/logos/vimeo-icon/"
+  },
+  {
+    "name": "Mistral AI",
+    "asset": "mistral-ai.svg",
+    "width": 256,
+    "height": 233,
+    "source": "https://icon-sets.iconify.design/logos/mistral-ai-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Instagram",
+    "asset": "instagram.svg",
+    "width": 265,
+    "height": 265,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg",
+    "category": "live-commerce"
+  },
+  {
+    "name": "TikTok Shop",
+    "asset": "tiktok-shop.svg",
+    "width": 160,
+    "height": 30,
+    "source": "https://lf16-scmcdn.oecstatic.com/obj/oec-magellan-sg/oec/seller/seller_tiktok_com/icons/tiktok-logo-black.svg",
+    "category": "live-commerce",
+    "dark_asset": "tiktok-shop-white.svg",
+    "dark_source": "https://lf16-scmcdn.oecstatic.com/obj/oec-magellan-sg/oec/seller/seller_tiktok_com/icons/tiktok-logo.svg"
+  },
+  {
+    "name": "Facebook",
+    "asset": "facebook.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/facebook/",
+    "category": "live-commerce"
+  },
+  {
+    "name": "Target",
+    "asset": "target.svg",
+    "width": 384,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/target.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Pinterest",
+    "asset": "pinterest.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/pinterest/"
+  },
+  {
+    "name": "Reddit",
+    "asset": "reddit.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/reddit-icon/"
+  },
+  {
+    "name": "Discord",
+    "asset": "discord.svg",
+    "width": 256,
+    "height": 199,
+    "source": "https://icon-sets.iconify.design/logos/discord-icon/"
+  },
+  {
+    "name": "Perplexity",
+    "asset": "perplexity.svg",
+    "width": 256,
+    "height": 298,
+    "source": "https://icon-sets.iconify.design/logos/perplexity-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Twitch",
+    "asset": "twitch.svg",
+    "width": 256,
+    "height": 268,
+    "source": "https://icon-sets.iconify.design/logos/twitch/"
+  },
+  {
+    "name": "WhatsApp",
+    "asset": "whatsapp.svg",
+    "width": 256,
+    "height": 258,
+    "source": "https://icon-sets.iconify.design/logos/whatsapp-icon/"
+  },
+  {
+    "name": "Telegram",
+    "asset": "telegram.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/telegram/"
+  },
+  {
+    "name": "Shopee",
+    "asset": "shopee.svg",
+    "width": 346,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/shopee.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "LinkedIn",
+    "asset": "linkedin.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/linkedin-icon/"
+  },
+  {
+    "name": "Spotify",
+    "asset": "spotify.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/spotify-icon/"
+  },
+  {
+    "name": "Notion",
+    "asset": "notion.svg",
+    "width": 256,
+    "height": 268,
+    "source": "https://icon-sets.iconify.design/logos/notion-icon/"
+  },
+  {
+    "name": "Cohere",
+    "asset": "cohere.svg",
+    "width": 256,
+    "height": 263,
+    "source": "https://icon-sets.iconify.design/logos/cohere-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Slack",
+    "asset": "slack.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/slack-icon/"
+  },
+  {
+    "name": "Dropbox",
+    "asset": "dropbox.svg",
+    "width": 256,
+    "height": 218,
+    "source": "https://icon-sets.iconify.design/logos/dropbox/"
+  },
+  {
+    "name": "Figma",
+    "asset": "figma.svg",
+    "width": 256,
+    "height": 384,
+    "source": "https://icon-sets.iconify.design/logos/figma/"
+  },
+  {
+    "name": "Rakuten",
+    "asset": "rakuten.svg",
+    "width": 365,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/rakuten.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "GitHub",
+    "asset": "github.svg",
+    "width": 256,
+    "height": 250,
+    "source": "https://icon-sets.iconify.design/logos/github-icon/"
+  },
+  {
+    "name": "GitLab",
+    "asset": "gitlab.svg",
+    "width": 256,
+    "height": 247,
+    "source": "https://icon-sets.iconify.design/logos/gitlab-icon/"
+  },
+  {
+    "name": "Stack Overflow",
+    "asset": "stackoverflow.svg",
+    "width": 256,
+    "height": 304,
+    "source": "https://icon-sets.iconify.design/logos/stackoverflow-icon/"
+  },
+  {
+    "name": "Hugging Face",
+    "asset": "hugging-face.svg",
+    "width": 256,
+    "height": 238,
+    "source": "https://icon-sets.iconify.design/logos/hugging-face-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "WordPress",
+    "asset": "wordpress.svg",
+    "width": 256,
+    "height": 255,
+    "source": "https://icon-sets.iconify.design/logos/wordpress-icon/"
+  },
+  {
+    "name": "Airbnb",
+    "asset": "airbnb.svg",
+    "width": 256,
+    "height": 275,
+    "source": "https://icon-sets.iconify.design/logos/airbnb-icon/"
+  },
+  {
+    "name": "X",
+    "asset": "x.svg",
+    "width": 251,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/x/"
+  },
+  {
+    "name": "Zalando",
+    "asset": "zalando.svg",
+    "width": 372,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/zalando.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Medium",
+    "asset": "medium.svg",
+    "width": 256,
+    "height": 146,
+    "source": "https://icon-sets.iconify.design/logos/medium-icon/"
+  },
+  {
+    "name": "Google Maps",
+    "asset": "google-maps.svg",
+    "width": 256,
+    "height": 367,
+    "source": "https://icon-sets.iconify.design/logos/google-maps/"
+  },
+  {
+    "name": "Google Play",
+    "asset": "google-play.svg",
+    "width": 256,
+    "height": 283,
+    "source": "https://icon-sets.iconify.design/logos/google-play-icon/"
+  },
+  {
+    "name": "DeepSeek",
+    "asset": "deepseek.svg",
+    "width": 256,
+    "height": 189,
+    "source": "https://icon-sets.iconify.design/logos/deepseek-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Cloudflare",
+    "asset": "cloudflare.svg",
+    "width": 256,
+    "height": 117,
+    "source": "https://icon-sets.iconify.design/logos/cloudflare-icon/"
+  },
+  {
+    "name": "SoundCloud",
+    "asset": "soundcloud.svg",
+    "width": 256,
+    "height": 145,
+    "source": "https://icon-sets.iconify.design/logos/soundcloud/"
+  },
+  {
+    "name": "Mastodon",
+    "asset": "mastodon.svg",
+    "width": 256,
+    "height": 274,
+    "source": "https://icon-sets.iconify.design/logos/mastodon-icon/"
+  },
+  {
+    "name": "Newegg",
+    "asset": "newegg.svg",
+    "width": 384,
+    "height": 200,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/newegg.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Product Hunt",
+    "asset": "product-hunt.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/producthunt/"
+  },
+  {
+    "name": "Google Drive",
+    "asset": "google-drive.svg",
+    "width": 256,
+    "height": 238,
+    "source": "https://icon-sets.iconify.design/logos/google-drive/"
+  },
+  {
+    "name": "Zoom",
+    "asset": "zoom.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/zoom-icon/"
+  },
+  {
+    "name": "Stability AI",
+    "asset": "stability-ai.svg",
+    "width": 256,
+    "height": 213,
+    "source": "https://icon-sets.iconify.design/logos/stability-ai-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Quora",
+    "asset": "quora.svg",
+    "width": 512,
+    "height": 142,
+    "source": "https://icon-sets.iconify.design/logos/quora/"
+  },
+  {
+    "name": "Behance",
+    "asset": "behance.svg",
+    "width": 512,
+    "height": 95,
+    "source": "https://icon-sets.iconify.design/logos/behance/"
+  },
+  {
+    "name": "Dribbble",
+    "asset": "dribbble.svg",
+    "width": 512,
+    "height": 126,
+    "source": "https://icon-sets.iconify.design/logos/dribbble/"
+  },
+  {
+    "name": "Carrefour",
+    "asset": "carrefour.svg",
+    "width": 384,
+    "height": 258,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/carrefour.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Bluesky",
+    "asset": "bluesky.svg",
+    "width": 256,
+    "height": 226,
+    "source": "https://icon-sets.iconify.design/logos/bluesky/"
+  },
+  {
+    "name": "Salesforce",
+    "asset": "salesforce.svg",
+    "width": 256,
+    "height": 180,
+    "source": "https://icon-sets.iconify.design/logos/salesforce/"
+  },
+  {
+    "name": "Google Calendar",
+    "asset": "google-calendar.svg",
+    "width": 256,
+    "height": 275,
+    "source": "https://icon-sets.iconify.design/logos/google-calendar/"
+  },
+  {
+    "name": "Midjourney",
+    "asset": "midjourney.svg",
+    "width": 256,
+    "height": 214,
+    "source": "https://icon-sets.iconify.design/logos/midjourney/",
+    "category": "ai"
+  },
+  {
+    "name": "Google Photos",
+    "asset": "google-photos.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/google-photos/"
+  },
+  {
+    "name": "Microsoft Teams",
+    "asset": "microsoft-teams.svg",
+    "width": 256,
+    "height": 239,
+    "source": "https://icon-sets.iconify.design/logos/microsoft-teams/"
+  },
+  {
+    "name": "OneDrive",
+    "asset": "onedrive.svg",
+    "width": 256,
+    "height": 165,
+    "source": "https://icon-sets.iconify.design/logos/microsoft-onedrive/"
+  },
+  {
+    "name": "Flipkart",
+    "asset": "flipkart.svg",
+    "width": 329,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/flipkart.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Steam",
+    "asset": "steam.svg",
+    "width": 256,
+    "height": 259,
+    "source": "https://icon-sets.iconify.design/logos/steam/"
+  },
+  {
+    "name": "Patreon",
+    "asset": "patreon.svg",
+    "width": 256,
+    "height": 247,
+    "source": "https://icon-sets.iconify.design/logos/patreon/"
+  },
+  {
+    "name": "Last.fm",
+    "asset": "last-fm.svg",
+    "width": 512,
+    "height": 131,
+    "source": "https://icon-sets.iconify.design/logos/lastfm/"
+  },
+  {
+    "name": "Runway",
+    "asset": "runway.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/runway-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Todoist",
+    "asset": "todoist.svg",
+    "width": 512,
+    "height": 130,
+    "source": "https://icon-sets.iconify.design/logos/todoist/"
+  },
+  {
+    "name": "Trello",
+    "asset": "trello.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/trello/"
+  },
+  {
+    "name": "Asana",
+    "asset": "asana.svg",
+    "width": 256,
+    "height": 237,
+    "source": "https://icon-sets.iconify.design/logos/asana-icon/"
+  },
+  {
+    "name": "Allegro",
+    "asset": "allegro.svg",
+    "width": 384,
+    "height": 132,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/allegro.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Miro",
+    "asset": "miro.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/miro-icon/"
+  },
+  {
+    "name": "Linear",
+    "asset": "linear.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/linear-icon/"
+  },
+  {
+    "name": "HubSpot",
+    "asset": "hubspot.svg",
+    "width": 512,
+    "height": 149,
+    "source": "https://icon-sets.iconify.design/logos/hubspot/"
+  },
+  {
+    "name": "ElevenLabs",
+    "asset": "elevenlabs.svg",
+    "width": 256,
+    "height": 416,
+    "source": "https://icon-sets.iconify.design/logos/elevenlabs-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Mailchimp",
+    "asset": "mailchimp.svg",
+    "width": 512,
+    "height": 137,
+    "source": "https://icon-sets.iconify.design/logos/mailchimp/"
+  },
+  {
+    "name": "Intercom",
+    "asset": "intercom.svg",
+    "width": 256,
+    "height": 263,
+    "source": "https://icon-sets.iconify.design/logos/intercom-icon/"
+  },
+  {
+    "name": "Zendesk",
+    "asset": "zendesk.svg",
+    "width": 256,
+    "height": 195,
+    "source": "https://icon-sets.iconify.design/logos/zendesk-icon/"
+  },
+  {
+    "name": "Vinted",
+    "asset": "vinted.svg",
+    "width": 252,
+    "height": 384,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/vinted.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Jira",
+    "asset": "jira.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/jira/"
+  },
+  {
+    "name": "Confluence",
+    "asset": "confluence.svg",
+    "width": 256,
+    "height": 246,
+    "source": "https://icon-sets.iconify.design/logos/confluence/"
+  },
+  {
+    "name": "Docker Hub",
+    "asset": "docker-hub.svg",
+    "width": 256,
+    "height": 185,
+    "source": "https://icon-sets.iconify.design/logos/docker-icon/"
+  },
+  {
+    "name": "Groq",
+    "asset": "groq.svg",
+    "width": 512,
+    "height": 146,
+    "source": "https://icon-sets.iconify.design/logos/groq/",
+    "category": "ai"
+  },
+  {
+    "name": "Y Combinator",
+    "asset": "y-combinator.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/ycombinator/"
+  },
+  {
+    "name": "DigitalOcean",
+    "asset": "digitalocean.svg",
+    "width": 256,
+    "height": 192,
+    "source": "https://icon-sets.iconify.design/logos/digital-ocean/"
+  },
+  {
+    "name": "Heroku",
+    "asset": "heroku.svg",
+    "width": 256,
+    "height": 285,
+    "source": "https://icon-sets.iconify.design/logos/heroku-icon/"
+  },
+  {
+    "name": "Cerebras",
+    "asset": "cerebras.svg",
+    "width": 256,
+    "height": 336,
+    "source": "https://icon-sets.iconify.design/logos/cerebras-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "OpenAI",
+    "asset": "openai.svg",
+    "width": 256,
+    "height": 260,
+    "source": "https://icon-sets.iconify.design/logos/openai-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Threads",
+    "asset": "threads.svg",
+    "width": 512,
+    "height": 116,
+    "source": "https://icon-sets.iconify.design/logos/threads/"
+  },
+  {
+    "name": "Zapier",
+    "asset": "zapier.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/zapier-icon/"
+  },
+  {
+    "name": "Scale AI",
+    "asset": "scale-ai.svg",
+    "width": 256,
+    "height": 254,
+    "source": "https://icon-sets.iconify.design/logos/scale-ai-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Hashnode",
+    "asset": "hashnode.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/hashnode-icon/"
+  },
+  {
+    "name": "Obsidian",
+    "asset": "obsidian.svg",
+    "width": 256,
+    "height": 332,
+    "source": "https://icon-sets.iconify.design/logos/obsidian-icon/"
+  },
+  {
+    "name": "Eventbrite",
+    "asset": "eventbrite.svg",
+    "width": 512,
+    "height": 92,
+    "source": "https://icon-sets.iconify.design/logos/eventbrite/"
+  },
+  {
+    "name": "Together AI",
+    "asset": "together-ai.svg",
+    "width": 256,
+    "height": 239,
+    "source": "https://icon-sets.iconify.design/logos/togetherai-icon/",
+    "category": "ai"
+  },
+  {
+    "name": "Element",
+    "asset": "element.svg",
+    "width": 256,
+    "height": 293,
+    "source": "https://icon-sets.iconify.design/logos/element/"
+  },
+  {
+    "name": "Mattermost",
+    "asset": "mattermost.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/mattermost-icon/"
+  },
+  {
+    "name": "Signal",
+    "asset": "signal.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/signal/"
+  },
+  {
+    "name": "Netlify",
+    "asset": "netlify.svg",
+    "width": 256,
+    "height": 226,
+    "source": "https://icon-sets.iconify.design/logos/netlify-icon/"
+  },
+  {
+    "name": "Vercel",
+    "asset": "vercel.svg",
+    "width": 256,
+    "height": 222,
+    "source": "https://icon-sets.iconify.design/logos/vercel-icon/"
+  },
+  {
+    "name": "Replit",
+    "asset": "replit.svg",
+    "width": 256,
+    "height": 351,
+    "source": "https://icon-sets.iconify.design/logos/replit-icon/"
+  },
+  {
+    "name": "Atlassian",
+    "asset": "atlassian.svg",
+    "width": 256,
+    "height": 256,
+    "source": "https://icon-sets.iconify.design/logos/atlassian/"
+  },
+  {
+    "name": "Sketch",
+    "asset": "sketch.svg",
+    "width": 256,
+    "height": 232,
+    "source": "https://icon-sets.iconify.design/logos/sketch/"
+  },
+  {
+    "name": "Supreme",
+    "asset": "supreme.svg",
+    "width": 576,
+    "height": 199,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/28/Supreme_Logo.svg",
+    "category": "streetwear",
+    "front_row": true
+  },
+  {
+    "name": "Whatnot",
+    "asset": "whatnot.svg",
+    "width": 594,
+    "height": 115,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/91/Whatnot_Logo_2025.svg",
+    "category": "live-commerce",
+    "dark_asset": "whatnot-dark.svg"
+  },
+  {
+    "name": "Kuaishou",
+    "asset": "kuaishou.svg",
+    "width": 24,
+    "height": 24,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/kuaishou.svg",
+    "category": "live-commerce"
+  },
+  {
+    "name": "Temu",
+    "asset": "temu.svg",
+    "width": 300,
+    "height": 300,
+    "source": "https://upload.wikimedia.org/wikipedia/en/5/5f/Temu_app_logo.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Mercado Libre",
+    "asset": "mercado-libre.svg",
+    "width": 332,
+    "height": 301,
+    "source": "https://upload.wikimedia.org/wikipedia/en/f/fa/Mercado_Libre_logo_%28Spanish_version%29.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "StockX",
+    "asset": "stockx.svg",
+    "width": 21,
+    "height": 24,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/stockx.svg",
+    "category": "ecommerce"
+  },
+  {
+    "name": "Nike",
+    "asset": "nike.svg",
+    "width": 24,
+    "height": 9,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/nike.svg",
+    "category": "sneakers",
+    "monochrome": true
+  },
+  {
+    "name": "adidas",
+    "asset": "adidas.svg",
+    "width": 24,
+    "height": 16,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/adidas.svg",
+    "category": "sneakers",
+    "monochrome": true
+  },
+  {
+    "name": "New Balance",
+    "asset": "newbalance.svg",
+    "width": 24,
+    "height": 12,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/newbalance.svg",
+    "category": "sneakers"
+  },
+  {
+    "name": "PUMA",
+    "asset": "puma.svg",
+    "width": 24,
+    "height": 19,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/puma.svg",
+    "category": "sneakers",
+    "monochrome": true
+  },
+  {
+    "name": "Reebok",
+    "asset": "reebok.svg",
+    "width": 24,
+    "height": 7,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@15.15.0/icons/reebok.svg",
+    "category": "sneakers",
+    "monochrome": true
+  }
+]

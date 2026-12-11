@@ -1,0 +1,174 @@
+{
+  "dynamic": {
+    "slug": "rotating-residential",
+    "related": ["static", "unlimited"],
+    "guide": "what-is-a-residential-proxy",
+    "zh": {
+      "title": "动态住宅代理",
+      "summary": "按配置轮换住宅 IP，适合需要多个网络出口的公开数据访问、价格观察和市场研究。按流量选购，可在控制台查看用量。",
+      "use": ["动态住宅代理和移动代理都可用于公开数据采集、价格观察和应用测试。", "动态住宅代理的每 GB 参考起价较低，适合预算有限的任务。更看重会话稳定性时，可优先考虑移动代理。"],
+      "faq": [["轮换和保持会话有什么区别？", "轮换适合可独立完成的请求；如果同一次操作包含多步，请先核对所选配置的会话保持规则。"], ["套餐按什么计费？", "按 GB 购买流量。选购时查看有效期、用量统计口径以及所需地区。"]]
+    },
+    "en": {
+      "title": "Rotating Residential Proxies",
+      "summary": "Rotate residential IPs for permitted public data access, price monitoring, and market research. Choose a traffic allowance and track usage in the dashboard.",
+      "use": ["Both rotating residential and mobile proxies can support permitted public data collection, price monitoring, and app testing.", "Rotating residential proxies start at a lower price per GB, which suits tighter budgets. Consider mobile proxies when session stability matters more."],
+      "faq": [["When should I rotate or keep a session?", "Rotate for independent requests. When one workflow spans several steps, check session persistence for your selected configuration first."], ["How are rotating residential plans billed?", "Traffic is purchased in GB. Check validity, usage accounting, and available locations when choosing a plan."]]
+    }
+  },
+  "static": {
+    "slug": "static-residential",
+    "related": ["dynamic", "static-daily"],
+    "guide": "what-is-a-residential-proxy",
+    "zh": {
+      "title": "静态住宅代理",
+      "summary": "使用相对固定的住宅 IP 作为网络出口，适用于需要保持连接上下文与会话连续性的工作流程。",
+      "use": ["对依赖固定住宅出口的授权业务流程，提前核对地址分配与使用周期。", "用同一分配的 IP 检查地区页面，便于比较同一网络条件下的结果。"],
+      "faq": [["静态住宅与动态住宅有什么区别？", "静态住宅以相对固定的出口为主；动态住宅按配置轮换出口。需要在多个步骤中沿用同一出口时，可先了解静态方案。"], ["有效期到期后可以继续使用同一个 IP 吗？", "以套餐所列的续费和分配规则为准。需要延续同一出口时，请先在控制台确认。"]]
+    },
+    "en": {
+      "title": "Static Residential Proxies",
+      "summary": "Use a relatively fixed residential IP for workflows that need a consistent network exit and continuity across sessions.",
+      "use": ["Check assignment and term details before using a fixed residential exit for an authorized workflow.", "Use the same assigned IP when repeating regional page checks under comparable network conditions."],
+      "faq": [["How do static and rotating residential proxies differ?", "Static residential plans use a relatively fixed exit. Rotating residential plans change exits according to their configuration."], ["Can I keep the same IP after the term ends?", "That depends on the renewal and allocation rules of the plan. Check the dashboard if you need to retain an existing exit."]]
+    }
+  },
+  "mobile": {
+    "slug": "mobile",
+    "related": ["dynamic", "datacenter"],
+    "zh": {
+      "title": "移动代理",
+      "summary": "通过移动网络访问目标服务，用于应用测试、移动网页检查以及不同网络环境下的展示核验。",
+      "use": ["移动端测试时按照地区与网络环境分组记录页面表现。", "将网络出口作为测试变量，配合测试设备检查应用和网页流程。"],
+      "faq": [["移动代理可以替代真机测试吗？", "移动代理提供移动网络出口。系统、浏览器和设备差异仍需用对应设备或合适的测试环境验证。"], ["可以指定运营商吗？", "可选地区、运营商与网络类型以当前套餐和接入配置为准。若测试有明确要求，请在购买前确认。"]]
+    },
+    "en": {
+      "title": "Mobile Proxies",
+      "summary": "Connect through a mobile network exit for app testing, mobile website checks, and display verification across network conditions.",
+      "use": ["Group mobile page checks by location and network environment so your results can be compared.", "Use the network exit as one test variable alongside your actual devices and browser profiles."],
+      "faq": [["Can mobile proxies replace real-device testing?", "A mobile proxy supplies a mobile network exit. Verify operating system, browser, and device behavior in a suitable device environment."], ["Can I pick a mobile carrier?", "Available locations, carriers, and network types depend on the current plan. Confirm any required carrier before buying."]]
+    }
+  },
+  "datacenter": {
+    "slug": "datacenter",
+    "related": ["static", "unlimited"],
+    "zh": {
+      "title": "数据中心代理",
+      "summary": "使用数据中心网络出口，适用于对住宅或移动网络无特殊要求的系统联调、授权自动化及常规数据访问。",
+      "use": ["在系统联调中测试 HTTP 客户端、认证配置及目标服务的连接规则。", "对可使用机房出口的重复任务，按需要的 IP 数量和使用周期安排配置。"],
+      "faq": [["什么时候适合选数据中心代理？", "当业务不要求住宅或移动网络环境，并且目标服务允许所选连接方式时，可以优先评估数据中心方案。"], ["怎样确认可用性？", "先核对协议和认证格式，再在自己的授权场景中测试。目标服务的访问表现取决于实际环境。"]]
+    },
+    "en": {
+      "title": "Datacenter Proxies",
+      "summary": "Use a datacenter network exit for integration tests, authorized automation, and routine data access when a residential or mobile connection is unnecessary.",
+      "use": ["Check client configuration, authentication, and destination access rules during system integration.", "Plan the number of IPs and the billing term for repeat work that can use a datacenter exit."],
+      "faq": [["When should I choose a datacenter proxy?", "Evaluate a datacenter plan when a residential or mobile network is unnecessary and the target service permits that connection type."], ["How can I check whether it works for my task?", "Verify protocol and authentication settings, then test in your authorized workflow. Results depend on the actual target service and environment."]]
+    }
+  },
+  "static-daily": {
+    "slug": "daily-residential",
+    "related": ["static", "short"],
+    "zh": {
+      "title": "静态住宅日租代理",
+      "summary": "按任务日期安排固定住宅 IP，适合有明确结束时间的页面核验、联调与短周期测试。",
+      "use": ["为按日排期的测试选择地区和 IP 数量，并提前核对到期时间。", "将任务完成时间安排在套餐有效期内，有延长需求时先确认续用规则。"],
+      "faq": [["日租和短效住宅有什么区别？", "日租按 IP 和日租有效期安排固定住宅出口；短效住宅按 IP 数量额度生成连接，具体到期时间以生成记录为准。"], ["怎样确定到期时间？", "查看所选套餐的有效期和控制台中的实际记录，避免把购买时间或自然日直接当成到期时间。"]]
+    },
+    "en": {
+      "title": "Daily Residential Proxies",
+      "summary": "Choose fixed residential IPs on a daily term for scheduled page checks, integrations, and tests with a clear end date.",
+      "use": ["Choose the location and IP count for a day-based test, then confirm the plan expiration before starting.", "Finish work within the active term and confirm renewal terms if the schedule may extend."],
+      "faq": [["How do daily and short-term residential plans differ?", "Daily plans provide fixed residential exits on a daily term. Short-term residential plans generate connections from an IP allowance, with expiration shown in their records."], ["Where do I find the expiry time?", "Check the selected term and the actual expiry record in the dashboard before scheduling your work."]]
+    }
+  },
+  "live": {
+    "slug": "live-connection",
+    "related": ["static", "static-daily"],
+    "zh": {
+      "title": "直播专线代理",
+      "summary": "为直播工作流程选择地区与使用期限合适的代理 IP，便于在开播前确认网络出口和应用配置。",
+      "use": ["用实际推流客户端完成一轮授权测试，记录网络出口与连接表现。", "按直播排期预留调试时间，确认 IP 有效期覆盖准备和正式使用时段。"],
+      "faq": [["直播前应该核对什么？", "确认目标平台允许的连接方式，并测试目标地区、客户端和实际推流配置。"], ["可以承诺某个平台的推流速度吗？", "实际速度依赖本地网络、客户端、平台和所选配置。请使用自己的工作环境测试后再选购。"]]
+    },
+    "en": {
+      "title": "Live Streaming Proxies",
+      "summary": "Choose a regional proxy IP and service term for a live streaming workflow, then verify the network exit and client before going live.",
+      "use": ["Test the streaming client in an authorized session and record the network exit and connection behavior.", "Schedule setup and checks before the event, and choose a term that covers both testing and the live session."],
+      "faq": [["What should I check before streaming?", "Confirm the platform permits your connection method, then test with the actual client, region, and stream settings."], ["Is a particular streaming speed guaranteed?", "Observed speed depends on your network, client, destination platform, and selected configuration. Test in your own setup before choosing a plan."]]
+    }
+  },
+  "unlimited": {
+    "slug": "bandwidth",
+    "related": ["dynamic", "datacenter"],
+    "zh": {
+      "title": "动态不限量代理 · 带宽套餐",
+      "summary": "按带宽档位和使用时长选择动态不限量代理，通过控制台的 Unlimited KEY 管理连接，并查看带宽与连接趋势。",
+      "use": ["先估算业务高峰所需带宽，再选择对应档位和覆盖任务的使用期限。", "将带宽和连接趋势与业务运行时段对照，判断是否需要更换配置。"],
+      "faq": [["带宽与流量有什么区别？", "带宽用 Mbps 表示传输速率，流量用 GB 等单位表示累计传输量。动态不限量套餐按所选带宽和使用期限计费，适用范围以套餐为准。"], ["如何选带宽档位？", "用预估并发和实际传输表现判断所需带宽，再在购买页对比对应的使用期限和总价。"]]
+    },
+    "en": {
+      "title": "Unlimited Proxy Bandwidth Plans",
+      "summary": "Choose a bandwidth tier and service term for unlimited proxy access. Use an Unlimited Key to manage your setup and view bandwidth and connection trends.",
+      "use": ["Estimate peak bandwidth before choosing a tier and term that cover your workload.", "Compare bandwidth and connection trends with your task schedule to decide if the configuration needs changing."],
+      "faq": [["What is the difference between bandwidth and traffic?", "Bandwidth measures transfer rate in Mbps. Traffic measures transferred data in units such as GB. Unlimited plans charge by bandwidth tier and term, subject to the selected plan."], ["How do I choose a bandwidth tier?", "Estimate expected concurrency and measure actual transfer behavior, then compare terms and totals in the purchase interface."]]
+    }
+  },
+  "ai": {
+    "slug": "ai-dedicated-line",
+    "consultation": true,
+    "starting_price": "$11.25/IP",
+    "related": ["datacenter", "static"],
+    "zh": {
+      "title": "AI 专线",
+      "summary": "为 AI 应用、模型 API 联调与团队工作流规划网络接入。提供目标服务、部署地区和预估用量，确认可用线路与接入配置。",
+      "menu": "面向 AI 应用与模型 API 的网络接入。",
+      "use": [
+        "在开发或预发布环境验证已获授权的模型 API 请求与流式响应。",
+        "为团队 AI 工作台和内部自动化流程评估连接方式、并发和请求量。"
+      ],
+      "checks": [
+        "说明目标服务、部署地区与使用环境。",
+        "估算请求量与峰值并发，说明是否需要流式响应。",
+        "确认接入配置后，用实际客户端验证连通性、响应时间和超时行为。"
+      ],
+      "faq": [
+        ["如何确认目标 AI 服务能否接入？", "提供具体服务名称、部署地区和使用方式，由团队核对可用线路与接入条件。模型账户及 API 授权由对应服务提供。"],
+        ["如何获取报价？", "提交预计用量、峰值并发、所需地区和使用周期。具体报价以团队确认的配置为准。"]
+      ]
+    },
+    "en": {
+      "title": "AI Dedicated Line",
+      "summary": "Plan network access for AI applications, model API integration, and team workflows. Share your target service, deployment region, and expected usage to confirm available routes and connection settings.",
+      "menu": "Network access for AI applications and model APIs.",
+      "use": [
+        "Validate authorized model API requests and streaming responses in development or staging.",
+        "Assess connection requirements, concurrency, and request volume for AI workspaces and internal automation."
+      ],
+      "checks": [
+        "Identify the target service, deployment region, and operating environment.",
+        "Estimate request volume and peak concurrency, and specify whether the workload uses streaming responses.",
+        "Test connectivity, response times, and timeout behavior with your actual client once the configuration is confirmed."
+      ],
+      "faq": [
+        ["How do I check whether my AI service can connect?", "Share the service, deployment region, and use case so the team can confirm available routes and connection requirements. The relevant service provides model accounts and API authorization."],
+        ["How do I request a quote?", "Share the estimated usage, peak concurrency, required regions, and expected service term. The quote depends on the confirmed configuration."]
+      ]
+    }
+  },
+  "short": {
+    "slug": "short-term-residential",
+    "related": ["static-daily", "dynamic"],
+    "zh": {
+      "title": "短效住宅代理",
+      "summary": "按 IP 数量额度生成短效住宅连接。连接自生成起最长有效 24 小时，期间可能随时失效。",
+      "use": ["按批次准备所需 IP 数量，生成后记录地址与有效期。", "让每批任务的执行窗口匹配连接有效期，便于管理后续用量。"],
+      "faq": [["短效住宅按 GB 计费吗？", "选购时按 IP 数量额度查看。生成规则、实际期限与可用地区以套餐为准。"], ["到哪里查看生成连接的期限？", "在控制台查看生成记录和实际到期信息。需要固定较长使用周期时，可对比日租和静态住宅方案。"]]
+    },
+    "en": {
+      "title": "Short-Term Residential Proxies",
+      "summary": "Generate short-lived residential connections from an IP allowance. Each connection is valid for up to 24 hours from generation and may expire at any time before then.",
+      "use": ["Plan how many IPs each batch needs and record the generated connections and expiry times.", "Align each batch window with connection lifetime to make usage easier to track."],
+      "faq": [["Are short-term residential proxies priced by GB?", "Plans are listed by IP allowance. Generation, connection lifetime, and available locations depend on the selected plan."], ["Where do I check when a connection expires?", "Check the generation records in the dashboard. If you need a fixed exit for a longer window, compare daily and static residential plans."]]
+    }
+  }
+}

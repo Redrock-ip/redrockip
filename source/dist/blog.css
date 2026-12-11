@@ -1,4 +1,4 @@
-.blog-page { background: #090708; color: #f5edf0; }
+.blog-page { background: var(--paper); color: #f5edf0; }
 .blog-page [hidden] { display: none !important; }
 .blog-shell { width: min(100% - 44px, 1160px); margin-inline: auto; }
 .blog-intro { padding: clamp(40px, 7vw, 86px) 0 29px; }
@@ -31,9 +31,9 @@
 .blog-filters button, .blog-code-copy {
   min-height: 38px;
   padding: 5px 12px;
-  border: 1px solid #4a3240;
+  border: 1px solid var(--control-line);
   border-radius: 5px;
-  background: #191217;
+  background: var(--surface);
   color: #ead6df;
   font-size: 13px;
 }
@@ -46,14 +46,14 @@
   display: flex;
   border: 1px solid #382630;
   border-radius: 9px;
-  background: #150f13;
+  background: var(--surface);
   overflow: hidden;
   transition: border-color .24s ease, box-shadow .24s ease;
 }
 .blog-card:hover, .blog-card:focus-within { border-color: #925065; box-shadow: 0 14px 38px #0005; }
 .blog-card-link { display: flex; flex-direction: column; width: 100%; }
 .blog-card-link:focus-visible { outline-offset: -3px; }
-.blog-cover { position: relative; display: grid; overflow: hidden; background: #0c090b; }
+.blog-cover { position: relative; display: grid; overflow: hidden; background: var(--surface); }
 .blog-cover::after {
   position: absolute;
   inset: 0;
@@ -125,7 +125,7 @@
   padding: 14px 16px;
   border: 1px solid #442e3e;
   border-radius: 6px;
-  background: #110d12;
+  background: var(--surface);
   color: #f8dce7;
   font-size: 13px;
   line-height: 1.6;

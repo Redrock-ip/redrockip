@@ -83,6 +83,9 @@
       subject: document.querySelector('#contact-subject'),
       message: document.querySelector('#contact-message')
     };
+    if (new URLSearchParams(window.location.search).get('product') === 'ai-dedicated-line') {
+      fields.product.value = 'ai-dedicated-line';
+    }
     let draftText = '';
     let draftReady = false;
 
@@ -106,13 +109,13 @@
       if (fields.subject.value.trim().length < 2) fields.subject.setCustomValidity('请填写至少 2 字的主题。');
       if (fields.message.value.trim().length < 10) fields.message.setCustomValidity('请填写至少 10 字的具体需求。');
       if (!form.reportValidity()) return;
-      const subject = `[REDROCK 咨询] ${fields.subject.value.trim()}`;
+      const subject = `[RED ROCK 咨询] ${fields.subject.value.trim()}`;
       const body = [
-        '您好，REDROCK 团队：', '',
+        '您好，RED ROCK 团队：', '',
         `称呼：${fields.name.value.trim()}`,
         `回复邮箱：${fields.email.value.trim()}`,
         `咨询类型：${fields.topic.value}`,
-        `相关产品：${fields.product.value}`,
+        `相关产品：${fields.product.selectedOptions[0]?.textContent || fields.product.value}`,
         '', '具体需求：', fields.message.value.trim()
       ].join('\n');
       document.querySelector('#contact-draft-subject').textContent = subject;

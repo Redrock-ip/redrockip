@@ -9,6 +9,8 @@ window.RedRockBackend = {
   // sendRecoveryCode: async ({email, challengeId, captcha}, context) => ({ok: true, retryAfterSeconds: 60}),
   // resetPassword: async ({email, code, newPassword}, context) => ({ok: true}),
   // startGoogleLogin: async (input, context) => ({redirect}),
+  // startGitHubLogin: async (input, context) => ({redirect}),
+  // startDiscordLogin: async (input, context) => ({redirect}),
   // loadStartingPrices: async (input, context) => ({prices: {dynamic: "$0.50/GB 起"}}),
   // loadPurchaseCatalog: async (input, context) => ({products: [...]}),
   // quotePurchase: async ({productId, planId, quantity, promoCode}, context) => ({quoteId, totalCents, discountCents}),
@@ -19,6 +21,8 @@ window.RedRockBackend = {
   // loadUsage: async ({productId, days}, context) => ({rows: []}),
   // loadUnlimitedKeys: async (input, context) => ({keys: []}),
   // loadUnlimitedUsage: async ({keyId, range}, context) => ({totalBytes, uploadBytes, downloadBytes, averageMbps, peakMbps, maxConnections, points}),
+  // loadAiProxyIpCount: async (input, context) => ({count}),
+  // loadAiProxyResources: async (input, context) => ({resources: [{id, label}]}),
   // requestService: async ({productId, mode, fields}, context) => ({details: [], connection: ''}),
   // mountPage: async (context) => { /* Load and render account data. */ }
 };

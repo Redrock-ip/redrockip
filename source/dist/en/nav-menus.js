@@ -7,6 +7,7 @@
   const actions = header.querySelector('.header-actions');
   const logo = brand.querySelector('.original-logo');
   const menus = [...nav.querySelectorAll('details.nav-dropdown')];
+  const keepHeaderVisible = document.body.dataset.page === 'products';
 
   const hoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
   const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,13 +44,14 @@
     if (!desktop()) return;
     const compact = header.hasAttribute('data-nav-compact');
     const active = menus.find(menu => state.get(menu).visualOpen);
-    const panel = active?.querySelector('.mega-panel');
+    const surfaceMenu = active || menus.find(menu => state.get(menu).closing);
+    const panel = surfaceMenu?.querySelector('.mega-panel');
     const iconWidth = logo.offsetWidth + 16;
     const sideGap = 5;
     const rowShift = compact ? (iconWidth - actions.offsetWidth) / 2 : 0;
     const column = nav.offsetLeft + rowShift;
     const width = nav.offsetWidth + (compact ? iconWidth + actions.offsetWidth + sideGap * 2 : 0);
-    const height = nav.offsetHeight + (panel ? panel.offsetHeight + 5 : 0);
+    const height = nav.offsetHeight + (panel?.offsetHeight || 0);
     const values = {
       '--nav-surface-width':Math.max(width,panel?.offsetWidth || 0),
       '--nav-surface-height':height,
@@ -94,7 +96,7 @@
     const compact = desktop() && y > (before ? 22 : 62);
     header.toggleAttribute('data-nav-compact',compact);
     if (compact !== before) queueStage();
-    if (!compact || !allowsMotion() || delta < -2 || nav.querySelector(':focus-visible')) {
+    if (keepHeaderVisible || !compact || !allowsMotion() || delta < -2 || nav.querySelector(':focus-visible')) {
       revealHeader();
     } else if (delta > 0 && y > 220) {
       descent += delta;
@@ -253,7 +255,7 @@
       if (oldPanel?.contains(document.activeElement)) {
         menu.querySelector('summary')?.focus({ preventScroll: true });
       }
-      close(other);
+      close(other, { immediate: true });
     });
   }
 

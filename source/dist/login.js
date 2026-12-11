@@ -100,8 +100,15 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus('预览验证完成。此页面未连接登录服务，请通过下方“前往原站登录”使用现有账户。');
   });
-  document.querySelector('#google-signin').addEventListener('click', () => {
-    showStatus('Google 登录请在原站完成，可使用下方“前往原站登录”链接。');
-  });
+  const providerStatus = document.querySelector('#provider-status');
+  for (const button of document.querySelectorAll('[data-signin-provider]')) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      providerStatus.textContent = button.dataset.signinProvider === 'google'
+        ? 'Google 登录请在原站完成，可使用下方“前往原站登录”链接。'
+        : '这里仅展示登录入口，正式授权需要接入账号服务。';
+      providerStatus.hidden = false;
+    });
+  }
   document.querySelector('#login-submit').disabled = false;
 })();

@@ -16,7 +16,6 @@ html[lang=en] .workspace-nav a { align-items: center; line-height: 1.45; }
 html[lang=en] .workspace-nav a>span { overflow-wrap: normal; }
 html[lang=en] .workspace-nav-group>summary { letter-spacing: .01em; }
 html[lang=en] .workspace-label { letter-spacing: .08em; }
-html[lang=en] .workspace-nav-group a { font-size: 11px; }
 html[lang=en] .workspace-user-menu summary { gap: 8px; }
 .workspace-header-right>.language-switch { display: inline-flex; }
 html[lang=en] .auth-story h1 { font-size: clamp(38px,3.7vw,58px); line-height: 1.12; }
@@ -39,7 +38,7 @@ html[lang=en] .company-faq-search::after { content: 'Search by keyword or choose
 @media(max-width:650px) {
  .footer-directory { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 22px; }
  .footer-group:last-child { grid-column: auto; }
- .language-switch { min-width: 33px; min-height: 32px; padding: 5px 7px; font-size: 10px; }
+ .language-switch { min-width: 33px; min-height: 32px; padding: 5px 7px; font-size: .75rem; }
  html[lang=en] .page-intro h1 { font-size: clamp(34px,8vw,46px); }
  html[lang=en] .hero h1 { font-size: clamp(39px,9vw,56px); }
  html[lang=en] .workspace-header-right { gap: 9px; }

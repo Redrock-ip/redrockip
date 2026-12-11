@@ -15,9 +15,15 @@ pages={
  'usage':('用量统计','workspace-records')
 }
 service_products = {item['route']: item for item in json.loads((ROOT/'catalog-products.json').read_text())}
+purchase_date = build_purchase_data(ROOT, service_products.values())
+service_products['ai-dedicated-line'] = {
+    'id': 'ai',
+    'name': 'AI 专线代理',
+    'en': 'AI DEDICATED LINE',
+    'desc': '选择已开通的 AI 专线资源，查看 IP 数量和连接信息。',
+}
 for route, product in service_products.items():
     pages[route] = (product['name'], 'workspace-service')
-purchase_date = build_purchase_data(ROOT, service_products.values())
 routes={
  '/dashboard/purchase':'/dashboard/purchase',
  '/dashboard/recharge':'/dashboard/recharge',
@@ -78,7 +84,7 @@ header=re.search(r'<header\b.*?</header>',source,re.S).group()
 footer=re.search(r'<footer\b.*?</footer>',source,re.S).group()
 motion=re.search(r'<button class="motion-control".*?</button>',source,re.S).group()
 widget=(ROOT/'contact-widget-template.html').read_text()
-widget=widget.replace('src="contact-widget.js"','src="/contact-widget.js"').replace('src="assets/','src="/assets/').replace('href="assets/','href="/assets/')
+widget=widget.replace('src="contact-widget.js', 'src="/contact-widget.js').replace('src="assets/','src="/assets/').replace('href="assets/','href="/assets/')
 aside=aside.replace('src="assets/','src="/assets/')
 
 for key,(label,style) in pages.items():
@@ -92,10 +98,11 @@ for key,(label,style) in pages.items():
         return tag
     page_aside=re.sub(r'<a\b[^>]*>',active,page_aside)
     page_header=header.replace('<strong>概览</strong>','<strong>'+label+'</strong>')
-    page_header=page_header.replace('href="https://redrock-ip.com/dashboard"','href="https://redrock-ip.com/dashboard/'+key+('?'+'tab=dynamic'if key=='purchase'else'')+'"')
+    if key != 'ai-dedicated-line':
+        page_header=page_header.replace('href="https://redrock-ip.com/dashboard"','href="https://redrock-ip.com/dashboard/'+key+('?'+'tab=dynamic'if key=='purchase'else'')+'"')
     # The localization shell is injected once by build-english.py.
     page_header=re.sub(r'<a class="language-switch".*?</a>','',page_header)
-    document='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="robots" content="noindex"><title>LABEL · REDROCK</title><meta name="description" content="REDROCK LABEL设计预览。"><link rel="icon" href="/assets/logo.jpg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dashboard.css"><link rel="stylesheet" href="/workspace-pages.css"><link rel="stylesheet" href="/STYLE.css"><link rel="stylesheet" href="/contact-widget.css"></head><body class="workspace-page workspace-extension"><a class="skip-link" href="#main">跳转到控制台内容</a>ASIDE<button class="workspace-overlay" id="workspace-overlay" type="button" aria-label="关闭导航" tabindex="-1" hidden></button><div class="workspace-shell" id="workspace-shell">HEADER<main class="workspace-main" id="main" data-workspace-page="KEY">FRAGMENT</main>FOOTER</div>MOTION<script src="/workspace-shell.js"></script><script src="/workspace-KEY.js"></script>WIDGET</body></html>'''
+    document='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="robots" content="noindex"><title>LABEL · RED ROCK</title><meta name="description" content="RED ROCK LABEL设计预览。"><link rel="icon" href="/assets/logo.jpg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dashboard.css?v=black-background"><link rel="stylesheet" href="/workspace-pages.css?v=black-background"><link rel="stylesheet" href="/STYLE.css"><link rel="stylesheet" href="/contact-widget.css?v=contact-fade"></head><body class="workspace-page workspace-extension"><a class="skip-link" href="#main">跳转到控制台内容</a>ASIDE<button class="workspace-overlay" id="workspace-overlay" type="button" aria-label="关闭导航" tabindex="-1" hidden></button><div class="workspace-shell" id="workspace-shell">HEADER<main class="workspace-main" id="main" data-workspace-page="KEY">FRAGMENT</main>FOOTER</div>MOTION<script src="/workspace-shell.js"></script><script src="/workspace-KEY.js"></script>WIDGET</body></html>'''
     content = fragment.read_text()
     if key == 'purchase':
         content = content.replace('[[PURCHASE_DATE]]', purchase_date)
@@ -103,8 +110,25 @@ for key,(label,style) in pages.items():
     if product:
         mode = {'dynamic': 'generate', 'mobile': 'generate', 'unlimited': 'bandwidth', 'short': 'batch'}.get(product['id'], 'resources')
         is_resource = mode == 'resources'
+        is_ai = product['id'] == 'ai'
+        purchase_action = ''
+        resource_summary = ''
+        if is_ai:
+            resource_summary = (
+                '\n    <dl class="service-details"><div><dt>IP 数量</dt>'
+                '<dd><strong id="ai-proxy-ip-count" role="status">2</strong> '
+                '<small id="ai-proxy-ip-preview">示例</small></dd></div></dl>'
+            )
+            content = content.split('<section class="ws-panel service-next">', 1)[0]
+        else:
+            purchase_action = (
+                f'\n  <a class="button" href="/dashboard/purchase?tab={product["id"]}&amp;demo=1">'
+                '模拟选购 <span aria-hidden="true">↗</span></a>'
+            )
+        content = content.replace('[[SERVICE_PURCHASE_ACTION]]', purchase_action)
+        content = content.replace('[[SERVICE_RESOURCE_SUMMARY]]', resource_summary)
         placeholders = {
-            'SERVICE_ID': product['id'], 'SERVICE_EYEBROW': product['en'],
+            'SERVICE_EYEBROW': product['en'],
             'SERVICE_NAME': product['name'], 'SERVICE_DESCRIPTION': product['desc'],
             'SERVICE_ACTION_TITLE': '选择示例资源' if is_resource else '设置示例配置',
             'SERVICE_ACTION': '查看示例资源' if is_resource else '生成示例配置',

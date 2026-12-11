@@ -8,12 +8,15 @@ from urllib.parse import urljoin, urlsplit
 
 from lxml import html
 
+from build_seo import SiteSeo
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
 root = parser.parse_args().root.resolve()
 dist = root / 'dist'
 posts = json.loads((root / 'data/blog-posts.json').read_text())
+seo = SiteSeo(root)
 
 
 def localized(language, chinese, english):
@@ -89,6 +92,14 @@ def article_content(post, language):
     item = post[language]
     body = html.fragment_fromstring(item['body'], create_parent='div')
     body.set('class', 'blog-prose')
+    if post['slug'] == 'what-is-a-residential-proxy':
+        rotating = localized(language, '动态住宅代理', 'rotating residential proxies')
+        static = localized(language, '静态住宅代理', 'static residential proxies')
+        first = f'<a href="{prefix}/products/rotating-residential">{rotating}</a>'
+        second = f'<a href="{prefix}/products/static-residential">{static}</a>'
+        links = localized(language, f'选购前，可以对比{first}和{second}的会话与计费方式。',
+                          f'Before choosing a plan, compare session behavior and billing for {first} and {second}.')
+        body.append(html.fragment_fromstring(f'<p>{links}</p>'))
     headings = []
     for index, node in enumerate(body.xpath('.//h2 | .//h3'), 1):
         identifier = node.get('id') or f'topic-{index}'
@@ -160,6 +171,7 @@ def write_page(relative, language, title, description, main):
     document.xpath('//head')[0].append(html.Element('link', rel='stylesheet', href='/blog.css'))
     document.xpath('//body')[0].append(html.Element('script', src='/blog.js'))
     target = base / relative
+    seo.update_head(document.find('head'), target.relative_to(dist), production=False)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html.tostring(document, encoding='unicode', doctype='<!doctype html>') + '\n')
 

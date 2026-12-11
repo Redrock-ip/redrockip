@@ -83,6 +83,9 @@
       subject: document.querySelector('#contact-subject'),
       message: document.querySelector('#contact-message')
     };
+    if (new URLSearchParams(window.location.search).get('product') === 'ai-dedicated-line') {
+      fields.product.value = 'ai-dedicated-line';
+    }
     let draftText = '';
     let draftReady = false;
 
@@ -106,13 +109,13 @@
       if (fields.subject.value.trim().length < 2) fields.subject.setCustomValidity('Enter a subject with at least 2 characters.');
       if (fields.message.value.trim().length < 10) fields.message.setCustomValidity('Enter at least 10 characters of detail.');
       if (!form.reportValidity()) return;
-      const subject = `[REDROCK Inquiry] ${fields.subject.value.trim()}`;
+      const subject = `[RED ROCK 咨询] ${fields.subject.value.trim()}`;
       const body = [
-        'Hello REDROCK team:', '',
+        '您好，RED ROCK 团队：', '',
         `Name: ${fields.name.value.trim()}`,
         `Reply email: ${fields.email.value.trim()}`,
         `Inquiry type: ${fields.topic.value}`,
-        `Related product: ${fields.product.value}`,
+        `Related product: ${fields.product.selectedOptions[0]?.textContent || fields.product.value}`,
         '', 'Details:', fields.message.value.trim()
       ].join('\n');
       document.querySelector('#contact-draft-subject').textContent = subject;

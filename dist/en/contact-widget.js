@@ -8,7 +8,9 @@
  const widgetStatus=document.querySelector('#contact-widget-status');
  const emailChannel=document.querySelector('.contact-email-channel');
  const supportEmail=emailChannel?.getAttribute('href');
- let opener=null,backdropStart=false;
+ const hoverPointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+ let opener=null,backdropStart=false,hoverCloseTimer=null;
+ const isHoverOpen=()=>dialog?.open&&dialog.dataset.contactMode==='hover';
  function setWecom(expanded){
   if(!wecomToggle||!wecomPanel)return;
   wecomToggle.setAttribute('aria-expanded',String(expanded));
@@ -17,26 +19,78 @@
   const label=wecomToggle.querySelector('[data-wecom-label]');
   if(label)label.textContent=expanded?'Hide QR code':'Show QR code';
  }
+ function prepareContact(trigger,expandWecom){
+  if(widgetStatus)widgetStatus.textContent='';
+  const product=trigger?.dataset.contactProduct;
+  if(supportEmail){
+   emailChannel.setAttribute('href', product ? supportEmail+'?subject='+encodeURIComponent('Product enquiry: '+product) : supportEmail);
+  }
+  setWecom(expandWecom);
+ }
+ function cancelHoverClose(){
+  if(hoverCloseTimer===null)return;
+  window.clearTimeout(hoverCloseTimer);
+  hoverCloseTimer=null;
+ }
+ function dismissHover(restoreFocus=false){
+  if(!isHoverOpen())return;
+  cancelHoverClose();
+  const focusInside=dialog.contains(document.activeElement);
+  dialog.removeAttribute('open');
+  launcher?.setAttribute('aria-expanded','false');
+  if(restoreFocus&&focusInside)launcher?.focus({preventScroll:true});
+ }
+ function openOnHover(event){
+  cancelHoverClose();
+  if(!hoverPointer.matches||event.pointerType!=='mouse'||dialog.open)return;
+  prepareContact(launcher,false);
+  dialog.dataset.contactMode='hover';
+  // Opening a hover panel must leave keyboard focus where it was.
+  dialog.setAttribute('open','');
+  launcher?.setAttribute('aria-expanded','true');
+ }
+ function queueHoverClose(){
+  if(!isHoverOpen())return;
+  cancelHoverClose();
+  hoverCloseTimer=window.setTimeout(()=>{
+   hoverCloseTimer=null;
+   if(launcher?.matches(':hover')||dialog.matches(':hover')||dialog.contains(document.activeElement))return;
+   dismissHover();
+  },200);
+ }
  function openContact(trigger,{expandWecom=false,focusWecom=false}={}){
   if(!dialog||typeof dialog.showModal!=='function')return false;
+  dismissHover();
   if(!dialog.open){
+   // Keep the hover placement through its fade-out, then recenter for a modal opening.
+   delete dialog.dataset.contactMode;
    opener=trigger||document.activeElement;
-   if(widgetStatus)widgetStatus.textContent='';
-   const product=trigger?.dataset.contactProduct;
-   if(supportEmail){
-    emailChannel.setAttribute('href', product ? supportEmail+'?subject='+encodeURIComponent('Product enquiry: '+product) : supportEmail);
-   }
-   setWecom(expandWecom);
+   prepareContact(trigger,expandWecom);
    dialog.showModal();
    launcher?.setAttribute('aria-expanded','true');
   }
   if(focusWecom)wecomToggle?.focus({preventScroll:true});
   return true;
  }
- function closeContact(){if(dialog?.open)dialog.close();}
+ function closeContact(){
+  if(isHoverOpen())dismissHover(true);
+  else if(dialog?.open)dialog.close();
+ }
  if(dialog){
   launcher?.setAttribute('aria-expanded',String(dialog.open));
-  launcher?.addEventListener('click',()=>openContact(launcher));
+  launcher?.addEventListener('pointerenter',openOnHover);
+  launcher?.addEventListener('pointerleave',queueHoverClose);
+  launcher?.addEventListener('click',()=>openContact(launcher,{
+   expandWecom:isHoverOpen()&&wecomToggle?.getAttribute('aria-expanded')==='true'
+  }));
+  dialog.addEventListener('pointerenter',cancelHoverClose);
+  dialog.addEventListener('pointerleave',queueHoverClose);
+  dialog.addEventListener('focusout',queueHoverClose);
+  document.addEventListener('keydown',event=>{
+   if(event.key!=='Escape'||!isHoverOpen()||event.defaultPrevented)return;
+   event.preventDefault();
+   dismissHover(true);
+  });
   closeButton?.setAttribute('aria-label','Close contact dialog');
   closeButton?.addEventListener('click',closeContact);
   wecomToggle?.addEventListener('click',()=>setWecom(wecomToggle.getAttribute('aria-expanded')!=='true'));
@@ -50,6 +104,7 @@
   });
   // Native Escape cancellation closes the modal and dispatches the same close event.
   dialog.addEventListener('close',()=>{
+   if(dialog.open)return;
    backdropStart=false;launcher?.setAttribute('aria-expanded','false');
    const target=opener;opener=null;
    if(target?.isConnected!==false&&typeof target?.focus==='function')target.focus({preventScroll:true});

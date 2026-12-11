@@ -1,0 +1,38 @@
+{
+  "": {
+    "zh": ["住宅 IP 代理、移动代理与数据中心代理", "REDROCK 提供动态住宅 IP、静态住宅 IP、移动代理和数据中心代理。比较连接方式、用量和套餐，选择适合业务的代理服务。"],
+    "en": ["Residential, Mobile & Datacenter Proxies", "Compare REDROCK rotating and static residential IPs, mobile proxies, and datacenter proxies. Choose a connection and plan for your workload."]
+  },
+  "products": {
+    "zh": ["代理产品对比：动态住宅、静态住宅与移动代理", "对比 REDROCK 八类代理产品，了解动态住宅、静态住宅、移动、数据中心等连接的适用场景、会话特点和计费方式。"],
+    "en": ["Proxy Products: Residential, Mobile & Datacenter", "Compare eight REDROCK proxy products by network, session type, and billing. Explore rotating residential, static residential, mobile, and datacenter options."]
+  },
+  "pricing": {
+    "zh": ["代理套餐价格与计费方式", "查看 REDROCK 住宅 IP、移动、数据中心及动态不限量代理的参考起价，比较按流量、IP 数量或带宽与时长的计费方式。"],
+    "en": ["Proxy Pricing & Plan Comparison", "Compare starting rates for REDROCK residential, mobile, datacenter, and unlimited proxies. Review pricing by traffic, IP count, or bandwidth and term."]
+  },
+  "faq": {
+    "zh": ["代理服务常见问题：选型、配置与计费", "查找 REDROCK 代理的常见问题，了解住宅代理选型、地区与会话设置、连接排查以及套餐和用量管理。"],
+    "en": ["Proxy FAQ: Plans, Setup & Troubleshooting", "Find answers about choosing a REDROCK proxy, setting up locations and sessions, troubleshooting connections, and managing plans and usage."]
+  },
+  "about": {
+    "zh": ["关于 REDROCK 代理服务", "了解 REDROCK 的住宅 IP、移动和数据中心代理服务，以及如何根据连接方式、会话需求和用量选择产品。"],
+    "en": ["About Our Proxy Services", "Learn about REDROCK residential IPs, mobile proxies, and datacenter proxies, and how to choose a service based on your network, session, and usage needs."]
+  },
+  "contact": {
+    "zh": ["联系 REDROCK：产品咨询与技术支持", "通过邮件、Telegram 或企业微信联系 REDROCK。咨询代理产品选型、连接配置、账户或订单问题。"],
+    "en": ["Contact & Proxy Support", "Contact REDROCK by email, Telegram, or WeCom for help with proxy plans, connection settings, accounts, and orders."]
+  },
+  "tools/proxy-checker": {
+    "zh": ["代理检测工具：检查地址、端口和认证格式", "批量检查代理地址、端口、协议和认证格式，定位接入配置中的问题。"],
+    "en": ["Proxy Checker: Host, Port & Credentials", "Validate proxy hosts, ports, protocols, and credential formatting in batches to identify setup issues before connecting."]
+  },
+  "tools/device-checker": {
+    "zh": ["静态住宅代理设备检测工具", "检查静态住宅代理的接入凭证与设备查询配置，了解查询在线设备所需的信息。"],
+    "en": ["Static Residential Proxy Device Checker", "Validate static residential proxy credentials and check the configuration required to look up connected devices."]
+  },
+  "blog": {
+    "zh": ["代理博客：使用教程与技术指南", "浏览 REDROCK 的技术教程、使用指南和经验分享，了解代理选型、连接配置与实际应用。"],
+    "en": ["Proxy Blog: Tutorials & Technical Guides", "Browse REDROCK tutorials and technical guides on choosing, configuring, and using proxies in practical workflows."]
+  }
+}

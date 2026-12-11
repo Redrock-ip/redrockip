@@ -1,0 +1,449 @@
+.product-detail-hero--animated .product-detail-backdrop { aspect-ratio: 1.59; }
+.product-scene {
+  position: absolute;
+  inset: 50% 0 auto;
+  aspect-ratio: 3 / 2;
+  transform: translateY(-50%);
+  container-type: inline-size;
+}
+
+.product-scene--rotating-residential {
+  --neighborhood-crossing: 8s;
+}
+.neighborhood-walker {
+  position: absolute;
+  inset: 73% auto auto 17%;
+  inline-size: 5.5%;
+  aspect-ratio: 26 / 31;
+  transform: translate(-50%, -90.3%);
+}
+.neighborhood-shadow {
+  position: absolute;
+  inset: 88% 12% auto;
+  block-size: 5%;
+  border-radius: 50%;
+  background: #140a0cd9;
+}
+.neighborhood-walk-frames {
+  position: absolute;
+  inset: 0;
+  --neighborhood-walk-frames: 6;
+  background: url('/assets/product-scenes/rotating-residential-walker.webp?v=pixel-mascot') 0 0 no-repeat;
+  background-size: calc(100% * var(--neighborhood-walk-frames)) 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 .13cqw #f9a0807a);
+}
+html[data-motion] .neighborhood-walker {
+  animation: neighborhood-crossing var(--neighborhood-crossing) linear infinite alternate;
+}
+html[data-motion] .neighborhood-walk-frames {
+  animation: neighborhood-steps .72s steps(var(--neighborhood-walk-frames), jump-none) infinite,
+    neighborhood-facing calc(2 * var(--neighborhood-crossing)) step-end infinite;
+}
+/* Foot positions follow the four homes' shared stone path. */
+@keyframes neighborhood-crossing {
+  0% { inset: 73% auto auto 17%; }
+  10% { inset: 75.2% auto auto 24%; }
+  22% { inset: 73% auto auto 32.6%; }
+  33% { inset: 70.45% auto auto 40.5%; }
+  43% { inset: 72.4% auto auto 47.7%; }
+  52% { inset: 74.4% auto auto 54.1%; }
+  62% { inset: 74.9% auto auto 61.3%; }
+  73% { inset: 73.2% auto auto 69.1%; }
+  83% { inset: 71.2% auto auto 76.3%; }
+  90% { inset: 71.3% auto auto 81.3%; }
+  100% { inset: 73.2% auto auto 88.5%; }
+}
+@keyframes neighborhood-steps {
+  to { background-position-x: 100%; }
+}
+@keyframes neighborhood-facing {
+  0% { transform: scaleX(1); }
+  50%, 100% { transform: scaleX(-1); }
+}
+
+.studio-screen {
+  position: absolute;
+  inset: 32.35% auto auto 48.8%;
+  inline-size: 37.35%;
+  block-size: 27.25%;
+  overflow: hidden;
+  background: #35151e url('/assets/product-scenes/live-connection-stage.webp') center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.studio-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 .95cqw #180910ba;
+}
+.studio-screen-light {
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(ellipse at 51% 41%, #f7ac865e, #d450532b 38%, transparent 67%);
+  opacity: .45;
+}
+.studio-beam {
+  position: absolute;
+  inset-block-start: 22.4%;
+  inline-size: 28%;
+  block-size: 42%;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, #ff714955, #ff3d6636 49%, transparent);
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  opacity: .4;
+}
+.studio-beam--left { inset-inline-start: 23.45%; transform: translateX(-50%) rotate(-16deg); }
+.studio-beam--right { inset-inline-start: 88.4%; transform: translateX(-50%) rotate(19deg); }
+.studio-live-host {
+  position: absolute;
+  inset: auto auto -2% 50%;
+  inline-size: 54%;
+  block-size: 94%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  background: url('/assets/product-scenes/live-connection-dancer.webp?v=live-host') center bottom / contain no-repeat;
+  image-rendering: pixelated;
+}
+html[data-motion] .studio-beam--left { animation: studio-sweep-left 6.8s ease-in-out infinite; }
+html[data-motion] .studio-beam--right { animation: studio-sweep-right 7.6s ease-in-out infinite; }
+html[data-motion] .studio-screen-light { animation: studio-screen-light 5.3s ease-in-out infinite; }
+html[data-motion] .studio-live-host {
+  animation: studio-product-demo 7.2s ease-in-out infinite;
+}
+@keyframes studio-sweep-left {
+  0%, 100% { transform: translateX(-50%) rotate(-18deg); opacity: .35; }
+  50% { transform: translateX(-50%) rotate(14deg); opacity: .8; }
+}
+@keyframes studio-sweep-right {
+  0%, 100% { transform: translateX(-50%) rotate(16deg); opacity: .45; }
+  50% { transform: translateX(-50%) rotate(-25deg); opacity: .82; }
+}
+@keyframes studio-screen-light {
+  0%, 100% { transform: translateX(-7%); opacity: .32; }
+  50% { transform: translateX(9%); opacity: .64; }
+}
+@keyframes studio-product-demo {
+  0%, 100% { transform: translateX(-50%); }
+  26%, 50% { transform: translateX(-49%) scale(1.038) rotate(1.15deg); }
+  79% { transform: translateX(-51%) rotate(-.65deg); }
+}
+
+.daily-window-sky {
+  --daily-cycle: 22s;
+  --daily-start: -2s;
+  position: absolute;
+  inset: 9.75% 3.55% 34.3% 17.65%;
+  background: linear-gradient(#21122390, #3d152568 68%, #5d1b2948);
+  /* The lower contour follows the painted ridge, leaving the houses in front. */
+  clip-path: polygon(
+    0 0, 100% 0, 100% 72%, 92% 67%, 84% 73%, 80% 71%,
+    76% 74%, 71% 72%, 65% 69%, 59% 64%, 53% 68%, 49% 68%,
+    41% 74%, 34% 70%, 29% 70%, 24% 74%, 18% 71%, 14% 68%,
+    9% 70%, 4% 67%, 0 70%
+  );
+}
+.daily-sky-daylight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#6d2639 6%, #c87567 47%, #ff905c 72%, #ff674f);
+  opacity: .47;
+}
+:is(.daily-sun, .daily-moon) {
+  position: absolute;
+  inset-inline-start: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.daily-sun {
+  inset-block-start: 49%;
+  inline-size: 5.6cqw;
+  background: linear-gradient(#ffd0a1 35%, #f5ab83 35% 64%, #eb8168 64%);
+  clip-path: polygon(
+    30% 0, 70% 0, 70% 10%, 85% 10%, 85% 22%, 93% 22%, 93% 34%, 100% 34%,
+    100% 67%, 93% 67%, 93% 80%, 83% 80%, 83% 92%, 67% 92%, 67% 100%,
+    33% 100%, 33% 92%, 17% 92%, 17% 80%, 7% 80%, 7% 67%, 0 67%,
+    0 34%, 7% 34%, 7% 22%, 15% 22%, 15% 10%, 30% 10%
+  );
+}
+.daily-moon {
+  inset-block-start: 83%;
+  inline-size: 4.5cqw;
+  background: linear-gradient(#f8d2cd 55%, #dea5b1 55%);
+  clip-path: polygon(
+    52% 0, 43% 12%, 35% 12%, 35% 24%, 28% 24%, 28% 46%,
+    35% 46%, 35% 59%, 46% 59%, 46% 67%, 59% 67%, 59% 73%,
+    81% 73%, 81% 65%, 96% 60%, 91% 77%, 84% 77%, 84% 88%,
+    69% 88%, 69% 95%, 54% 95%, 54% 100%, 35% 100%, 35% 94%,
+    22% 94%, 22% 84%, 12% 84%, 12% 70%, 4% 70%, 4% 36%,
+    12% 36%, 12% 22%, 23% 22%, 23% 11%, 37% 11%, 37% 0
+  );
+  opacity: 0;
+}
+html[data-motion] .daily-sky-daylight {
+  animation: daily-daylight var(--daily-cycle) ease-in-out var(--daily-start) infinite;
+}
+html[data-motion] :is(.daily-sun, .daily-moon) {
+  animation: daily-rise-and-set var(--daily-cycle) linear var(--daily-start) infinite;
+}
+html[data-motion] .daily-moon {
+  animation-delay: calc(var(--daily-start) - var(--daily-cycle) / 2);
+}
+@keyframes daily-rise-and-set {
+  0% { inset-block-start: 83%; opacity: 1; animation-timing-function: ease-out; }
+  23% { inset-block-start: 23%; animation-timing-function: ease-in; }
+  47% { inset-block-start: 83%; opacity: 1; }
+  48%, 100% { inset-block-start: 83%; opacity: 0; }
+}
+@keyframes daily-daylight {
+  0%, 49%, 100% { opacity: .08; }
+  10% { opacity: .43; }
+  24% { opacity: .69; }
+  37% { opacity: .49; }
+  55%, 94% { opacity: 0; }
+}
+
+.short-term-hourglass {
+  --hourglass-cycle: 13s;
+  position: absolute;
+  inset: 24% 26.8% 20.8% 41%;
+}
+:is(.hourglass-upper, .hourglass-lower) {
+  position: absolute;
+  inset-inline: 0;
+}
+.hourglass-upper {
+  inset-block: 0 51%;
+  clip-path: polygon(
+    10% 3%, 90% 3%, 95% 7%, 94% 13%, 88% 29%, 79% 44%, 68% 62%,
+    58% 78%, 52% 90%, 51% 100%, 49% 100%, 48% 92%, 42% 80%,
+    31% 63%, 20% 46%, 11% 30%, 6% 16%, 5% 8%
+  );
+}
+.hourglass-lower {
+  inset-block: 49% 0;
+  clip-path: polygon(
+    49% 0, 51% 0, 53% 9%, 58% 19%, 68% 35%, 79% 53%, 89% 72%, 94% 88%,
+    95% 95%, 89% 99%, 12% 99%, 5% 96%, 6% 90%, 12% 74%, 22% 54%,
+    33% 36%, 43% 20%, 48% 9%
+  );
+}
+:is(.hourglass-upper, .hourglass-lower)::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 .52cqw, #682e2f20 .52cqw .68cqw),
+    linear-gradient(169deg, #ffc48f, #d78162 60%, #9d4c49);
+}
+.hourglass-upper::before {
+  block-size: 65%;
+  clip-path: polygon(
+    0 0, 30% 0, 30% 5%, 40% 5%, 40% 12%, 59% 12%, 59% 5%,
+    69% 5%, 69% 0, 100% 0, 100% 100%, 0 100%
+  );
+}
+.hourglass-lower::before {
+  block-size: 17%;
+  clip-path: polygon(
+    47% 0, 53% 0, 53% 9%, 58% 9%, 58% 18%, 65% 18%, 65% 29%, 74% 29%,
+    74% 43%, 85% 43%, 85% 54%, 100% 54%, 100% 100%, 0 100%,
+    0 54%, 15% 54%, 15% 43%, 26% 43%, 26% 29%, 35% 29%, 35% 18%,
+    42% 18%, 42% 9%, 47% 9%
+  );
+}
+.hourglass-stream {
+  position: absolute;
+  inset: 48.4% auto 4% 50%;
+  inline-size: max(1px, .3cqw);
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    180deg, #ffd099 0 .27cqw, #c9755d .27cqw .53cqw, transparent .53cqw 1.1cqw
+  );
+  opacity: .85;
+}
+html[data-motion] .hourglass-upper::before {
+  animation: hourglass-drain var(--hourglass-cycle) steps(32, end) infinite;
+}
+html[data-motion] .hourglass-lower::before {
+  animation: hourglass-fill var(--hourglass-cycle) steps(32, end) infinite;
+}
+html[data-motion] .hourglass-stream {
+  animation: hourglass-grains .45s linear infinite, hourglass-stream-stop var(--hourglass-cycle) linear infinite;
+}
+@keyframes hourglass-drain {
+  0% { block-size: 65%; }
+  82%, 100% { block-size: 0; }
+}
+@keyframes hourglass-fill {
+  0% { block-size: 17%; }
+  82%, 100% { block-size: 57%; }
+}
+@keyframes hourglass-grains {
+  to { background-position-y: 1.1cqw; }
+}
+@keyframes hourglass-stream-stop {
+  0%, 79% { opacity: .85; }
+  82%, 100% { opacity: 0; }
+}
+
+:is(.mobile-waves, .residential-waves) {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.mobile-waves { inset: 44.65% auto auto 24.85%; inline-size: 9%; }
+.residential-waves { inset-block-start: 49.55%; inline-size: 9%; }
+.residential-waves--left { inset-inline-start: 40.55%; }
+.residential-waves--right { inset-inline-start: 46.72%; }
+:is(.mobile-waves, .residential-waves) > span {
+  position: absolute;
+  inset: 0;
+  border: max(1px, .23cqw) solid transparent;
+  border-block-start-color: #ff9b7d;
+  border-radius: 50%;
+  opacity: 0;
+}
+.mobile-packet, .mobile-nodes > span {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: #ff9872;
+  box-shadow: 0 0 1.4cqw #ff4e45bd;
+}
+.mobile-packet { inline-size: .83%; opacity: 0; }
+.mobile-nodes > span { inline-size: .8%; opacity: .28; }
+.mobile-nodes > span:nth-child(1) { inset: 27.4% auto auto 52.15%; --node-delay: 1.6s; }
+.mobile-nodes > span:nth-child(2) { inset: 25.55% auto auto 69.3%; --node-delay: 2.7s; }
+.mobile-nodes > span:nth-child(3) { inset: 52.05% auto auto 56.5%; --node-delay: 3.2s; }
+.mobile-nodes > span:nth-child(4) { inset: 46.45% auto auto 74.25%; --node-delay: 3.45s; }
+.mobile-nodes > span:nth-child(5) { inset: 33.7% auto auto 85.7%; --node-delay: 3.7s; }
+.mobile-nodes > span:nth-child(6) { inset: 57.45% auto auto 84.55%; --node-delay: 4.15s; }
+html[data-motion] :is(.mobile-waves, .residential-waves) > span { animation: scene-signal-wave 3.6s linear infinite; }
+html[data-motion] :is(.mobile-waves, .residential-waves) > span:nth-child(2) { animation-delay: 1.2s; }
+html[data-motion] :is(.mobile-waves, .residential-waves) > span:nth-child(3) { animation-delay: 2.4s; }
+html[data-motion] .residential-waves--right > span:nth-child(1) { animation-delay: .48s; }
+html[data-motion] .residential-waves--right > span:nth-child(2) { animation-delay: 1.68s; }
+html[data-motion] .residential-waves--right > span:nth-child(3) { animation-delay: 2.88s; }
+html[data-motion] .mobile-packet { animation: mobile-route 5.5s linear infinite; }
+html[data-motion] .mobile-nodes > span { animation: mobile-node 5.5s ease-in-out var(--node-delay) infinite; }
+@keyframes scene-signal-wave {
+  0% { opacity: 0; transform: scale(.42); }
+  16% { opacity: .83; }
+  72% { opacity: 0; transform: scale(2.05); }
+  100% { opacity: 0; transform: scale(2.05); }
+}
+@keyframes mobile-route {
+  0%, 6% { inset: 41.4% auto auto 26.3%; opacity: 0; }
+  8% { opacity: .95; }
+  18% { inset: 34% auto auto 35%; }
+  34% { inset: 29.5% auto auto 46%; }
+  45% { inset: 27.4% auto auto 52.15%; }
+  62% { inset: 27.3% auto auto 62%; }
+  75% { inset: 25.55% auto auto 69.3%; opacity: .95; }
+  81%, 100% { inset: 25.55% auto auto 69.3%; opacity: 0; }
+}
+@keyframes mobile-node {
+  0%, 100% { opacity: .28; transform: translate(-50%, -50%) scale(.8); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.55); }
+  32% { opacity: .36; transform: translate(-50%, -50%) scale(1); }
+}
+
+.datacenter-light {
+  position: absolute;
+  inset: 21.35% auto auto 49.8%;
+  inline-size: 33%;
+  block-size: 36%;
+  background: radial-gradient(ellipse at 50% 1%, #ff5c5270, #eb3f422e 39%, transparent 72%);
+  transform: translateX(-50%);
+  opacity: .36;
+}
+.datacenter-fan {
+  position: absolute;
+  inset-block-start: 34.25%;
+  inline-size: 8.35%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+.datacenter-fan--left { inset-inline-start: 41.72%; }
+.datacenter-fan--right { inset-inline-start: 58.42%; }
+.datacenter-rotor {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -9deg, #5e4a4c 0deg 18deg, #423237 18deg 31deg, transparent 32deg 72deg);
+  mask-image: radial-gradient(#000 64%, transparent 72%);
+}
+.datacenter-fan::after {
+  content: '';
+  inline-size: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #5a4748;
+  box-shadow: inset 0 0 0 .18cqw #35262a;
+  z-index: 1;
+}
+:is(.datacenter-leds, .bandwidth-leds) > span {
+  position: absolute;
+  inline-size: .66%;
+  aspect-ratio: 1;
+  background: #ff8269;
+  box-shadow: 0 0 .8cqw #ff463ace;
+  transform: translate(-50%, -50%);
+  opacity: .35;
+}
+.datacenter-leds > span:nth-child(1) { inset: 54.39% auto auto 17.57%; --led-delay: .3s; }
+.datacenter-leds > span:nth-child(2) { inset: 49.46% auto auto 23.43%; --led-delay: 1.1s; }
+.datacenter-leds > span:nth-child(3) { inset: 51.18% auto auto 72%; --led-delay: .65s; }
+.datacenter-leds > span:nth-child(4) { inset: 62.31% auto auto 82.57%; --led-delay: 1.85s; }
+.datacenter-leds > span:nth-child(5) { inset: 39.61% auto auto 94.43%; --led-delay: 2.45s; }
+html[data-motion] .datacenter-light { animation: datacenter-light 6.2s ease-in-out infinite; }
+html[data-motion] .datacenter-rotor { animation: datacenter-fan-turn 2.6s linear infinite; }
+html[data-motion] .datacenter-fan--right .datacenter-rotor { animation-duration: 3.1s; animation-direction: reverse; }
+html[data-motion] :is(.datacenter-leds, .bandwidth-leds) > span { animation: rack-led-pulse 3.8s ease-in-out var(--led-delay) infinite; }
+@keyframes datacenter-light {
+  0%, 100% { opacity: .36; }
+  33% { opacity: .78; }
+  65% { opacity: .53; }
+}
+@keyframes datacenter-fan-turn { to { transform: rotate(360deg); } }
+@keyframes rack-led-pulse {
+  0%, 100% { opacity: .35; }
+  18% { opacity: .95; }
+  38%, 73% { opacity: .24; }
+}
+
+.bandwidth-display {
+  position: absolute;
+  inset: 29.7% auto auto 18.85%;
+  inline-size: 43.7%;
+  block-size: 25.35%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #ff947c;
+  font: 600 clamp(1.5rem, 13cqw, 7.25rem) / 1 system-ui, sans-serif;
+  text-shadow: 0 0 .6cqw #ffa0955e, 0 0 2.3cqw #f34a579c;
+}
+.bandwidth-leds > span {
+  inline-size: 2.58%;
+  block-size: .72%;
+  aspect-ratio: auto;
+  background: repeating-linear-gradient(90deg, #ff8f79 0 19%, transparent 19% 39%);
+  box-shadow: none;
+  filter: drop-shadow(0 0 .66cqw #f74e4baf);
+}
+.bandwidth-leds > span:nth-child(1) { inset: 37.47% auto auto 80.37%; --led-delay: .2s; }
+.bandwidth-leds > span:nth-child(2) { inset: 46.26% auto auto 80.37%; --led-delay: .9s; }
+.bandwidth-leds > span:nth-child(3) { inset: 59.9% auto auto 80.37%; --led-delay: 1.6s; }
+.bandwidth-leds > span:nth-child(4) { inset: 50.95% auto auto 91.78%; --led-delay: 2.35s; }
+.bandwidth-leds > span:nth-child(5) { inset: 60% auto auto 91.78%; --led-delay: 1.1s; }
+.bandwidth-leds > span:nth-child(6) { inset: 68.3% auto auto 91.78%; --led-delay: 2.9s; }
+
+@media (max-width: 750px) {
+  .product-detail-hero--animated .product-detail-backdrop { aspect-ratio: 3 / 2; }
+}

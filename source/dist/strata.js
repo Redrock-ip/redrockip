@@ -3,6 +3,9 @@
   const root = document.documentElement;
   const artwork = document.querySelector('.rock-strata');
   if (!artwork) return;
+  const pageBackdrop = artwork.closest('.home-flow');
+  const hero = pageBackdrop && document.querySelector('.hero');
+  const phone = pageBackdrop && window.matchMedia('(max-width: 720px)');
   const layers = [...artwork.querySelectorAll('.stratum')].map(group => ({
     index: Number(group.dataset.layer),
     fill: group.querySelector('.stratum-fill'),
@@ -51,7 +54,8 @@
     if (!canRun()) return;
     if (previousTime !== null) elapsed += Math.min((now - previousTime) / 1000, 0.05);
     previousTime = now;
-    if (lastPaint === null || now - lastPaint >= 1000 / 24) {
+    const frameInterval = 1000 / (phone?.matches ? 18 : 24);
+    if (lastPaint === null || now - lastPaint >= frameInterval) {
       layers.forEach(layer => {
         const path = contour(layer.index, elapsed);
         layer.fill.setAttribute('d', path + 'L1540,600L-100,600Z');
@@ -75,10 +79,14 @@
   document.addEventListener('visibilitychange', syncMotion);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
-      inView = entries.some(entry => entry.isIntersecting);
+      for (const entry of entries) {
+        if (entry.target === artwork) inView = entry.isIntersecting;
+        if (entry.target === hero) pageBackdrop.toggleAttribute('data-below-hero', entry.intersectionRatio < 0.18);
+      }
       syncMotion();
-    });
+    }, {threshold: [0, 0.18]});
     observer.observe(artwork);
+    if (hero) observer.observe(hero);
   } else {
     // Fall back to a static illustration when visibility observation is unavailable.
     inView = false;

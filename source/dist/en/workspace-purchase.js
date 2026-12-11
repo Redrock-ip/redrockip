@@ -2013,7 +2013,7 @@
         "id": "usindianaoneday-10",
         "label": "United States-OneDay",
         "quantity": "10 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2025,7 +2025,7 @@
         "id": "usindianaoneday-25",
         "label": "United States-OneDay",
         "quantity": "25 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2037,7 +2037,7 @@
         "id": "usindianaoneday-65",
         "label": "United States-OneDay",
         "quantity": "65 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2049,7 +2049,7 @@
         "id": "usindianaoneday-180",
         "label": "United States-OneDay",
         "quantity": "180 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2061,7 +2061,7 @@
         "id": "usindianaoneday-450",
         "label": "United States-OneDay",
         "quantity": "450 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2073,7 +2073,7 @@
         "id": "usindianaoneday-1000",
         "label": "United States-OneDay",
         "quantity": "1000 IP",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "America",
         "area": "Americas",
         "durationOrder": 24,
@@ -2401,7 +2401,7 @@
         "id": "unlimited-oneday-300",
         "label": "",
         "quantity": "300M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2413,7 +2413,7 @@
         "id": "unlimited-oneday-400",
         "label": "",
         "quantity": "400M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2425,7 +2425,7 @@
         "id": "unlimited-oneday-500",
         "label": "",
         "quantity": "500M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2437,7 +2437,7 @@
         "id": "unlimited-oneday-600",
         "label": "",
         "quantity": "600M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2449,7 +2449,7 @@
         "id": "unlimited-oneday-700",
         "label": "",
         "quantity": "700M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2461,7 +2461,7 @@
         "id": "unlimited-oneday-800",
         "label": "",
         "quantity": "800M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2473,7 +2473,7 @@
         "id": "unlimited-oneday-900",
         "label": "",
         "quantity": "900M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2485,7 +2485,7 @@
         "id": "unlimited-oneday-200",
         "label": "",
         "quantity": "200M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2497,7 +2497,7 @@
         "id": "unlimited-oneday-1000",
         "label": "",
         "quantity": "1000M bandwidth",
-        "duration": "1 days",
+        "duration": "1 day",
         "areaKey": "",
         "area": "",
         "durationOrder": 24,
@@ -2927,7 +2927,7 @@
  const originalTabs = { 'static-daily': 'staticDaily', mobile: 'mobileDynamic', unlimited: 'dynamicUnlimited' };
  const aliases = { staticDaily: 'static-daily', mobileDynamic: 'mobile', dynamicUnlimited: 'unlimited' };
  const quantityLimit = (product,plan) => ['static','datacenter','live'].includes(product.id) ||
-  (product.id === 'unlimited' && plan.durationOrder === 1) ? 100 : 1;
+  (product.id === 'unlimited' && isTrial(plan)) ? 100 : 1;
  const clampQuantity = (quantity, product, plan) => Math.max(1,Math.min(quantityLimit(product,plan),Math.trunc(Number(quantity)) || 1));
  function readSelection(search) {
   const params = new URLSearchParams(search);
@@ -2937,6 +2937,19 @@
   return { product, plan, quantity:clampQuantity(params.get('quantity'),product,plan) };
  }
  const money = value => '$' + Number(value).toFixed(2);
+ function bandwidthMbps(plan) {
+  const rate = String(plan?.quantity ?? '').match(/^\s*(\d+(?:[,.]\d+)*)\s*(Mbps|Gbps|M)(?=\s|$|[\u3400-\u9fff])/i);
+  if (!rate) return null;
+  const value = Number(rate[1].replaceAll(',', ''));
+  return Number.isFinite(value) ? value * (rate[2].toLowerCase() === 'gbps' ? 1000 : 1) : null;
+ }
+ function plansByBandwidth(plans) {
+  return [...plans].sort((a, b) =>
+   (bandwidthMbps(a) ?? Number.MAX_VALUE) - (bandwidthMbps(b) ?? Number.MAX_VALUE));
+ }
+ function isTrial(plan) {
+  return plan.durationOrder > 0 && plan.durationOrder < 24;
+ }
  if (typeof module === 'object' && module.exports) module.exports = { products, readSelection, money, originalTabs };
  if (typeof document === 'undefined') return;
  const main = document.querySelector('main[data-workspace-page="purchase"]');
@@ -2959,6 +2972,12 @@
  const demoConfirm = demo && $('#purchase-demo-confirm');
  const demoRecharge = demo && $('#purchase-demo-recharge');
  const demoStatus = demo && $('#purchase-demo-status');
+ const review = $('#purchase-order-review');
+ const paymentPanel = $('#purchase-payment-panel');
+ const paymentPending = $('#purchase-payment-pending');
+ const paymentSuccess = $('#purchase-payment-success');
+ const paymentActions = $('#purchase-payment-actions');
+ let paymentTimer;
  let selected = readSelection(window.location.search), backdrop = false;
  let promoApplied = false;
  let animation = null, pending = null;
@@ -2979,11 +2998,21 @@
   return { subtotal: subtotalCents / 100, discount: discountCents / 100, total: (subtotalCents - discountCents) / 100 };
  }
  function chosenQuantity() {
-  return ['static','datacenter','live'].includes(selected.product.id) ? selected.quantity + ' IP' : selected.plan.quantity;
+  const {product, plan, quantity} = selected;
+  return ['static','datacenter','live'].includes(product.id) ? quantity + ' IP' : displayQuantity(product, plan);
+ }
+ function displayQuantity(product, plan) {
+  const rate = product.id === 'unlimited' ? bandwidthMbps(plan) : null;
+  return rate === null ? plan.quantity : rate + ' Mbps';
+ }
+ function quantityLabel(product) {
+  if (product.id === 'unlimited') return 'Bandwidth tier';
+  if (['dynamic', 'mobile'].includes(product.id)) return 'Included traffic';
+  return 'Package quantity';
  }
  function chosenDuration() {
-  return selected.product.id === 'unlimited' && selected.plan.durationOrder === 1 && selected.quantity > 1
-   ? selected.quantity + ' hours' : selected.plan.duration;
+  return selected.product.id === 'unlimited' && isTrial(selected.plan) && selected.quantity > 1
+   ? selected.plan.durationOrder * selected.quantity + ' hours' : selected.plan.duration;
  }
  function renderTotals() {
   const amounts = quote();
@@ -3042,10 +3071,168 @@
  function renderSelectionDetails() {
   for (const id of ['purchase-config-quantity','purchase-summary-package']) $('#'+id).textContent = chosenQuantity();
   for (const id of ['purchase-config-duration','purchase-summary-duration']) $('#'+id).textContent = chosenDuration();
+  $('#purchase-summary-unit').textContent = selected.plan?.unit ?? '—';
   renderTotals();
+ }
+ function renderBandwidthPlans(plans) {
+  const groups = new Map();
+  const cards = [];
+  let expanded = true;
+  for (const plan of [...plans].sort((a, b) => a.durationOrder - b.durationOrder)) {
+   if (!groups.has(plan.durationOrder)) groups.set(plan.durationOrder, []);
+   groups.get(plan.durationOrder).push(plan);
+  }
+
+  function part(parent, tag, className, content = '') {
+   const element = document.createElement(tag);
+   element.className = className;
+   element.textContent = content;
+   parent.append(element);
+   return element;
+  }
+
+  function select(card, plan) {
+   card.plan = plan;
+   selected = { product:selected.product, plan, quantity:card.quantity };
+   expanded = true;
+   cards.forEach(item => item.refresh());
+   renderSelectionDetails();
+   updateUrl(false);
+   status.textContent = 'Selected package updated.';
+  }
+
+  for (const tiers of groups.values()) {
+   const sorted = plansByBandwidth(tiers);
+   const available = sorted.filter(plan => !plan.soldOut);
+   const initial = available.find(plan => plan.id === selected.plan.id) || available[0] || sorted[0];
+   const card = { plan:initial, quantity:initial.id === selected.plan.id ? selected.quantity : 1 };
+   const trial = isTrial(initial);
+   const title = trial ? 'Trial' : initial.duration;
+   const units = trial ? ['hour', 'hours'] : ['day', 'days'];
+   const article = part(options, 'div', 'ws-bandwidth-plan');
+   const term = part(article, 'button', 'ws-bandwidth-heading');
+   term.type = 'button';
+   term.disabled = !available.length;
+   const termCopy = part(term, 'span', 'ws-bandwidth-term-copy');
+   part(termCopy, 'span', 'ws-bandwidth-term', title);
+   const overview = part(termCopy, 'span', 'ws-bandwidth-overview');
+   const amount = part(term, 'strong', 'ws-bandwidth-amount');
+   const chevron = part(term, 'span', 'ws-bandwidth-chevron');
+   chevron.setAttribute('aria-hidden', 'true');
+   const disclosure = part(article, 'div', 'ws-bandwidth-disclosure');
+   disclosure.id = 'purchase-bandwidth-' + initial.durationOrder;
+   term.setAttribute('aria-controls', disclosure.id);
+   const clip = part(disclosure, 'div', 'ws-bandwidth-disclosure-clip');
+   const controls = part(clip, 'div', 'ws-bandwidth-controls');
+   controls.dataset.trial = String(trial);
+   const fixedTrial = trial && sorted.length === 1;
+   controls.dataset.fixed = String(fixedTrial);
+   const tierHeader = part(controls, 'div', 'ws-bandwidth-tier-header');
+   part(tierHeader, 'span', '', 'Bandwidth');
+   const rate = part(tierHeader, 'strong', 'ws-bandwidth-rate');
+   const chips = [];
+   let hours, hoursUnit, decrease, increase, slider, sliderTrack;
+
+   if (!fixedTrial) {
+    const group = part(controls, 'div', 'ws-bandwidth-chips');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', title + ' · ' + 'Bandwidth');
+    for (const plan of sorted) {
+     const mbps = bandwidthMbps(plan);
+     const chip = part(group, 'button', 'ws-bandwidth-chip', mbps === null ? plan.quantity : mbps + 'M');
+     chip.type = 'button';
+     chip.disabled = plan.soldOut;
+     chip.setAttribute('aria-label', displayQuantity(selected.product, plan) + (plan.soldOut ? ' · ' + 'Sold out' : ''));
+     chip.addEventListener('click', () => select(card, plan));
+     chips.push({chip, plan});
+    }
+    if (available.length > 1) {
+     const rail = part(controls, 'div', 'ws-bandwidth-rail');
+     sliderTrack = part(rail, 'span', 'ws-bandwidth-track');
+     sliderTrack.setAttribute('aria-hidden', 'true');
+     slider = part(rail, 'input', 'ws-bandwidth-slider');
+     slider.type = 'range';
+     slider.min = '0';
+     slider.max = String(available.length - 1);
+     slider.step = '1';
+     slider.setAttribute('aria-label', title + ' · ' + 'Adjust bandwidth');
+     slider.addEventListener('input', () => select(card, available[Number(slider.value)]));
+    }
+   }
+   if (trial && available.length) {
+    const stepper = part(controls, 'div', 'ws-bandwidth-stepper');
+    decrease = part(stepper, 'button', 'ws-bandwidth-stepper-button', '−');
+    const duration = part(stepper, 'output', 'ws-bandwidth-stepper-duration');
+    hours = part(duration, 'span', 'ws-bandwidth-hours');
+    hoursUnit = part(duration, 'span', 'ws-bandwidth-hours-unit');
+    increase = part(stepper, 'button', 'ws-bandwidth-stepper-button', '+');
+    decrease.type = increase.type = 'button';
+    decrease.setAttribute('aria-label', 'Decrease trial duration');
+    increase.setAttribute('aria-label', 'Increase trial duration');
+    const adjust = step => {
+     card.quantity = clampQuantity(card.quantity + step, selected.product, card.plan);
+     if (selected.plan === card.plan) select(card, card.plan);
+     else card.refresh();
+    };
+    decrease.addEventListener('click', () => adjust(-1));
+    increase.addEventListener('click', () => adjust(1));
+   }
+
+   const formula = part(controls, 'span', 'ws-bandwidth-formula');
+   term.addEventListener('click', () => {
+    if (selected.plan !== card.plan || !expanded) select(card, card.plan);
+    else {
+     expanded = false;
+     card.refresh();
+    }
+   });
+   card.refresh = () => {
+    const {plan, quantity} = card;
+    const active = plan.id === selected.plan.id;
+    const bandwidth = displayQuantity(selected.product, plan);
+    const termUnits = trial ? plan.durationOrder : plan.durationOrder / 24;
+    const count = termUnits * quantity;
+    const unitAmount = money(termUnits > 0 ? plan.total / termUnits : plan.total);
+    article.dataset.selected = String(active);
+    const open = active && expanded;
+    disclosure.inert = !open;
+    term.setAttribute('aria-expanded', String(open));
+    overview.textContent = plan.soldOut ? 'Sold out' : bandwidth + ' · ' + plan.unit;
+    rate.textContent = bandwidth;
+    amount.textContent = plan.soldOut ? '—' : money(Math.round(plan.total * 100) * quantity / 100);
+    formula.textContent = !plan.soldOut && count > 0 ? count + ' ' + units[count === 1 ? 0 : 1] + ' × ' + unitAmount : '';
+    chips.forEach(({chip, plan: tier}) => chip.setAttribute('aria-pressed', String(tier === plan)));
+    if (slider) {
+     const index = available.indexOf(plan);
+     sliderTrack.style.setProperty('--bandwidth-position', index / (available.length - 1) * 100 + '%');
+     slider.value = String(index);
+     slider.setAttribute('aria-valuetext', bandwidth);
+    }
+    if (hours) {
+     hours.textContent = String(count);
+     hoursUnit.textContent = units[count === 1 ? 0 : 1];
+     decrease.disabled = quantity <= 1;
+     increase.disabled = quantity >= quantityLimit(selected.product,plan);
+    }
+   };
+   cards.push(card);
+   card.refresh();
+  }
  }
  function render() {
   const { product, plan } = selected;
+  const bandwidth = product.id === 'unlimited';
+  const traffic = ['dynamic', 'mobile'].includes(product.id);
+  const label = quantityLabel(product);
+  layout.dataset.planMetric = bandwidth ? 'bandwidth' : traffic ? 'traffic' : 'quantity';
+  $('#purchase-plan-legend').textContent = traffic ? 'Choose a data package' : 'Choose a package';
+  const planNote = $('#purchase-plan-note');
+  if (!planNote.dataset.defaultText) planNote.dataset.defaultText = planNote.textContent;
+  planNote.textContent = bandwidth ? 'Traffic is unlimited. Select a plan to adjust its bandwidth or trial hours.'
+   : traffic ? 'Included traffic is shown in GB.' : planNote.dataset.defaultText;
+  $('#purchase-config-quantity-label').textContent = label;
+  $('#purchase-summary-package-label').textContent = bandwidth ? 'Selected bandwidth' : traffic ? label : 'Selected package';
+  $('#purchase-summary-unlimited-traffic').hidden = !bandwidth;
   tabs.forEach(tab => {
    const active = tab.dataset.purchaseTab === product.id;
    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
@@ -3059,27 +3246,30 @@
   const areaPlans = product.plans.filter(item => item.areaKey === plan.areaKey);
   const durations = new Map(areaPlans.filter(item => !item.soldOut && item.durationOrder).sort((a,b) => a.durationOrder-b.durationOrder).map(item => [item.durationOrder,item.duration]));
   $('#purchase-area-field').hidden = !areas.size;
-  $('#purchase-duration-field').hidden = durations.size < 2;
+  $('#purchase-duration-field').hidden = bandwidth || durations.size < 2;
   setOptions(areaField,areas,plan.areaKey);
   setOptions(durationField,durations,plan.durationOrder);
   const visiblePlans = areaPlans.filter(item => item.durationOrder === plan.durationOrder);
-  $('#purchase-plan-count').textContent = 'Showing ' + visiblePlans.length + ' of ' + product.plans.length + ' plans';
+  $('#purchase-plan-count').textContent = bandwidth ? '' : 'Showing ' + visiblePlans.length + ' of ' + product.plans.length + ' plans';
   quantityField.value = String(selected.quantity);
-  $('#purchase-quantity-field').hidden = quantityLimit(product,plan) === 1;
-  $('#purchase-quantity-label').textContent = product.id === 'unlimited' ? 'Trial hours' : 'Quantity';
+  $('#purchase-quantity-field').hidden = bandwidth || quantityLimit(product,plan) === 1;
+  $('#purchase-quantity-label').textContent = 'Quantity';
   options.replaceChildren();
-  visiblePlans.forEach(item => {
+  if (bandwidth) renderBandwidthPlans(areaPlans);
+  else visiblePlans.forEach(item => {
    const label = document.createElement('label'), input = document.createElement('input'), body = document.createElement('span'), title = document.createElement('strong'), quantity = document.createElement('span'), price = document.createElement('b'), condition = document.createElement('small');
    label.className = 'ws-purchase-plan-option'; label.dataset.selected = String(item.id === plan.id);
    input.type = 'radio'; input.name = 'purchase-plan'; input.id = 'purchase-plan-' + item.id; input.value = item.id; input.checked = item.id === plan.id;
    input.disabled = item.soldOut;
-   title.textContent = item.label || 'Plan'; quantity.textContent = item.quantity; price.textContent = item.soldOut ? 'Sold out' : money(item.total); condition.textContent = item.unit + ' · ' + item.duration;
+   title.textContent = item.label || (traffic ? label : 'Plan');
+   quantity.textContent = displayQuantity(product, item);
+   price.textContent = item.soldOut ? 'Sold out' : money(item.total); condition.textContent = item.unit + ' · ' + item.duration;
    body.className = 'ws-purchase-plan-option-body'; body.append(title, quantity, condition); label.append(input, body, price); options.append(label);
    input.addEventListener('change', () => { if (input.checked && !item.soldOut) { selected = { product, plan: item, quantity:1 }; render(); $('#purchase-plan-' + item.id)?.focus(); updateUrl(false); status.textContent = 'Selected package updated.'; } });
   });
   const values = {
    'purchase-config-network': product.name, 'purchase-config-region': plan.label || productPrices[product.id].region,
-   'purchase-summary-product': product.name, 'purchase-summary-unit': plan.unit, 'purchase-summary-region': plan.label || productPrices[product.id].region,
+   'purchase-summary-product': product.name, 'purchase-summary-region': plan.label || productPrices[product.id].region,
   };
   Object.entries(values).forEach(([id,value]) => $('#'+id).textContent = value);
   $('#purchase-original').href = originalUrl(product); $('#purchase-order-original').href = originalUrl(product);
@@ -3094,7 +3284,13 @@
  function chooseGroup(area,duration) {
   const { product } = selected;
   const available = product.plans.filter(item => item.areaKey === area && !item.soldOut);
-  const plan = available.find(item => item.durationOrder === duration) || available[0];
+  const matching = available.filter(item => item.durationOrder === duration);
+  let plan = matching[0] || available[0];
+  if (product.id === 'unlimited' && matching.length) {
+   const bandwidth = bandwidthMbps(selected.plan);
+   plan = (bandwidth !== null && matching.find(item => bandwidthMbps(item) === bandwidth)) ||
+    plansByBandwidth(matching)[0];
+  }
   if (!plan) return;
   selected = { product, plan, quantity:1 }; render(); updateUrl(false);
  }
@@ -3168,13 +3364,33 @@
   });
  });
  window.addEventListener('popstate', () => { closeDialog(); switchSelection(readSelection(window.location.search),{restore:true}); });
+
+ function showPayment(state) {
+  const paying = state !== 'review';
+  const paid = state === 'paid';
+  review.hidden = paying;
+  $('#purchase-review-tag').hidden = paying;
+  $('#purchase-payment-tag').hidden = !paying;
+  paymentPanel.hidden = !paying;
+  paymentPending.hidden = paid;
+  paymentSuccess.hidden = !paid;
+  paymentActions.hidden = !paid;
+  if (paying) dialog.dataset.paymentStatus = state;
+  else delete dialog.dataset.paymentStatus;
+  const heading = $(paying ? (paid ? '#purchase-payment-success-title' : '#purchase-payment-pending-title') : '#purchase-order-title');
+  dialog.setAttribute('aria-labelledby', heading.id);
+  return heading;
+ }
+
  preview.addEventListener('click', () => {
   const { product, plan } = selected;
   const details = $('#purchase-order-details'); details.replaceChildren();
-  row(details, 'Products', product.name); row(details, 'Package quantity', chosenQuantity()); row(details, 'Location', plan.label || productPrices[product.id].region); row(details, 'Service period', chosenDuration());
+  row(details, 'Products', product.name); row(details, quantityLabel(product), chosenQuantity()); row(details, 'Location', plan.label || productPrices[product.id].region); row(details, 'Service period', chosenDuration());
+  if (product.id === 'unlimited') row(details, 'Traffic allowance', 'Unlimited');
   if (promoApplied) row(details, 'Discount', '−' + money(quote().discount));
   $('#purchase-order-total').textContent = money(quote().total);
   if (demo) {
+   showPayment('review');
    demoConfirm.disabled = false;
    demoRecharge.hidden = true;
    demoStatus.textContent = '';
@@ -3185,21 +3401,40 @@
  if (demo) {
   demoConfirm.hidden = false;
   demoConfirm.addEventListener('click', () => {
+   if (demoConfirm.disabled || !dialog.open) return;
    const { product, plan } = selected;
-   const result = demo.purchase(product.id,{...plan,total:quote().total});
-   if (result.ok) {
-    demoConfirm.disabled = true;
-    window.location.assign(demo.url('/dashboard/orders'));
-   } else {
-    demoRecharge.hidden = result.reason !== 'balance';
-    demoStatus.textContent = result.reason === 'balance' ? 'Your demo balance is too low. Simulate a top-up to continue.' : demo.message(result);
-   }
+   const total = quote().total;
+   demoConfirm.disabled = true;
+   $('#purchase-payment-order').textContent = '—';
+   $('#purchase-payment-amount').textContent = money(total);
+   showPayment('pending').focus();
+   paymentTimer = window.setTimeout(() => {
+    if (!dialog.open) return;
+    const result = demo.purchase(product.id, {...plan, total});
+    if (!result.ok) {
+     showPayment('review');
+     demoConfirm.disabled = false;
+     demoRecharge.hidden = result.reason !== 'balance';
+     demoStatus.textContent = result.reason === 'balance' ? 'Your demo balance is too low. Simulate a top-up to continue.' : demo.message(result);
+     (demoRecharge.hidden ? demoConfirm : demoRecharge).focus();
+     return;
+    }
+    const { order } = result;
+    $('#purchase-payment-order').textContent = order.id;
+    $('#purchase-payment-amount').textContent = demo.money(order.costCents);
+    $('#purchase-payment-orders').href = demo.url('/dashboard/orders');
+    $('#purchase-payment-usage').href = demo.url('/dashboard/usage', {order:order.id});
+    showPayment('paid').focus();
+   }, 1650);
   });
  }
  function closeDialog() { if (dialog.open) dialog.close(); }
  $('#purchase-order-close').addEventListener('click', closeDialog);
  $('#purchase-order-edit').addEventListener('click', closeDialog);
- dialog.addEventListener('close', () => preview.focus());
+ dialog.addEventListener('close', () => {
+  window.clearTimeout(paymentTimer);
+  preview.focus();
+ });
  const outside = event => { const rect = dialog.getBoundingClientRect(); return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom; };
  dialog.addEventListener('pointerdown', event => { backdrop = event.target === dialog && outside(event); });
  dialog.addEventListener('pointercancel', () => { backdrop = false; });

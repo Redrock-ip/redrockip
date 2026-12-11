@@ -20,7 +20,8 @@
   function redirect(value, fallback) {
     const destination = new URL(value || fallback,window.location.origin);
     const allowed = destination.origin === window.location.origin ||
-      (destination.protocol === 'https:' && backend.allowedRedirectOrigins?.includes(destination.origin));
+      (destination.protocol === 'https:' && Array.isArray(backend.allowedRedirectOrigins)
+        && backend.allowedRedirectOrigins.includes(destination.origin));
     if (!allowed || !['http:', 'https:'].includes(destination.protocol)
         || destination.username || destination.password) throw new Error('Unapproved redirect');
     window.location.assign(destination.href);
@@ -39,31 +40,97 @@
   const login = $('login-form');
   if (login) {
     const email = $('auth-email'), password = $('auth-password'), submit = $('login-submit');
-    const google = $('google-signin'), output = $('form-status');
+    const output = $('form-status');
     const connected = has('login');
-    for (const control of [email,password,submit,$('remember-email'),$('password-toggle')]) control.disabled = !connected;
-    google.disabled = !has('startGoogleLogin');
-    $('password-toggle').addEventListener('click', () => {
-      const visible = password.type !== 'password';
-      password.type = visible ? 'password' : 'text';
-      $('password-toggle').setAttribute('aria-pressed',String(!visible));
+    const remember = $('remember-email'), toggle = $('password-toggle'), caps = $('caps-warning');
+    const rememberKey = 'redrock_remember_email';
+    const writeRemembered = value => {
+      try {
+        if (value) localStorage.setItem(rememberKey,value);
+        else localStorage.removeItem(rememberKey);
+      } catch { /* Storage may be disabled. */ }
+    };
+    if (connected) {
+      try {
+        const savedEmail = localStorage.getItem(rememberKey);
+        if (savedEmail) { email.value = savedEmail; remember.checked = true; }
+      } catch { /* The login form still works. */ }
+    }
+    remember.addEventListener('change',() => { if (!remember.checked) writeRemembered(''); });
+    for (const control of [email,password,submit,remember,toggle]) control.disabled = !connected;
+    toggle.addEventListener('click', () => {
+      const show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed',String(show));
+      toggle.setAttribute('aria-label',show ? t('隐藏密码','Hide password') : t('显示密码','Show password'));
     });
+    for (const event of ['keydown','keyup']) {
+      password.addEventListener(event,e => { caps.hidden = !e.getModifierState('CapsLock'); });
+    }
+    password.addEventListener('blur',() => { caps.hidden = true; });
     login.addEventListener('submit',event => {
       event.preventDefault();
       if (!connected || !login.reportValidity()) return;
       action(submit,output,async () => {
-        const result = await call('login',{email:email.value.trim(),password:password.value,remember:$('remember-email').checked});
+        const address = email.value.trim();
+        const result = await call('login',{email:address,password:password.value,remember:remember.checked});
         password.value = '';
-        if (!result) throw new Error('Sign-in failed');
+        if (!result || result.ok === false) throw new Error('Sign-in failed');
+        writeRemembered(remember.checked ? address : '');
         redirect(result.redirect,local('/dashboard'));
       });
     });
-    google.addEventListener('click',() => action(google,output,async () => {
-      const result = await call('startGoogleLogin',{});
-      if (!result?.redirect) throw new Error('Missing sign-in URL');
-      redirect(result.redirect);
-    }));
-    if (connected || !google.disabled) $('preview-notice').hidden = true;
+    const providers = [
+      { id: 'google', label: 'Google', method: 'startGoogleLogin' },
+      { id: 'github', label: 'GitHub', method: 'startGitHubLogin' },
+      { id: 'discord', label: 'Discord', method: 'startDiscordLogin' },
+    ];
+    const providerStatus = $('provider-status') || output;
+    const unavailable = [];
+    let hasProvider = false;
+    let startingProvider = false;
+    for (const {id,label,method} of providers) {
+      const button = $(id + '-signin');
+      if (!button) continue;
+      button.disabled = !has(method);
+      if (button.disabled) {
+        unavailable.push(label);
+        continue;
+      }
+      hasProvider = true;
+      button.addEventListener('click',async () => {
+        if (startingProvider || button.disabled) return;
+        startingProvider = true;
+        try {
+          await action(button,providerStatus,async () => {
+            const result = await call(method,{});
+            if (result?.ok === false || typeof result?.redirect !== 'string' || !result.redirect.trim()) {
+              throw new Error('Missing sign-in URL');
+            }
+            redirect(result.redirect);
+          });
+        } finally {
+          startingProvider = false;
+        }
+      });
+    }
+    if (unavailable.length) {
+      status($('provider-availability'),t(
+        unavailable.join('、') + ' 登录暂不可用。',
+        unavailable.join(', ') + ' sign-in is currently unavailable.'
+      ));
+    }
+    if (connected || hasProvider) $('preview-notice').hidden = true;
+  }
+
+  const aiIpCount = $('ai-proxy-ip-count');
+  if (aiIpCount && has('loadAiProxyIpCount')) {
+    const formatCount = new Intl.NumberFormat(context.language);
+    aiIpCount.textContent = t('查询中…','Loading…');
+    call('loadAiProxyIpCount',{}).then(result => {
+      if (!Number.isSafeInteger(result?.count) || result.count < 0) throw new Error('Invalid AI proxy IP count');
+      aiIpCount.textContent = formatCount.format(result.count);
+    }).catch(() => { aiIpCount.textContent = t('暂不可用','Unavailable'); });
   }
 
   const recharge = $('recharge-form');
@@ -125,8 +192,31 @@
     const submit = service.querySelector('button');
     const main = document.querySelector('[data-workspace-page="service"]');
     const output = $('service-status');
-    submit.disabled = !has('requestService');
+    const isAi = main.dataset.serviceProduct === 'ai';
+    submit.disabled = isAi || !has('requestService');
     if (!submit.disabled) status($('release-status'),'');
+    if (isAi && has('loadAiProxyResources')) {
+      const resource = $('service-resource');
+      call('loadAiProxyResources',{}).then(result => {
+        if (!Array.isArray(result?.resources)) throw new Error('Invalid AI proxy resources');
+        const options = result.resources.filter(item =>
+          typeof item?.id === 'string' && item.id.trim() && typeof item.label === 'string' && item.label.trim()
+        ).map(item => {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = item.label;
+          return option;
+        });
+        if (!options.length) {
+          status($('release-status'),t('暂无可用的 AI 专线资源。','No AI Dedicated Line resources are available.'));
+          return;
+        }
+        resource.replaceChildren(...options);
+        resource.disabled = false;
+        submit.disabled = !has('requestService');
+        if (!submit.disabled) status($('release-status'),'');
+      }).catch(() => status($('release-status'),failed));
+    }
     service.addEventListener('submit',event => {
       event.preventDefault();
       action(submit,output,async () => {
@@ -163,9 +253,14 @@
         const price = prices[element.dataset.releaseRate];
         return typeof price === 'string' && price.trim();
       })) return;
-      for (const element of rates) element.textContent = prices[element.dataset.releaseRate];
+      for (const element of rates) {
+        const price = prices[element.dataset.releaseRate];
+        element.textContent = element.hasAttribute('data-release-rate-unit-only')
+          ? price.trim().replace(/^from\s+/i, '').replace(/\s*起$/, '')
+          : price;
+      }
       for (const note of document.querySelectorAll('[data-release-rate-note]')) {
-        note.textContent = t('当前起价','Current starting prices');
+        note.textContent = t('当前起价', note.closest('.product-detail-starting-rate') ? 'Current starting price' : 'Current starting prices');
       }
     }).catch(() => { /* Leave the labeled reference data in view. */ });
   }

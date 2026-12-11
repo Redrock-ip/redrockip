@@ -30,6 +30,7 @@
   });
 
   const form = document.querySelector('#login-form');
+  if (!form) return;
   const email = document.querySelector('#auth-email');
   const password = document.querySelector('#auth-password');
   const remember = document.querySelector('#remember-email');
@@ -99,8 +100,15 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus('Preview validation complete. This page is not connected to a sign-in service. Use the original-site sign-in link below to access your account.');
   });
-  document.querySelector('#google-signin').addEventListener('click', () => {
-    showStatus('Complete Google sign-in on the original site using the link below.');
-  });
+  const providerStatus = document.querySelector('#provider-status');
+  for (const button of document.querySelectorAll('[data-signin-provider]')) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      providerStatus.textContent = button.dataset.signinProvider === 'google'
+        ? 'Complete Google sign-in on the original site using the link below.'
+        : 'This is a preview of the sign-in option. Authorization requires an account service.';
+      providerStatus.hidden = false;
+    });
+  }
   document.querySelector('#login-submit').disabled = false;
 })();

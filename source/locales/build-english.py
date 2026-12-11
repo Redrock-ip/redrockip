@@ -11,6 +11,9 @@ DIST = ROOT / 'dist'
 WORK = HERE
 EN = DIST / 'en'
 EN.mkdir(exist_ok=True)
+account_builder = ROOT / 'scripts/build-account-pages.py'
+if account_builder.exists():
+    subprocess.run(['python', str(account_builder), '--root', str(ROOT)], check=True)
 workspace_builder = ROOT / 'scripts/build-workspace-pages.py'
 if workspace_builder.exists():
     subprocess.run(['python', str(workspace_builder), '--root', str(ROOT)], check=True)
@@ -22,7 +25,7 @@ if nav_builder.exists():
 locale_source = ROOT / 'locales'
 locale_source.mkdir(exist_ok=True)
 translations = {}
-groups = ['marketing', 'company', 'account', 'tools', 'navigation']
+groups = ['marketing', 'company', 'account', 'account-recovery', 'tools', 'navigation']
 groups += sorted(p.stem for p in WORK.glob('workspace*.json'))
 groups += ['common', 'corrections']
 for group in groups:
@@ -60,9 +63,14 @@ def add_language(html_text, page, english):
     return re.sub(r'(</header>)', link + r'\1', html_text, count=1)
 
 source_pages = sorted(p for p in DIST.rglob('*.html') if EN not in p.parents)
+loading_css = '<link data-navigation-loading rel="stylesheet" href="/loading-spinner.css">'
+loading_script = '<script data-navigation-loading src="/navigation-loading.js"></script>'
+loading_excluded = {'dashboard/purchase', 'payment-preview', 'payment-options', 'loading-options'}
 for page in source_pages:
     relative = page.relative_to(DIST)
     route = '' if relative.as_posix() == 'index.html' else relative.with_suffix('').as_posix()
+    if route in {'blog', 'blog-design', 'payment-options'} or route.startswith(('blog/', 'products/')):
+        continue
     english_path = EN / relative
     english_path.parent.mkdir(parents=True, exist_ok=True)
     source = page.read_text()
@@ -74,6 +82,10 @@ for page in source_pages:
     source = source.replace('<link rel="stylesheet" href="/locale.css">', '')
     source = re.sub(r'<script src="(?:\.?\.?/)*language-switch.js"></script>', '', source)
     source = source.replace('<script src="/language-switch.js"></script>', '')
+    source = source.replace(loading_css, '').replace(loading_script, '')
+    if route not in loading_excluded:
+        source = source.replace('</head>', loading_css + '</head>')
+        source = source.replace('</body>', loading_script + '</body>')
     alternates = f'<link data-locale-alternate rel="alternate" hreflang="zh-CN" href="/{route}"><link data-locale-alternate rel="alternate" hreflang="en" href="/en/{route}">'
     asset_prefix = '' if page.parent == DIST else '/'
     source = source.replace('</head>', alternates + f'<link rel="stylesheet" href="{asset_prefix}locale.css"></head>')
@@ -91,6 +103,8 @@ for page in source_pages:
             attr, url = url_match.group(1), url_match.group(2)
             parsed = urlsplit(url)
             if parsed.scheme or parsed.netloc or not parsed.path:return url_match.group()
+            if tag_name == 'a' and parsed.path.startswith('/products/'):
+                return attr + '="/en' + url + '"'
             target = (DIST / parsed.path.lstrip('/')) if parsed.path.startswith('/') else (page.parent / parsed.path)
             target = target.resolve()
             if not target.is_relative_to(DIST):return url_match.group()
@@ -120,7 +134,7 @@ for page in source_pages:
     english_path.write_text(english)
 
 for script in sorted(p for p in DIST.rglob('*.js') if EN not in p.parents):
-    if script.name == 'language-switch.js':
+    if script.name in {'language-switch.js', 'blog.js', 'solutions-logos.js'}:
         continue
     english = translate(script.read_text()).replace("'zh-CN'", "'en-US'").replace('"zh-CN"', '"en-US"')
     output = EN / script.relative_to(DIST)
@@ -131,4 +145,13 @@ if data.exists():
     (locale_source / 'catalog-products.en.json').write_text(translate(data.read_text()))
 if Path(__file__).resolve() != (locale_source / 'build-english.py').resolve():
     shutil.copyfile(__file__, locale_source / 'build-english.py')
+blog_builder = ROOT / 'scripts/build-blog.py'
+if blog_builder.exists():
+    subprocess.run(['python', str(blog_builder), '--root', str(ROOT)], check=True)
+product_builder = ROOT / 'scripts/build-product-pages.py'
+if product_builder.exists():
+    subprocess.run(['python', str(product_builder), '--root', str(ROOT)], check=True)
+seo_builder = ROOT / 'scripts/build_seo.py'
+if seo_builder.exists():
+    subprocess.run(['python', str(seo_builder), '--root', str(ROOT)], check=True)
 print(f'Generated {len(list(EN.rglob("*.html")))} English pages and {len(list(EN.rglob("*.js")))} localized scripts from {len(translations)} translations.')

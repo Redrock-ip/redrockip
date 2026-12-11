@@ -1,0 +1,70 @@
+(() => {
+  'use strict';
+
+  const storageKey = 'redrock-theme';
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const nightColor = themeColor?.content;
+  let toggle;
+
+  function applyTheme(theme) {
+    const day = theme === 'day';
+    root.dataset.theme = day ? 'day' : 'night';
+    if (themeColor) themeColor.content = day ? '#fff8f6' : nightColor;
+    if (!toggle) return;
+
+    const english = root.lang.startsWith('en');
+    const label = day
+      ? (english ? 'Switch to night mode' : '切换到夜间模式')
+      : (english ? 'Switch to day mode' : '切换到日间模式');
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
+  let storedTheme;
+  try {
+    storedTheme = localStorage.getItem(storageKey);
+  } catch {
+    // Themes can still switch for this page when browser storage is unavailable.
+  }
+  applyTheme(storedTheme);
+
+  function mountToggle() {
+    const actions = document.querySelector('.workspace-header-right, .auth-header-actions, .header-actions');
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'site-theme-toggle';
+    toggle.innerHTML = `<svg class="site-theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    </svg><svg class="site-theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.7 14.1A8.8 8.8 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/>
+    </svg>`;
+
+    const languageSwitch = actions?.querySelector('.language-switch');
+    if (languageSwitch) languageSwitch.after(toggle);
+    else if (actions) actions.prepend(toggle);
+    else {
+      toggle.classList.add('site-theme-toggle--floating');
+      document.body.append(toggle);
+    }
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'day' ? 'night' : 'day';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(storageKey, nextTheme);
+      } catch {}
+    });
+    applyTheme(root.dataset.theme);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountToggle, { once: true });
+  } else {
+    mountToggle();
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) applyTheme(event.newValue);
+  });
+})();

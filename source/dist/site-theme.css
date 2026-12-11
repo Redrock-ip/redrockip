@@ -1,0 +1,1040 @@
+/* Shared theme control and the REDROCK daylight palette. */
+.site-theme-toggle {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--copy);
+}
+
+.site-theme-toggle:hover { color: var(--link); border-color: var(--red); }
+.site-theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.site-theme-toggle .site-theme-moon, html[data-theme=day] .site-theme-toggle .site-theme-sun { display: none; }
+html[data-theme=day] .site-theme-toggle .site-theme-moon { display: block; }
+.site-theme-toggle--floating { position: fixed; left: 16px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 57; }
+.site-header--capsule .site-theme-toggle { border-color: transparent; background: transparent; }
+.site-header--capsule .site-theme-toggle:hover { background: var(--surface-raised); }
+
+@media (max-width: 560px) {
+  .auth-header { height: auto; min-height: 76px; gap: 12px; }
+  .auth-header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; }
+  .auth-header .text-link { white-space: nowrap; }
+}
+
+html[data-theme=day] {
+  color-scheme: light;
+  --paper: #fff8f6;
+  --surface: #fff;
+  --surface-raised: #faecea;
+  --field: #fff5f3;
+  --ink: #29191c;
+  --copy: #462d33;
+  --muted: #664e54;
+  --subtle: #745b61;
+  --red: #b32d39;
+  --link: #972732;
+  --line: #e6c9ca;
+  --control-line: #a5767d;
+  --action: #ad2532;
+  --action-hover: #8e1825;
+  --focus: #a32331;
+  --theme-selected: #f5d8da;
+  --theme-tint: #fce7e5;
+  --theme-strong-border: #c07882;
+  --theme-success: #176448;
+  --theme-success-surface: #e4f3eb;
+  --theme-warning: #774612;
+  --theme-warning-surface: #fff0dd;
+  --theme-info: #284f8c;
+  --theme-info-surface: #eaf0fc;
+  --theme-shadow: #54202b22;
+  --theme-overlay: #39212b63;
+}
+
+html[data-theme=day] .wordmark-rock { color: var(--ink); }
+html[data-theme=day] :is(.button, .skip-link, .auth-submit) { color: #fff; }
+html[data-theme=day] :is(.button, .auth-submit) { --rock-opacity: .22; }
+html[data-theme=day] .button.light { color: #fff; }
+html[data-theme=day] .button:disabled { opacity: .56; }
+
+html[data-theme=day] .home-flow .rock-strata { opacity: .29; mix-blend-mode: multiply; }
+html[data-theme=day] .home-flow[data-below-hero] .rock-strata { opacity: .16; }
+html[data-theme=day] .home-flow::after {
+  background: linear-gradient(90deg, #fff8f6 0%, #fff8f6d9 30%, #fff8f647 64%, transparent 100%);
+}
+html[data-theme=day] .auth-page-flow {
+  background: radial-gradient(ellipse at 72% 58%, #f8d3d2, transparent 68%), var(--paper);
+}
+html[data-theme=day] .auth-page-flow .rock-strata { opacity: .24; mix-blend-mode: multiply; }
+html[data-theme=day] .auth-page-flow::after { background: linear-gradient(90deg, #fff8f6dc, transparent 76%); }
+html[data-theme=day] :is(.auth-story-copy, .product-detail-intro) { text-shadow: none; }
+html[data-theme=day] .catalog-flow-backdrop { opacity: .38; }
+html[data-theme=day] .solutions-logo:not([aria-pressed=true]) img { filter: grayscale(1) brightness(.56); }
+html[data-theme=day] .solutions-logo:not([aria-pressed=true]) .website-logo-mark::after { mix-blend-mode: multiply; }
+html[data-theme=day] .site-header--capsule[data-stage-ready] > .nav-surface {
+  background: linear-gradient(155deg, #fffcfbf7, #fff5f4fa);
+  border-color: var(--line);
+}
+html[data-theme=day] .site-header--capsule .nav-highlight {
+  background: var(--theme-tint);
+  border-color: var(--line);
+}
+html[data-theme=day] .contact-launcher { color: var(--link); background: var(--surface); }
+html[data-theme=day] .contact-launcher:hover { background: var(--theme-tint); }
+html[data-theme=day] .loading-spinner { color: var(--red); }
+html[data-theme=day] .loading-spinner[data-spinner='arc']::before { border-right-color: var(--red); }
+html[data-theme=day] .loading-spinner[data-spinner='comet']::before {
+  background: conic-gradient(from 40deg, transparent 30%, #e8b0b6 64%, var(--red) 90%, var(--link));
+}
+html[data-theme=day] .loading-spinner[data-spinner='dual']::before { border-right-color: var(--theme-strong-border); }
+html[data-theme=day] .loading-spinner[data-spinner='dual']::after { border-bottom-color: var(--theme-strong-border); border-left-color: var(--red); }
+html[data-theme=day] .input-wrap input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: inset 0 0 0 100px var(--field);
+  caret-color: var(--ink);
+}
+html[data-theme=day] .release-status { color: var(--muted); }
+html[data-theme=day] .release-payment-header { border-color: var(--line); }
+html[data-theme=day] .release-payment-header button { border-color: var(--control-line); color: var(--ink); }
+html[data-theme=day] .payment-status-row h2, html[data-theme=day] .payment-details dd { color: var(--ink); }
+html[data-theme=day] [data-payment-status='paid'] .payment-status-badge {
+  background: var(--theme-success-surface);
+  color: var(--theme-success);
+}
+
+/* Standalone galleries use inline styles for their examples. */
+html[data-theme=day] body:has(:is(.cover-comparison, .loading-gallery, .options-main)) {
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme=day] body:has(.options-main) {
+  --accent: var(--red);
+  --success: var(--theme-success);
+  --border: var(--line);
+  --muted: #664e54;
+}
+html[data-theme=day] :is(.resources .resource, .cover-grid figure, .loading-sample, .option) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+html[data-theme=day] :is(.cover-comparison .cover-article, .cover-grid p, .loading-sample-caption span) {
+  color: var(--muted);
+}
+html[data-theme=day] :is(.loading-sample-tile, .option-order, .option-meter) { background: var(--field); }
+html[data-theme=day] :is(.loading-gallery-control, .options-controls button) {
+  border-color: var(--control-line);
+  background: var(--surface);
+  color: var(--ink);
+}
+html[data-theme=day] .options-controls button[aria-pressed=true] {
+  border-color: var(--theme-strong-border);
+  background: var(--theme-selected);
+  color: var(--link);
+}
+html[data-theme=day] .options-controls button[data-play] {
+  border-color: var(--action);
+  background: var(--action);
+  color: #fff;
+}
+html[data-theme=day] .options-controls button[data-play]:hover { background: var(--action-hover); }
+html[data-theme=day] :is(.option h3, .option-name h2, .option-order dd, .option-receipt .option-amount) {
+  color: var(--ink);
+}
+html[data-theme=day] :is(.options-header, .option-name) { border-color: var(--line); }
+html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-round-check, .option-step-check) {
+  background: var(--theme-success-surface);
+  color: var(--theme-success);
+}
+
+/* Day colors for shared components. */
+
+/* style.css */
+:where(html[data-theme=day])::selection {
+  color: #fff;
+  background-color: var(--action);
+}
+:where(html[data-theme=day]) .skip-link {
+  background-color: var(--action);
+  color: #fff;
+}
+:where(html[data-theme=day]) header { background-color: var(--paper); }
+:where(html[data-theme=day]) header.is-scrolled {
+  border-color: var(--line);
+  box-shadow: 0 12px 40px var(--theme-shadow);
+}
+:where(html[data-theme=day]) nav a:hover,
+:where(html[data-theme=day]) nav a[aria-current] { color: var(--ink); }
+:where(html[data-theme=day]) .login { color: var(--copy); }
+:where(html[data-theme=day]) .login:hover { color: var(--ink); }
+:where(html[data-theme=day]) .button { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .button:hover:not(:disabled, [aria-disabled=true]) { box-shadow: 0 8px 35px var(--theme-shadow); }
+:where(html[data-theme=day]) .hero::before { background: radial-gradient(ellipse at 75% 90%,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 55%); }
+:where(html[data-theme=day]) .hero-backdrop::after { background: linear-gradient(180deg,var(--paper) 0%,color-mix(in srgb, var(--paper) 69%, transparent) 23%,transparent 70%),linear-gradient(90deg,color-mix(in srgb, var(--paper) 72%, transparent) 0%,color-mix(in srgb, var(--paper) 35%, transparent) 38%,transparent 72%); }
+:where(html[data-theme=day]) .eyebrow { color: var(--link); }
+:where(html[data-theme=day]) .eyebrow i { box-shadow: 0 0 12px var(--theme-shadow); }
+:where(html[data-theme=day]) h1 span { color: var(--link); }
+:where(html[data-theme=day]) .text-link:hover { color: var(--link); }
+:where(html[data-theme=day]) .home-flow { background: radial-gradient(ellipse at 78% 42%, color-mix(in srgb, var(--theme-tint) 37%, transparent), transparent 60%); }
+:where(html[data-theme=day]) .home-flow::after { background: linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 56%, transparent) 36%, color-mix(in srgb, var(--paper) 30%, transparent) 68%, transparent 100%); }
+:where(html[data-theme=day]) [data-home-flow] .contact { background-color: var(--paper); }
+:where(html[data-theme=day]) .product::before { background: radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 75%); }
+:where(html[data-theme=day]) .product:hover {
+  border-color: var(--theme-strong-border);
+  box-shadow: 0 18px 40px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .product-badge {
+  border-color: var(--line);
+  background: linear-gradient(145deg,color-mix(in srgb, var(--theme-tint) 47%, transparent),color-mix(in srgb, var(--paper) 30%, transparent));
+  color: var(--link);
+}
+:where(html[data-theme=day]) .product-icon .icon-detail { stroke: var(--red); }
+:where(html[data-theme=day]) .product:hover .product-badge {
+  border-color: var(--theme-strong-border);
+  background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent);
+}
+:where(html[data-theme=day]) .tags span {
+  border-color: var(--line);
+  color: var(--muted);
+}
+:where(html[data-theme=day]) .product>a { border-top-color: var(--line); }
+:where(html[data-theme=day]) .product>a:hover { color: var(--link); }
+:where(html[data-theme=day]) .solutions {
+  border-top-color: var(--line);
+  border-bottom-color: var(--line);
+}
+:where(html[data-theme=day]) .solutions-logo:focus-visible,
+:where(html[data-theme=day]) .solutions-logo-access:focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .solutions .usecase-nav { background: linear-gradient(90deg,color-mix(in srgb, var(--paper) 86%, transparent),color-mix(in srgb, var(--paper) 65%, transparent) 76%,color-mix(in srgb, var(--paper) 40%, transparent)); }
+:where(html[data-theme=day]) .usecase-nav button { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .usecase-nav button:hover { background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent); }
+:where(html[data-theme=day]) .usecase-nav button:hover span { color: var(--ink); }
+:where(html[data-theme=day]) .usecase-nav button[aria-selected=true] {
+  color: var(--link);
+  background: linear-gradient(90deg,color-mix(in srgb, var(--theme-selected) 50%, transparent),transparent);
+}
+:where(html[data-theme=day]) .case-panel {
+  background: radial-gradient(ellipse at 100% 0,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 70%),var(--paper);
+  border-color: var(--line);
+}
+:where(html[data-theme=day]) .solutions .case-panel { background: radial-gradient(ellipse at 100% 0,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 70%),var(--paper); }
+:where(html[data-theme=day]) .case-example { border-top-color: var(--line); }
+:where(html[data-theme=day]) .case-example b { color: var(--link); }
+:where(html[data-theme=day]) .guide li>span { color: var(--link); }
+:where(html[data-theme=day]) summary:hover { color: var(--link); }
+:where(html[data-theme=day]) summary span { color: var(--link); }
+:where(html[data-theme=day]) .contact {
+  border-top-color: var(--line);
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact::before { background: radial-gradient(ellipse at 65% 45%,color-mix(in srgb, var(--theme-tint) 28%, transparent),transparent 45%); }
+:where(html[data-theme=day]) .contact .eyebrow { color: var(--link); }
+:where(html[data-theme=day]) .contact p { color: var(--link); }
+:where(html[data-theme=day]) .button.light { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .contact-right button { color: var(--link); }
+:where(html[data-theme=day]) .contact-right button:hover { color: var(--ink); }
+:where(html[data-theme=day]) #copy-status { color: var(--copy); }
+:where(html[data-theme=day]) .footer-top>a:last-child:hover,
+:where(html[data-theme=day]) .footer-bottom a:hover { color: var(--link); }
+:where(html[data-theme=day]) .motion-control {
+  color: var(--copy);
+  border-color: var(--line);
+  background-color: var(--paper);
+  box-shadow: 0 3px 20px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .motion-control:hover {
+  color: var(--ink);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .motion-icon { color: var(--link); }
+@media (max-width:720px) {
+  :where(html[data-theme=day]) .menu { border-color: var(--line); }
+  :where(html[data-theme=day]) .hero-backdrop::after { background: linear-gradient(180deg,var(--paper) 0%,var(--paper) 49%,color-mix(in srgb, var(--paper) 69%, transparent) 65%,transparent 88%); }
+  :where(html[data-theme=day]) .home-flow::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 55%, transparent), transparent 45%), linear-gradient(90deg, color-mix(in srgb, var(--paper) 74%, transparent), color-mix(in srgb, var(--paper) 30%, transparent) 88%); }
+}
+:where(html[data-theme=day]) .product-carousel-tools>p { color: var(--muted); }
+:where(html[data-theme=day]) .product-carousel-tools strong { color: var(--ink); }
+:where(html[data-theme=day]) .product-carousel-bottom>a { color: var(--copy); }
+
+/* interior.css */
+:where(html[data-theme=day]) .nav-dropdown>summary { color: var(--muted); }
+:where(html[data-theme=day]) .nav-dropdown[open]>summary,
+:where(html[data-theme=day]) .nav-dropdown.is-active>summary { color: var(--ink); }
+:where(html[data-theme=day]) .nav-menu {
+  border-color: var(--line);
+  box-shadow: 0 18px 35px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .nav-menu a { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .nav-menu a:hover { background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent); }
+:where(html[data-theme=day]) .page-intro { background: radial-gradient(ellipse at 95% 0,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 55%); }
+:where(html[data-theme=day]) .chip {
+  border-color: var(--line);
+  background-color: color-mix(in srgb, var(--theme-tint) 15%, transparent);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .empty-state { border-color: var(--line); }
+:where(html[data-theme=day]) .empty-state h3 { color: var(--copy); }
+:where(html[data-theme=day]) .data-table th { color: var(--copy); }
+:where(html[data-theme=day]) .data-table td,
+:where(html[data-theme=day]) .data-table th { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .data-table td { color: var(--link); }
+:where(html[data-theme=day]) .data-table tbody tr:hover { background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent); }
+:where(html[data-theme=day]) .form-field>label { color: var(--copy); }
+:where(html[data-theme=day]) .form-field input[aria-invalid=true],
+:where(html[data-theme=day]) .form-field textarea[aria-invalid=true] { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .status-message {
+  border-left-color: var(--theme-strong-border);
+  background-color: color-mix(in srgb, var(--theme-tint) 28%, transparent);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .button.secondary {
+  color: #fff;
+  border-color: var(--line);
+}
+:where(html[data-theme=day]) .button.secondary:hover { background-color: var(--action-hover); }
+:where(html[data-theme=day]) .card:hover { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .metric { border-color: var(--line); }
+:where(html[data-theme=day]) .metric strong { color: var(--copy); }
+:where(html[data-theme=day]) .footer-group>span { color: var(--copy); }
+:where(html[data-theme=day]) .footer-group a:hover { color: var(--link); }
+:where(html[data-theme=day]) .site-footer .footer-bottom a:hover { color: var(--link); }
+:where(html[data-theme=day]) .site-main a:not(.button):hover { color: var(--link); }
+@media(max-width:900px) {
+  :where(html[data-theme=day]) .site-header nav { border-bottom-color: var(--line); }
+  :where(html[data-theme=day]) .site-header .menu {
+    border-color: var(--line);
+    color: var(--copy);
+  }
+}
+
+/* catalog.css */
+:where(html[data-theme=day]) .catalog-filters button { color: var(--muted); }
+:where(html[data-theme=day]) .catalog-filters button:hover {
+  color: var(--ink);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .catalog-filters button[aria-pressed="true"] {
+  color: var(--link);
+  border-color: var(--theme-strong-border);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .catalog-symbol {
+  border-color: var(--line);
+  background: linear-gradient(145deg,color-mix(in srgb, var(--theme-tint) 56%, transparent),transparent);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .catalog-symbol .icon-detail { stroke: var(--red); }
+:where(html[data-theme=day]) .catalog-detail-link:is(:hover,:focus-visible) { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-ai-line { background: linear-gradient(110deg,var(--surface),var(--paper) 74%); }
+:where(html[data-theme=day]) .catalog-product-copy>p { color: var(--muted); }
+:where(html[data-theme=day]) .catalog-product-copy .chip {
+  border-color: var(--line);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .catalog-usecase { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-usecase h3,
+:where(html[data-theme=day]) .catalog-plan-checklist h4 { color: var(--ink); }
+:where(html[data-theme=day]) .catalog-config { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-config summary { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-config summary span { color: var(--link); }
+:where(html[data-theme=day]) .catalog-config li::marker,
+:where(html[data-theme=day]) .catalog-plan-checklist li::marker { color: var(--link); }
+:where(html[data-theme=day]) .catalog-billing { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-billing strong { color: var(--link); }
+:where(html[data-theme=day]) .catalog-product-actions { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-comparison th,
+:where(html[data-theme=day]) .catalog-comparison td { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .catalog-comparison thead th { color: var(--ink); }
+:where(html[data-theme=day]) .catalog-comparison tbody th { color: var(--link); }
+:where(html[data-theme=day]) .catalog-next { background: linear-gradient(120deg,var(--surface),var(--paper)); }
+:where(html[data-theme=day]) .catalog-plan-tabs>a { color: var(--muted); }
+:where(html[data-theme=day]) .catalog-plan-tabs>a:hover {
+  border-color: var(--theme-strong-border);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .catalog-plan-tabs>a[aria-selected="true"] {
+  border-color: var(--theme-strong-border);
+  color: var(--copy);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .catalog-tab-symbol { color: var(--link); }
+:where(html[data-theme=day]) .catalog-unit { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-unit strong { color: var(--link); }
+:where(html[data-theme=day]) .catalog-plan-checklist { border-left-color: var(--line); }
+:where(html[data-theme=day]) .catalog-price-placeholder { border-color: var(--line); }
+:where(html[data-theme=day]) .catalog-price-placeholder strong { color: var(--ink); }
+:where(html[data-theme=day]) .catalog-price-placeholder>a { color: var(--link); }
+:where(html[data-theme=day]) .catalog-request-form .form-field>label { color: var(--link); }
+:where(html[data-theme=day]) .catalog-request-form input,
+:where(html[data-theme=day]) .catalog-request-form select,
+:where(html[data-theme=day]) .catalog-request-form textarea { color: var(--ink); }
+:where(html[data-theme=day]) .catalog-request-form input:focus,
+:where(html[data-theme=day]) .catalog-request-form select:focus,
+:where(html[data-theme=day]) .catalog-request-form textarea:focus { outline-color: var(--focus); }
+:where(html[data-theme=day]) .catalog-request-result .empty-state { border-color: var(--line); }
+:where(html[data-theme=day]) .catalog-request-result .empty-state>span { color: var(--link); }
+:where(html[data-theme=day]) #request-summary {
+  border-color: var(--line);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .catalog-request-result .status-message { color: var(--link); }
+:where(html[data-theme=day]) .catalog-support { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-support>a { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-notes .card { border-color: var(--line); }
+:where(html[data-theme=day]) .catalog-pricing-footer { border-top-color: var(--line); }
+@media(max-width:760px) {
+  :where(html[data-theme=day]) .catalog-plan-checklist { border-top-color: var(--line); }
+}
+:where(html[data-theme=day]) .catalog-usecase { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-usecase h3 { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-config {
+  border-top-color: var(--line);
+  border-bottom-color: var(--line);
+}
+:where(html[data-theme=day]) .catalog-config summary { color: var(--link); }
+:where(html[data-theme=day]) .catalog-config summary span { color: var(--link); }
+:where(html[data-theme=day]) .catalog-config ul,
+:where(html[data-theme=day]) .catalog-plan-checklist ul { color: var(--link); }
+:where(html[data-theme=day]) .catalog-billing strong { color: var(--link); }
+:where(html[data-theme=day]) .catalog-unit { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-unit strong { color: var(--link); }
+:where(html[data-theme=day]) .catalog-plan-checklist h4 { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-price-placeholder {
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+:where(html[data-theme=day]) .catalog-price-placeholder strong { color: var(--link); }
+:where(html[data-theme=day]) .catalog-usecase { border-top-color: var(--line); }
+:where(html[data-theme=day]) .catalog-usecase h3 { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-config {
+  border-top-color: var(--line);
+  border-bottom-color: var(--line);
+}
+:where(html[data-theme=day]) .catalog-config summary>span { color: var(--link); }
+:where(html[data-theme=day]) .catalog-billing strong { color: var(--link); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-intro-copy>p { color: var(--muted); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-product-copy>p { color: var(--copy); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-filter-status,
+:where(html[data-theme=day]) [data-page="products"] .catalog-index,
+:where(html[data-theme=day]) [data-page="products"] .catalog-en,
+:where(html[data-theme=day]) [data-page="products"] .catalog-footnote { color: var(--muted); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-usecase p,
+:where(html[data-theme=day]) [data-page="products"] .catalog-usecase p.muted,
+:where(html[data-theme=day]) [data-page="products"] .catalog-config ul,
+:where(html[data-theme=day]) [data-page="products"] .catalog-comparison td { color: var(--copy); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-billing>span { color: var(--muted); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-billing strong { color: var(--copy); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-solution:hover {
+  border-color: var(--theme-strong-border);
+  box-shadow: 0 12px 35px var(--theme-shadow);
+}
+:where(html[data-theme=day]) [data-page="products"] .catalog-solution:hover .catalog-symbol { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) [data-page="products"] .catalog-flow-backdrop::after { background: linear-gradient(90deg,color-mix(in srgb, var(--paper) 53%, transparent),transparent 70%); }
+
+/* company-pages.css */
+:where(html[data-theme=day]) .company-search-input #faq-clear { color: var(--link); }
+:where(html[data-theme=day]) .company-faq-filters button:hover { color: var(--ink); }
+:where(html[data-theme=day]) .company-faq-filters button[aria-pressed="true"] {
+  color: var(--ink);
+  border-left-color: var(--theme-strong-border);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .company-faq-filters button[aria-pressed="true"] span { color: var(--link); }
+:where(html[data-theme=day]) .company-faq-filters button:focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .company-faq-search input { color: var(--ink); }
+:where(html[data-theme=day]) .company-faq-search input:focus { outline-color: var(--focus); }
+:where(html[data-theme=day]) .company-faq-group-heading>span { color: var(--link); }
+:where(html[data-theme=day]) .company-faq-results details { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-faq-results details:last-child { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .company-faq-results summary>span { color: var(--link); }
+:where(html[data-theme=day]) .company-faq-results summary:hover { color: var(--link); }
+:where(html[data-theme=day]) .company-faq-results summary:focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .company-faq-answer { color: var(--muted); }
+:where(html[data-theme=day]) .company-faq-answer .text-link { color: var(--copy); }
+:where(html[data-theme=day]) .company-faq-help { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-faq-help a { color: var(--copy); }
+:where(html[data-theme=day]) .company-faq-empty { border-color: var(--line); }
+:where(html[data-theme=day]) .company-support-banner { background: linear-gradient(105deg,var(--surface),var(--paper)); }
+:where(html[data-theme=day]) .company-outline-button { color: var(--ink); }
+:where(html[data-theme=day]) .company-outline-button:hover {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+}
+:where(html[data-theme=day]) .company-quiet-button { color: var(--link); }
+:where(html[data-theme=day]) .company-quiet-button:hover { color: var(--ink); }
+:where(html[data-theme=day]) .company-section-label p { color: var(--copy); }
+:where(html[data-theme=day]) .company-card-number { color: var(--link); }
+:where(html[data-theme=day]) .company-about-products .text-link { color: var(--copy); }
+:where(html[data-theme=day]) .company-about-principles { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-about-principles article { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .company-about-principles article>span { color: var(--link); }
+:where(html[data-theme=day]) .company-facts>div { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-facts dd a:hover { color: var(--link); }
+:where(html[data-theme=day]) .company-contact-aside ul { color: var(--muted); }
+:where(html[data-theme=day]) .company-contact-shortcut { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-contact-email { color: var(--ink); }
+:where(html[data-theme=day]) .company-contact-email:hover { color: var(--link); }
+:where(html[data-theme=day]) .company-contact-form-panel label>span { color: var(--link); }
+:where(html[data-theme=day]) .company-contact-form-panel input,
+:where(html[data-theme=day]) .company-contact-form-panel select,
+:where(html[data-theme=day]) .company-contact-form-panel textarea { color: var(--ink); }
+:where(html[data-theme=day]) .company-contact-form-panel input:focus,
+:where(html[data-theme=day]) .company-contact-form-panel select:focus,
+:where(html[data-theme=day]) .company-contact-form-panel textarea:focus { outline-color: var(--focus); }
+:where(html[data-theme=day]) .company-form-bottom { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-contact-form-panel .status-message,
+:where(html[data-theme=day]) .company-contact-aside .status-message { color: var(--link); }
+:where(html[data-theme=day]) .company-draft-review { border-top-color: var(--line); }
+:where(html[data-theme=day]) .company-draft-review pre { border-color: var(--line); }
+@media (max-width:900px) {
+  :where(html[data-theme=day]) .company-faq-filters button { border-color: var(--line); }
+  :where(html[data-theme=day]) .company-faq-filters button[aria-pressed="true"] { border-color: var(--theme-strong-border); }
+}
+:where(html[data-theme=day]) .company-social-link {
+  color: var(--copy);
+  border-top-color: var(--line);
+}
+:where(html[data-theme=day]) .company-social-link>span:first-child {
+  border-color: var(--line);
+  background-color: color-mix(in srgb, var(--theme-tint) 28%, transparent);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .company-social-link small { color: var(--muted); }
+:where(html[data-theme=day]) .company-social-link>b { color: var(--link); }
+:where(html[data-theme=day]) .company-wecom-open:hover strong { color: var(--link); }
+
+/* tools-pages.css */
+:where(html[data-theme=day]) .tool-inline-note { border-left-color: var(--line); }
+:where(html[data-theme=day]) .tool-inline-note p { color: var(--muted); }
+:where(html[data-theme=day]) .tool-ghost,
+:where(html[data-theme=day]) .tool-secondary { color: var(--muted); }
+:where(html[data-theme=day]) .tool-ghost:hover { color: var(--link); }
+:where(html[data-theme=day]) .tool-secondary { border-color: var(--line); }
+:where(html[data-theme=day]) .tool-secondary:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .tool-steps li>span { color: var(--link); }
+:where(html[data-theme=day]) .tool-notice {
+  border-color: var(--line);
+  background: linear-gradient(135deg,color-mix(in srgb, var(--theme-tint) 44%, transparent),var(--paper));
+}
+:where(html[data-theme=day]) .tool-notice p { color: var(--link); }
+:where(html[data-theme=day]) .tool-error {
+  color: var(--link) !important;
+  border-left-color: var(--theme-strong-border);
+  background-color: color-mix(in srgb, var(--theme-tint) 47%, transparent);
+}
+:where(html[data-theme=day]) .tool-empty { border-color: var(--line); }
+:where(html[data-theme=day]) .tool-result-badge {
+  border-color: var(--line);
+  color: var(--copy);
+  background-color: color-mix(in srgb, var(--theme-tint) 26%, transparent);
+}
+:where(html[data-theme=day]) .tool-result-badge.is-valid {
+  border-color: color-mix(in srgb, var(--theme-success) 66%, transparent);
+  color: var(--copy);
+  background-color: color-mix(in srgb, var(--theme-success-surface) 20%, transparent);
+}
+:where(html[data-theme=day]) .tool-copy-status { color: var(--link); }
+:where(html[data-theme=day]) .tool-device-ready { border-top-color: var(--line); }
+:where(html[data-theme=day]) .tool-device-ready p { color: var(--link); }
+
+/* login.css */
+:where(html[data-theme=day]) .auth-page-flow { background: radial-gradient(ellipse at 19% 40%, var(--surface), transparent 68%),
+    radial-gradient(ellipse at 84% 64%, var(--theme-tint), transparent 72%), var(--surface); }
+:where(html[data-theme=day]) .auth-page-flow::after { background: radial-gradient(ellipse at 25% 44%, color-mix(in srgb, var(--paper) 68%, transparent), transparent 57%),
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 65%, transparent), transparent 30% 80%, color-mix(in srgb, var(--paper) 50%, transparent)); }
+:where(html[data-theme=day]) .preview-badge {
+  border-color: var(--line);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .preview-badge i { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .auth-story-copy { text-shadow: 0 2px 16px transparent; }
+:where(html[data-theme=day]) .preview-notice {
+  border-color: var(--line);
+  color: var(--link);
+  background-color: color-mix(in srgb, var(--theme-tint) 47%, transparent);
+}
+:where(html[data-theme=day]) .form-field>label { color: var(--copy); }
+:where(html[data-theme=day]) .input-wrap input {
+  color: var(--ink);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .input-wrap input:hover { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .input-wrap input:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 23%, transparent); }
+:where(html[data-theme=day]) .input-wrap:focus-within .input-icon { color: var(--link); }
+:where(html[data-theme=day]) .input-wrap input[aria-invalid=true] { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .input-wrap input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 100px var(--theme-shadow) inset;
+}
+:where(html[data-theme=day]) .password-toggle:hover {
+  background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .field-error { color: var(--link); }
+:where(html[data-theme=day]) .caps-warning { color: var(--link); }
+:where(html[data-theme=day]) .remember { color: var(--link); }
+:where(html[data-theme=day]) .remember input { accent-color: var(--action); }
+:where(html[data-theme=day]) .form-options a { color: var(--link); }
+:where(html[data-theme=day]) .form-options a:hover { color: var(--link); }
+:where(html[data-theme=day]) .form-status {
+  color: var(--copy);
+  border-left-color: var(--theme-strong-border);
+  background-color: color-mix(in srgb, var(--theme-tint) 56%, transparent);
+}
+:where(html[data-theme=day]) .auth-divider { color: var(--link); }
+:where(html[data-theme=day]) .auth-divider::before,
+:where(html[data-theme=day]) .auth-divider::after { background-color: var(--surface); }
+:where(html[data-theme=day]) .auth-provider-button { color: var(--ink); }
+:where(html[data-theme=day]) .auth-provider-button:hover:not(:disabled) {
+  background-color: var(--theme-tint);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .auth-provider-availability { color: var(--link); }
+:where(html[data-theme=day]) .register-prompt a { color: var(--link); }
+:where(html[data-theme=day]) .original-login { border-top-color: var(--line); }
+:where(html[data-theme=day]) .original-login a { color: var(--link); }
+:where(html[data-theme=day]) .auth-footer { border-top-color: var(--line); }
+:where(html[data-theme=day]) .auth-footer a:hover { color: var(--link); }
+:where(html[data-theme=day]) .dashboard-preview-link { color: var(--link); }
+:where(html[data-theme=day]) .dashboard-preview-link a:hover { color: var(--link); }
+:where(html[data-theme=day]) .auth-panel .auth-card {
+  border-top-color: var(--theme-strong-border);
+  background: radial-gradient(ellipse at 15% 0%,var(--surface) 0%,var(--surface) 64%);
+  box-shadow: 0 24px 60px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .auth-card :is(button,a):focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .recovery-steps li {
+  border-bottom-color: var(--line);
+  color: var(--link);
+}
+:where(html[data-theme=day]) .recovery-steps li[aria-current=step] {
+  color: var(--ink);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .recovery-steps li span { background-color: var(--surface); }
+:where(html[data-theme=day]) .recovery-steps li[aria-current=step] span { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .recovery-captcha-display {
+  border-color: var(--line);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .recovery-captcha-display img { background-color: #fff; }
+:where(html[data-theme=day]) .account-captcha-sample { color: var(--ink); }
+:where(html[data-theme=day]) .recovery-secondary,
+:where(html[data-theme=day]) .recovery-visibility {
+  border-color: var(--line);
+  color: var(--ink);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .recovery-secondary:hover:enabled,
+:where(html[data-theme=day]) .recovery-visibility:hover:enabled { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .recovery-field-hint,
+:where(html[data-theme=day]) .recovery-destination { color: var(--link); }
+:where(html[data-theme=day]) .recovery-link { color: var(--link); }
+:where(html[data-theme=day]) .register-consent a { color: var(--link); }
+
+/* product-motion.css */
+:where(html[data-theme=day]) .home-product-carousel .product-grid.product-carousel-track { scrollbar-color: var(--control-line) var(--control-line); }
+:where(html[data-theme=day]) .home-product-carousel .product-carousel-track::-webkit-scrollbar-thumb { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] h3 { color: var(--ink); }
+:where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] p,
+:where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] .en { color: var(--muted); }
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-prev],
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-next] {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-prev]:hover:not(:disabled),
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-next]:hover:not(:disabled) {
+  background-color: var(--theme-tint);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-prev]:disabled,
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-next]:disabled { border-color: var(--line); }
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-progress] { background-color: var(--surface); }
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-progress] > span { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .home-product-carousel [data-carousel-count] { color: var(--copy); }
+
+/* contact-widget.css */
+:where(html[data-theme=day]) .contact-launcher {
+  border-color: var(--theme-strong-border);
+  background-color: var(--surface);
+  box-shadow: 0 7px 25px var(--theme-shadow);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact-launcher:hover {
+  background-color: var(--theme-tint);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .contact-dialog {
+  color: var(--ink);
+  box-shadow: 0 24px 90px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .contact-dialog::backdrop { background-color: #39212b63; }
+:where(html[data-theme=day]) .contact-dialog .contact-dialog-header h2 { color: var(--ink); }
+:where(html[data-theme=day]) .contact-dialog-eyebrow { color: var(--link); }
+:where(html[data-theme=day]) .contact-dialog .contact-dialog-intro { color: var(--muted); }
+:where(html[data-theme=day]) .contact-dialog>p:not(#contact-widget-status) { color: var(--muted); }
+:where(html[data-theme=day]) #contact-dialog-close {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) #contact-dialog-close:hover {
+  background-color: var(--theme-tint);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact-dialog .contact-channel { color: var(--ink); }
+:where(html[data-theme=day]) .contact-dialog .contact-channel:hover {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact-dialog .contact-channel svg { color: var(--link); }
+:where(html[data-theme=day]) .contact-dialog .contact-channel>b { color: var(--copy); }
+:where(html[data-theme=day]) .contact-dialog .contact-channel strong { color: var(--ink); }
+:where(html[data-theme=day]) .contact-dialog .contact-channel small { color: var(--muted); }
+:where(html[data-theme=day]) .contact-dialog [data-contact-copy] {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--copy);
+}
+:where(html[data-theme=day]) .contact-dialog [data-contact-copy]:hover {
+  background-color: var(--theme-tint);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) #contact-wecom-toggle { color: var(--ink); }
+:where(html[data-theme=day]) #contact-wecom-toggle:hover,
+:where(html[data-theme=day]) #contact-wecom-toggle[aria-expanded=true] {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-selected);
+}
+:where(html[data-theme=day]) #contact-wecom-toggle [data-wecom-label] { color: var(--link); }
+:where(html[data-theme=day]) #contact-wecom-panel p { color: var(--link); }
+:where(html[data-theme=day]) .contact-qr { border-color: var(--line); }
+:where(html[data-theme=day]) .contact-qr-wrap { border-color: var(--line); }
+:where(html[data-theme=day]) #contact-wecom-panel .contact-qr-note { color: var(--link); }
+:where(html[data-theme=day]) .contact-dialog .contact-qr-large {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact-dialog .contact-qr-large:hover {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) #contact-wecom-panel .contact-qr-pending {
+  border-color: var(--line);
+  color: var(--link);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) #contact-widget-status { color: var(--copy); }
+:where(html[data-theme=day]) [data-contact-copy-status] { color: var(--copy); }
+:where(html[data-theme=day]) [data-contact-copy][data-contact-feedback]::after {
+  border-color: var(--theme-strong-border);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .contact-launcher:focus-visible,
+:where(html[data-theme=day]) #contact-dialog-close:focus-visible,
+:where(html[data-theme=day]) .contact-dialog a:focus-visible,
+:where(html[data-theme=day]) .contact-dialog button:focus-visible { outline-color: var(--focus); }
+
+/* nav-menus.css */
+:where(html[data-theme=day]) .site-header--capsule > .brand,
+:where(html[data-theme=day]) .site-header--capsule #nav,
+:where(html[data-theme=day]) .site-header--capsule .header-actions {
+  background-color: var(--surface);
+  box-shadow: 0 8px 25px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .site-header--capsule.is-scrolled > .brand,
+:where(html[data-theme=day]) .site-header--capsule.is-scrolled #nav,
+:where(html[data-theme=day]) .site-header--capsule.is-scrolled .header-actions { box-shadow: 0 9px 32px var(--theme-shadow); }
+:where(html[data-theme=day]) .site-header--capsule #nav > a,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown > summary { color: var(--copy); }
+:where(html[data-theme=day]) .site-header--capsule #nav > a:hover,
+:where(html[data-theme=day]) .site-header--capsule #nav > a:focus-visible,
+:where(html[data-theme=day]) .site-header--capsule #nav > a[aria-current],
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown > summary:hover,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown > summary:focus-visible,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown[open] > summary,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown.is-active > summary {
+  color: var(--ink);
+  background-color: var(--theme-selected);
+}
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-dropdown > summary::after { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .site-header--capsule .language-switch,
+:where(html[data-theme=day]) .site-header--capsule .nav-account-login { color: var(--copy); }
+:where(html[data-theme=day]) .site-header--capsule .nav-account-login:hover,
+:where(html[data-theme=day]) .site-header--capsule .language-switch:hover {
+  background-color: var(--theme-tint);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .site-header--capsule .mega-panel {
+  box-shadow: 0 25px 70px var(--theme-shadow);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .site-header--capsule a:focus-visible,
+:where(html[data-theme=day]) .site-header--capsule button:focus-visible,
+:where(html[data-theme=day]) .site-header--capsule summary:focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .site-header--capsule .mega-link-group > h2 { color: var(--link); }
+:where(html[data-theme=day]) .site-header--capsule .mega-link:hover,
+:where(html[data-theme=day]) .site-header--capsule .mega-link[aria-current] {
+  background-color: var(--theme-selected);
+  border-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .site-header--capsule .mega-link .mega-icon {
+  border-color: var(--line);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .site-header--capsule .mega-link-copy strong { color: var(--ink); }
+:where(html[data-theme=day]) .site-header--capsule .mega-link-copy small { color: var(--link); }
+:where(html[data-theme=day]) .site-header--capsule .mega-link-arrow { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-eyebrow { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-reference-date { color: var(--muted); }
+:where(html[data-theme=day]) .site-header a.mega-product {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .site-header a.mega-product:hover {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+}
+:where(html[data-theme=day]) .site-header .mega-icon { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-icon .icon-detail { stroke: var(--red); }
+:where(html[data-theme=day]) .site-header .mega-product-top>b { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-description { color: var(--muted); }
+:where(html[data-theme=day]) .site-header .mega-price { border-top-color: var(--line); }
+:where(html[data-theme=day]) .site-header .mega-price strong { color: var(--ink); }
+:where(html[data-theme=day]) .site-header .mega-price>span { color: var(--copy); }
+:where(html[data-theme=day]) .site-header .mega-condition { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-footer { border-top-color: var(--line); }
+:where(html[data-theme=day]) .site-header .mega-footer p { color: var(--muted); }
+:where(html[data-theme=day]) .site-header .mega-footer>a { color: var(--copy); }
+:where(html[data-theme=day]) .site-header a.mega-tool {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .site-header a.mega-tool:hover {
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+}
+:where(html[data-theme=day]) .site-header .mega-tool-icon {
+  color: var(--link);
+  border-color: var(--line);
+  background-color: var(--surface);
+}
+:where(html[data-theme=day]) .site-header .mega-tool>strong>span { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-tool p { color: var(--muted); }
+:where(html[data-theme=day]) .site-header .mega-tool-note {
+  color: var(--link);
+  border-top-color: var(--line);
+}
+:where(html[data-theme=day]) .site-header .mega-panel a:focus-visible,
+:where(html[data-theme=day]) .site-header .nav-dropdown>summary:focus-visible { outline-color: var(--focus); }
+:where(html[data-theme=day]) .pricing-reference-table tbody th {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+:where(html[data-theme=day]) .pricing-reference-table .reference-price { color: var(--ink); }
+:where(html[data-theme=day]) .pricing-reference-table tr:target>* { background-color: var(--surface); }
+:where(html[data-theme=day]) .pricing-reference-note { color: var(--muted); }
+@media(max-width:1040px) {
+  :where(html[data-theme=day]) .site-header--capsule .nav-mobile-actions { border-top-color: var(--line); }
+  :where(html[data-theme=day]) .site-header--capsule .nav-mobile-actions .nav-account-login { border-color: var(--line); }
+  :where(html[data-theme=day]) .site-header--capsule .menu {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+}
+@media(min-width:1041px) {
+  :where(html[data-theme=day]) .site-header--capsule[data-stage-ready] > .nav-surface {
+    border-color: var(--line);
+    background: linear-gradient(156deg,var(--surface),var(--paper) 65%);
+    box-shadow: 0 14px 46px var(--theme-shadow),inset 0 1px transparent;
+  }
+  :where(html[data-theme=day]) .site-header--capsule .nav-surface::after { background: radial-gradient(130px circle at var(--glow-x,50%) var(--glow-y,50%),var(--theme-tint),color-mix(in srgb, var(--theme-tint) 49%, transparent) 50%,transparent 76%); }
+  :where(html[data-theme=day]) .site-header--capsule[data-stage-ready] .nav-highlight {
+    border-color: var(--theme-strong-border);
+    background: linear-gradient(145deg,color-mix(in srgb, var(--theme-selected) 65%, transparent),color-mix(in srgb, var(--theme-selected) 50%, transparent));
+  }
+}
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link:hover,
+:where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link[aria-current] { color: var(--ink); }
+@media (max-width:1040px) {
+  :where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link:hover,
+  :where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link:focus-visible,
+  :where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link[aria-current] { background-color: var(--theme-selected); }
+}
+
+/* payment-preview.css */
+:where(html[data-theme=day]) .payment-preview {
+  background: radial-gradient(ellipse at 50% 0%, var(--surface), transparent 60%), var(--paper);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .loading-preview-link { color: var(--link); }
+:where(html[data-theme=day]) .loading-preview-link:hover { color: var(--ink); }
+:where(html[data-theme=day]) .payment-window {
+  border-color: var(--line);
+  background: radial-gradient(ellipse at 50% 22%, color-mix(in srgb, var(--theme-tint) 42%, transparent), transparent 62%), var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 90px var(--theme-shadow), 0 1px transparent inset;
+}
+:where(html[data-theme=day]) .payment-window::backdrop { background-color: #39212b63; }
+:where(html[data-theme=day]) .payment-window-top { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .payment-preview-tag { color: var(--copy); }
+:where(html[data-theme=day]) .payment-preview-tag::before {
+  background-color: var(--theme-tint);
+  box-shadow: 0 0 12px var(--theme-shadow);
+}
+:where(html[data-theme=day]) .payment-window .language-switch,
+:where(html[data-theme=day]) .payment-close {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .payment-window .language-switch:hover,
+:where(html[data-theme=day]) .payment-close:hover {
+  background-color: var(--theme-tint);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .payment-status-row h2 { color: var(--ink); }
+:where(html[data-theme=day]) .payment-status-row p { color: var(--link); }
+:where(html[data-theme=day]) .payment-status-dots i { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) [data-payment-status='paid'] .payment-status-badge {
+  background-color: var(--theme-success-surface);
+  color: var(--theme-success);
+}
+:where(html[data-theme=day]) .payment-details dt { color: var(--link); }
+:where(html[data-theme=day]) .payment-details dd { color: var(--ink); }
+:where(html[data-theme=day]) .payment-preview .payment-action {
+  border-color: var(--theme-strong-border);
+  background-color: var(--action);
+}
+:where(html[data-theme=day]) .payment-preview .payment-action:hover { background-color: var(--action-hover); }
+:where(html[data-theme=day]) .payment-window .payment-replay {
+  border-color: color-mix(in srgb, var(--theme-success) 66%, transparent);
+  background-color: var(--theme-success-surface);
+}
+:where(html[data-theme=day]) .payment-window .payment-replay:hover { background-color: var(--theme-success-surface); }
+:where(html[data-theme=day]) .payment-motion { color: var(--copy); }
+:where(html[data-theme=day]) .payment-motion:hover { color: var(--ink); }
+:where(html[data-theme=day]) #payment-motion-icon { color: var(--link); }
+
+/* loading-spinner.css */
+:where(html[data-theme=day]) .loading-spinner { color: var(--link); }
+:where(html[data-theme=day]) .navigation-loading-screen { background-color: var(--paper); }
+:where(html[data-theme=day]) .loading-spinner[data-spinner='arc']::before {
+  border-color: var(--line);
+  border-right-color: var(--theme-strong-border);
+}
+:where(html[data-theme=day]) .loading-spinner[data-spinner='comet']::before { background: conic-gradient(from 40deg, transparent 30%, var(--theme-tint) 64%, var(--theme-tint) 90%, var(--theme-tint)); }
+:where(html[data-theme=day]) .loading-spinner[data-spinner='dual']::before,
+:where(html[data-theme=day]) .loading-spinner[data-spinner='dual']::after { border-right-color: var(--line); }
+:where(html[data-theme=day]) .loading-spinner[data-spinner='dual']::after { border-color: transparent transparent var(--theme-strong-border) var(--theme-strong-border); }
+:where(html[data-theme=day]) .loading-spinner[data-spinner='dots']::before { box-shadow: 0 -13px 0 var(--theme-shadow),
+    9px -9px 0 var(--theme-shadow),
+    13px 0 0 var(--theme-shadow),
+    9px 9px 0 var(--theme-shadow),
+    0 13px 0 var(--theme-shadow),
+    -9px 9px 0 var(--theme-shadow),
+    -13px 0 0 var(--theme-shadow),
+    -9px -9px 0 var(--theme-shadow); }
+
+/* locale.css */
+:where(html[data-theme=day]) .language-switch {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .language-switch:hover {
+  color: var(--ink);
+  border-color: var(--theme-strong-border);
+  background-color: var(--theme-tint);
+}
+:where(html[data-theme=day]) .language-switch:focus-visible { outline-color: var(--focus); }
+
+/* blog.css */
+:where(html[data-theme=day]) .blog-page { color: var(--ink); }
+:where(html[data-theme=day]) .blog-intro p,
+:where(html[data-theme=day]) .blog-article-deck { color: var(--copy); }
+:where(html[data-theme=day]) .blog-index-controls { border-top-color: var(--line); }
+:where(html[data-theme=day]) .blog-filters button,
+:where(html[data-theme=day]) .blog-code-copy { color: var(--copy); }
+:where(html[data-theme=day]) .blog-filters button[aria-pressed="true"] {
+  border-color: var(--theme-strong-border);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .blog-filters button:hover,
+:where(html[data-theme=day]) .blog-code-copy:hover { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .blog-count { color: var(--copy); }
+:where(html[data-theme=day]) .blog-card { border-color: var(--line); }
+:where(html[data-theme=day]) .blog-card:hover,
+:where(html[data-theme=day]) .blog-card:focus-within {
+  border-color: var(--theme-strong-border);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--red) 28%, transparent);
+}
+:where(html[data-theme=day]) .blog-cover::after { background: linear-gradient(180deg, transparent 78%, color-mix(in srgb, var(--paper) 30%, transparent)); }
+:where(html[data-theme=day]) .blog-card .blog-cover { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .blog-meta { color: var(--muted); }
+:where(html[data-theme=day]) .blog-category { color: var(--link); }
+:where(html[data-theme=day]) .blog-card p { color: var(--copy); }
+:where(html[data-theme=day]) .blog-featured .blog-cover { border-right-color: var(--line); }
+:where(html[data-theme=day]) .blog-article-hero { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .blog-article-hero .blog-cover { border-color: var(--line); }
+:where(html[data-theme=day]) .blog-back { color: var(--link); }
+:where(html[data-theme=day]) .blog-prose { color: var(--copy); }
+:where(html[data-theme=day]) .blog-prose h2,
+:where(html[data-theme=day]) .blog-prose h3,
+:where(html[data-theme=day]) .blog-prose h4 { color: var(--ink); }
+:where(html[data-theme=day]) .blog-prose h2 { border-top-color: var(--line); }
+:where(html[data-theme=day]) .blog-prose a { color: var(--link); }
+:where(html[data-theme=day]) .blog-prose li::marker { color: var(--link); }
+:where(html[data-theme=day]) .blog-prose details { border-bottom-color: var(--line); }
+:where(html[data-theme=day]) .blog-prose details summary { color: var(--ink); }
+:where(html[data-theme=day]) .blog-prose details summary::marker { color: var(--link); }
+:where(html[data-theme=day]) .blog-prose :not(pre) > code {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .blog-prose pre {
+  border-color: var(--line);
+  color: var(--ink);
+}
+:where(html[data-theme=day]) .blog-toc { border-left-color: var(--line); }
+:where(html[data-theme=day]) .blog-toc h2 { color: var(--ink); }
+:where(html[data-theme=day]) .blog-toc li a { color: var(--copy); }
+:where(html[data-theme=day]) .blog-toc li a:hover { color: var(--link); }
+:where(html[data-theme=day]) .blog-related { border-top-color: var(--line); }
+@media (max-width: 800px) {
+  :where(html[data-theme=day]) .blog-featured .blog-cover { border-bottom-color: var(--line); }
+}
+
+/* product-detail.css */
+:where(html[data-theme=day]) .product-detail-crumbs ol { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-crumbs a { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-intro { text-shadow: 0 1px 12px transparent; }
+:where(html[data-theme=day]) .product-detail-intro .product-detail-starting-rate { color: var(--ink); }
+:where(html[data-theme=day]) .product-detail-starting-rate strong { color: var(--link); }
+:where(html[data-theme=day]) .product-detail .text-link,
+:where(html[data-theme=day]) .product-detail-resources a { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-terms > div { border-top-color: var(--line); }
+:where(html[data-theme=day]) .product-detail-terms dt { color: var(--link); }
+:where(html[data-theme=day]) .product-detail-terms dd { color: var(--ink); }
+:where(html[data-theme=day]) .product-detail-terms-note { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-grid ul,
+:where(html[data-theme=day]) .product-detail-grid ol { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-faq section { border-top-color: var(--line); }
+:where(html[data-theme=day]) .product-detail-faq p { color: var(--copy); }
+:where(html[data-theme=day]) .product-detail-related a { color: var(--ink); }
+:where(html[data-theme=day]) .product-detail-related a:hover { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .product-detail-related a span { color: var(--copy); }

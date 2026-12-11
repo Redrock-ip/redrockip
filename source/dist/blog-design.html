@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090708">
+  <title>博客封面对比 · REDROCK</title>
+  <link rel="icon" href="/assets/logo.jpg">
+  <script src="/site-theme.js?v=1" data-site-theme=""></script><link rel="stylesheet" href="/style.css?theme=contrast">
+  <style>
+    body { background: #090708; color: #f3edef; }
+    .cover-comparison { width: min(100% - 32px, 1280px); margin: 0 auto; padding: clamp(26px, 6vw, 66px) 0 40px; }
+    .cover-comparison h1 { margin: 0; font-size: clamp(27px, 4.5vw, 46px); line-height: 1.2; }
+    .cover-comparison .cover-article { margin: 10px 0 25px; color: #c9bdc2; font-size: 15px; }
+    .cover-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .cover-grid figure { margin: 0; overflow: hidden; border: 1px solid #372e33; border-radius: 8px; background: #141114; }
+    .cover-grid a { display: block; }
+    .cover-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #100e10; }
+    .cover-grid figcaption { padding: 15px; }
+    .cover-grid h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+    .cover-grid p { margin: 6px 0 0; color: #c9bdc2; font-size: 13px; }
+    @media (max-width: 760px) { .cover-grid { grid-template-columns: 1fr; margin-inline: auto; max-width: 570px; } }
+  </style>
+<link rel="stylesheet" href="/site-theme.css?v=1" data-site-theme=""><meta name="robots" content="noindex, follow"></head>
+<body>
+  <main class="cover-comparison">
+    <h1>博客封面对比</h1>
+    <p class="cover-article">用 Python 和 X API 获取 Twitter 公开帖子</p>
+    <div class="cover-grid">
+      <figure>
+        <a href="/assets/blog-design/editorial.webp" aria-label="查看杂志摄影封面大图">
+          <img src="/assets/blog-design/editorial.webp" width="1440" height="810" alt="黑白摄影风格的电脑和索引卡，带少量红色点缀">
+        </a>
+        <figcaption><h2>杂志摄影</h2><p>黑白画面、胶片颗粒与一处红色点缀。</p></figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/blog-design/geometric.webp" aria-label="查看极简几何封面大图">
+          <img src="/assets/blog-design/geometric.webp" width="1440" height="810" alt="以黑、白、红色矩形和点阵组成的平面构图">
+        </a>
+        <figcaption><h2>极简几何</h2><p>平面块面、规则点阵和清晰留白。</p></figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/blog-design/abstract.webp" aria-label="查看抽象粒子封面大图">
+          <img src="/assets/blog-design/abstract.webp" width="1440" height="810" alt="由灰白粒子和少量赤红光点形成的抽象折叠平面">
+        </a>
+        <figcaption><h2>抽象粒子</h2><p>细颗粒构成的抽象图形，银灰为主。</p></figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

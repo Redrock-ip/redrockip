@@ -9,7 +9,7 @@
   "30 天": "30 days",
   "静态住宅代理": "Static Residential",
   "使用相对固定的住宅出口，为持续会话安排连接。": "Use a relatively fixed residential exit for persistent sessions.",
-  "移动代理": "Mobile Proxies",
+  "动态移动住宅": "Rotating Mobile Residential",
   "在移动网络环境中，检查应用访问与页面体验。": "Check app access and page experience through mobile networks.",
   "数据中心代理": "Datacenter Proxies",
   "面向常规数据访问与授权自动化任务的机房网络。": "Datacenter network exits for routine data access and authorized automation.",

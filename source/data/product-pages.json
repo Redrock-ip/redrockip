@@ -6,13 +6,13 @@
     "zh": {
       "title": "动态住宅代理",
       "summary": "按配置轮换住宅 IP，适合需要多个网络出口的公开数据访问、价格观察和市场研究。按流量选购，可在控制台查看用量。",
-      "use": ["动态住宅代理和移动代理都可用于公开数据采集、价格观察和应用测试。", "动态住宅代理的每 GB 参考起价较低，适合预算有限的任务。更看重会话稳定性时，可优先考虑移动代理。"],
+      "use": ["动态住宅代理和动态移动住宅都可用于公开数据采集、价格观察和应用测试。", "动态住宅代理的每 GB 参考起价较低，适合预算有限的任务。更看重会话稳定性时，可优先考虑动态移动住宅。"],
       "faq": [["轮换和保持会话有什么区别？", "轮换适合可独立完成的请求；如果同一次操作包含多步，请先核对所选配置的会话保持规则。"], ["套餐按什么计费？", "按 GB 购买流量。选购时查看有效期、用量统计口径以及所需地区。"]]
     },
     "en": {
       "title": "Rotating Residential Proxies",
       "summary": "Rotate residential IPs for permitted public data access, price monitoring, and market research. Choose a traffic allowance and track usage in the dashboard.",
-      "use": ["Both rotating residential and mobile proxies can support permitted public data collection, price monitoring, and app testing.", "Rotating residential proxies start at a lower price per GB, which suits tighter budgets. Consider mobile proxies when session stability matters more."],
+      "use": ["Both rotating residential and rotating mobile residential proxies can support permitted public data collection, price monitoring, and app testing.", "Rotating residential proxies start at a lower price per GB, which suits tighter budgets. Consider rotating mobile residential proxies when session stability matters more."],
       "faq": [["When should I rotate or keep a session?", "Rotate for independent requests. When one workflow spans several steps, check session persistence for your selected configuration first."], ["How are rotating residential plans billed?", "Traffic is purchased in GB. Check validity, usage accounting, and available locations when choosing a plan."]]
     }
   },
@@ -37,16 +37,16 @@
     "slug": "mobile",
     "related": ["dynamic", "datacenter"],
     "zh": {
-      "title": "移动代理",
+      "title": "动态移动住宅",
       "summary": "通过移动网络访问目标服务，用于应用测试、移动网页检查以及不同网络环境下的展示核验。",
       "use": ["移动端测试时按照地区与网络环境分组记录页面表现。", "将网络出口作为测试变量，配合测试设备检查应用和网页流程。"],
-      "faq": [["移动代理可以替代真机测试吗？", "移动代理提供移动网络出口。系统、浏览器和设备差异仍需用对应设备或合适的测试环境验证。"], ["可以指定运营商吗？", "可选地区、运营商与网络类型以当前套餐和接入配置为准。若测试有明确要求，请在购买前确认。"]]
+      "faq": [["动态移动住宅可以替代真机测试吗？", "动态移动住宅提供移动网络出口。系统、浏览器和设备差异仍需用对应设备或合适的测试环境验证。"], ["可以指定运营商吗？", "可选地区、运营商与网络类型以当前套餐和接入配置为准。若测试有明确要求，请在购买前确认。"]]
     },
     "en": {
-      "title": "Mobile Proxies",
+      "title": "Rotating Mobile Residential",
       "summary": "Connect through a mobile network exit for app testing, mobile website checks, and display verification across network conditions.",
       "use": ["Group mobile page checks by location and network environment so your results can be compared.", "Use the network exit as one test variable alongside your actual devices and browser profiles."],
-      "faq": [["Can mobile proxies replace real-device testing?", "A mobile proxy supplies a mobile network exit. Verify operating system, browser, and device behavior in a suitable device environment."], ["Can I pick a mobile carrier?", "Available locations, carriers, and network types depend on the current plan. Confirm any required carrier before buying."]]
+      "faq": [["Can rotating mobile residential proxies replace real-device testing?", "A mobile proxy supplies a mobile network exit. Verify operating system, browser, and device behavior in a suitable device environment."], ["Can I pick a mobile carrier?", "Available locations, carriers, and network types depend on the current plan. Confirm any required carrier before buying."]]
     }
   },
   "datacenter": {

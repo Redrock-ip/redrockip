@@ -3,7 +3,7 @@
   const key = 'redrock-preview-journey-v1';
   const initial = () => ({ balanceCents: 2000, nextOrder: 1, orders: [] });
   const products = {
-    dynamic: 'Rotating Residential', static: 'Static Residential', mobile: 'Mobile Proxies',
+    dynamic: 'Rotating Residential', static: 'Static Residential', mobile: 'Rotating Mobile Residential',
     datacenter: 'Datacenter Proxies', 'static-daily': 'Daily Residential', live: 'Live Connection',
     unlimited: 'Bandwidth Plans', short: 'Short-Term Residential'
   };

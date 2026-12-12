@@ -3,7 +3,7 @@
   const products = {
     dynamic: { name: 'Rotating Residential', unit: 'GB', traffic: true },
     static: { name: 'Static Residential', unit: 'IPs', traffic: false },
-    mobile: { name: 'Mobile Proxies', unit: 'GB', traffic: true },
+    mobile: { name: 'Rotating Mobile Residential', unit: 'GB', traffic: true },
     datacenter: { name: 'Datacenter Proxies', unit: 'IPs', traffic: false }
   };
   const page = document.querySelector('main[data-page]');

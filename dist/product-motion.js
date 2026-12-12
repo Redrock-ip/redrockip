@@ -18,16 +18,14 @@
   if(!cards.length)return;
   const previous=wrapper.querySelector('[data-carousel-prev]');
   const next=wrapper.querySelector('[data-carousel-next]');
-  const progress=wrapper.querySelector('[data-carousel-progress]');
-  const fill=progress?.querySelector('span');
   const count=wrapper.querySelector('[data-carousel-count]');
+  let indicatorTimer;
   let offsets=[],widths=[],queued=false,drag=null,suppressClick=false,wheel=null;
   cards.forEach(card=>card.classList.add('is-visible'));
   if(!track.hasAttribute('tabindex'))track.setAttribute('tabindex','0');
   if(!track.hasAttribute('role'))track.setAttribute('role','region');
   if(!track.hasAttribute('aria-label'))track.setAttribute('aria-label','代理产品，可使用左右方向键切换');
   if(count){count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');}
-  progress?.setAttribute('aria-hidden','true');
   const maximum=()=>Math.max(0,track.scrollWidth-track.clientWidth);
   const clamp=left=>Math.max(0,Math.min(maximum(),left));
   const position=()=>clamp(track.scrollLeft);
@@ -51,7 +49,6 @@
     const label=`${String(first+1).padStart(2,'0')}–${String(last+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;
     if(count.textContent!==label)count.textContent=label;
    }
-   if(fill)fill.style.transform=`scaleX(${Math.max(0,Math.min(1,right/Math.max(1,track.scrollWidth)))})`;
    queued=false;
   }
   function queue(){if(queued)return;queued=true;window.requestAnimationFrame(update);}
@@ -103,7 +100,12 @@
   }
   previous?.addEventListener('click',()=>page(-1));
   next?.addEventListener('click',()=>page(1));
-  track.addEventListener('scroll',queue,{passive:true});
+  track.addEventListener('scroll',()=>{
+   queue();
+   wrapper.classList.add('is-scrolling');
+   window.clearTimeout(indicatorTimer);
+   indicatorTimer=window.setTimeout(()=>wrapper.classList.remove('is-scrolling'),180);
+  },{passive:true});
   track.addEventListener('wheel',event=>{
    if(!event.cancelable||event.ctrlKey||event.metaKey||event.altKey||drag)return;
    const mode=event.deltaMode;

@@ -78,11 +78,12 @@ for page in source_pages:
     # Strip only our own injected locale shell to allow repeatable regeneration.
     source = re.sub(r'<a class="language-switch".*?</a>', '', source)
     source = re.sub(r'<link[^>]+data-locale-alternate[^>]*>', '', source)
-    source = re.sub(r'<link rel="stylesheet" href="(?:\.?\.?/)*locale.css">', '', source)
-    source = source.replace('<link rel="stylesheet" href="/locale.css">', '')
+    # SEO attaches theme query parameters after translation. Remove those versions too.
+    source = re.sub(r'<link rel="stylesheet" href="(?:\.?\.?/)*locale\.css(?:\?[^"]*)?">', '', source)
+    source = re.sub(r'<link data-navigation-loading rel="stylesheet" href="/loading-spinner\.css(?:\?[^"]*)?">', '', source)
     source = re.sub(r'<script src="(?:\.?\.?/)*language-switch.js"></script>', '', source)
     source = source.replace('<script src="/language-switch.js"></script>', '')
-    source = source.replace(loading_css, '').replace(loading_script, '')
+    source = source.replace(loading_script, '')
     if route not in loading_excluded:
         source = source.replace('</head>', loading_css + '</head>')
         source = source.replace('</body>', loading_script + '</body>')
@@ -134,7 +135,7 @@ for page in source_pages:
     english_path.write_text(english)
 
 for script in sorted(p for p in DIST.rglob('*.js') if EN not in p.parents):
-    if script.name in {'language-switch.js', 'blog.js', 'solutions-logos.js'}:
+    if script.name in {'language-switch.js', 'blog.js', 'solutions-logos.js', 'site-theme.js'}:
         continue
     english = translate(script.read_text()).replace("'zh-CN'", "'en-US'").replace('"zh-CN"', '"en-US"')
     output = EN / script.relative_to(DIST)

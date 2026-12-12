@@ -18,7 +18,9 @@ LOCALES = {'en': 'en_US', 'zh': 'zh_CN'}
 SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 XHTML_NS = 'http://www.w3.org/1999/xhtml'
 HEAD = re.compile(r'<head\b[^>]*>.*?</head>', re.DOTALL | re.IGNORECASE)
-TOOL_ROUTES = {tool: 'tools/' + tool for tool in ('proxy-checker', 'device-checker')}
+TOOL_ROUTES = {tool: 'tools/' + tool for tool in (
+    'proxy-checker', 'device-checker', 'proxy-shuffler', 'environment-checker', 'claude-checker',
+)}
 # The existing legal pages are served by the production application.
 LEGAL_ROUTES = ('terms', 'privacy')
 

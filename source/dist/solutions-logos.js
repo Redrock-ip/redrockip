@@ -66,10 +66,10 @@
 
   function clearSpans(viewport, blocked, markTop, markBottom) {
     let spans = [[7, viewport.width - 7]];
-    for (const { left, top, right, bottom, padding } of blocked) {
-      if (markTop >= bottom + padding || markBottom <= top - padding) continue;
-      const start = left - viewport.left - padding;
-      const end = right - viewport.left + padding;
+    for (const { left, top, right, bottom } of blocked) {
+      if (markTop >= bottom || markBottom <= top) continue;
+      const start = left - viewport.left;
+      const end = right - viewport.left;
       spans = spans.flatMap(([a, b]) => {
         if (b <= start || a >= end) return [[a, b]];
         const clear = [];
@@ -143,16 +143,18 @@
     const origin = layer.getBoundingClientRect().top;
     const blocked = foreground.map(element => {
       const { left, right, top, bottom } = element.getBoundingClientRect();
-      const padding = element.parentElement.classList.contains('section-head') ? 24 : 5;
+      const isHeading = element.parentElement.classList.contains('section-head');
+      const padX = isHeading ? 24 : 5;
+      const padY = isHeading ? 12 : 5;
       // Reserve both the entrance position and the settled layout position.
       let settled = origin;
       for (let node = element; node && node !== section; node = node.offsetParent) {
         settled += node.offsetTop;
       }
-      return { left, right, top: Math.min(top, settled),
-        bottom: Math.max(bottom, settled + element.offsetHeight), padding };
+      return { left: left - padX, right: right + padX, top: Math.min(top, settled) - padY,
+        bottom: Math.max(bottom, settled + element.offsetHeight) + padY };
     });
-    for (const lane of lanes) {
+    for (const [index, lane] of lanes.entries()) {
       const viewport = lane.viewport.getBoundingClientRect();
       let markTop = Infinity;
       let markBottom = -Infinity;
@@ -163,8 +165,14 @@
         markBottom = Math.max(markBottom, mark.bottom);
         return { button, width: cell.width, left: mark.left - cell.left, right: mark.right - cell.left };
       });
-      const largest = Math.max(0, ...lane.tiles.map(tile => tile.width));
-      lane.cycles = largest > 0 && lane.viewport.scrollWidth - lane.viewport.clientWidth > largest + 4;
+      const step = lane.tiles[0]?.width || 0;
+      // Stagger by half a cell so each row starts with matching side margins.
+      if (!browsing && step && step !== lane.step) {
+        lane.position = index % 2 ? step / 2 : 0;
+        lane.viewport.scrollLeft = lane.position;
+      }
+      lane.step = browsing ? 0 : step;
+      lane.cycles = step > 0 && lane.viewport.scrollWidth - lane.viewport.clientWidth > step + 4;
       lane.spans = clearSpans(viewport, blocked, markTop, markBottom);
       paint(lane);
     }
@@ -180,7 +188,7 @@
       lanes.forEach(({ viewport, sequence }, index) => {
         const row = manual ? (viewport === access ? browseOrder : []) : laneButtons[index];
         sequence.replaceChildren(...row);
-        viewport.scrollLeft = manual ? 0 : (index % 3) * 22 + index * 3;
+        if (manual) viewport.scrollLeft = 0;
       });
     }
     measure();

@@ -3,7 +3,7 @@
   const key = 'redrock-preview-journey-v1';
   const initial = () => ({ balanceCents: 2000, nextOrder: 1, orders: [] });
   const products = {
-    dynamic: '动态住宅代理', static: '静态住宅代理', mobile: '移动代理',
+    dynamic: '动态住宅代理', static: '静态住宅代理', mobile: '动态移动住宅',
     datacenter: '数据中心代理', 'static-daily': '静态住宅日租', live: '直播专线',
     unlimited: '动态不限量', short: '短效住宅'
   };

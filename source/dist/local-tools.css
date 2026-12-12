@@ -1,0 +1,61 @@
+/* Browser-only utilities use the same page shell and palette as the checkers. */
+.local-intro { display: flex; justify-content: space-between; gap: 22px; align-items: center; padding-block: clamp(36px, 4vw, 60px) 34px; background: none; }
+.local-intro h1 { margin: 10px 0; }
+.local-intro p { margin: 0; max-width: 700px; font-size: .9375rem; line-height: 1.8; color: var(--muted); }
+.local-tools svg, .local-intro svg { width: 19px; height: 19px; flex: none; }
+.local-private { display: flex; align-items: center; flex: none; gap: 8px; font-size: .8125rem; color: var(--copy); }
+.local-private svg { color: var(--red); }
+.local-tools { padding-top: 32px; }
+.local-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.local-tools .panel { border-radius: 12px; padding: clamp(18px,2vw,28px); }
+.local-heading, .local-actions, .local-toolbar { display: flex; gap: 12px; align-items: center; }
+.local-heading, .local-toolbar { justify-content: space-between; }
+.local-heading { margin-bottom: 18px; }
+.local-heading label, .local-tools h2 { font-size: 1.0625rem; font-weight: 600; color: var(--ink); line-height: 1.5; margin: 0; letter-spacing: 0; }
+.local-counter { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.local-counter b { font-weight: 600; color: var(--link); }
+.local-tools .form-field textarea {
+  font: .875rem/1.85 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 16px; border-radius: 7px; height: clamp(230px,33vh,385px);
+  min-height: 160px; resize: vertical; white-space: pre; overflow: auto;
+}
+.local-tools .form-field textarea[readonly] { background-color: var(--paper); }
+.local-tools textarea:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.local-actions { flex-wrap: wrap; }
+.local-pair .local-actions { margin-top: 20px; }
+.local-tools button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 7px; min-height: 43px; padding: 10px 16px; font: inherit; font-size: .875rem; font-weight: 500; }
+.local-tools button:disabled { cursor: not-allowed; }
+.local-tools .local-action { background: var(--surface); border: 1px solid var(--control-line); color: var(--ink); }
+.local-tools .local-action:not(:disabled):hover { border-color: var(--red); color: var(--link); }
+.local-tools .local-clear { border: 0; color: var(--muted); background: none; padding-inline: 5px; }
+.local-tools .local-clear:not(:disabled):hover { color: var(--link); }
+.local-tools .local-status { margin: 17px 0 0; font-size: .875rem; line-height: 1.7; color: var(--link); }
+.local-status:empty { display: none; }
+.local-tools .local-note { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: .875rem; margin: 20px 0 0; }
+.local-note svg { margin-top: 2px; color: var(--link); }
+.local-toolbar { flex-wrap: wrap; margin-bottom: 20px; }
+.local-toolbar p { margin: 0; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.local-toolbar time { color: var(--ink); margin-inline-start: 6px; }
+.local-tools .local-toolbar .local-status { flex-basis: 100%; margin: 0; }
+.local-report h2 { display: flex; gap: 11px; align-items: center; margin-bottom: 12px; }
+.local-report h2 svg { width: 23px; height: 23px; color: var(--red); }
+.local-report dl { margin: 0; }
+.local-report dl>div { display: flex; gap: 10px 20px; justify-content: space-between; padding: 13px 0; font-size: .875rem; line-height: 1.6; }
+.local-report dl>div+div { border-top: 1px solid var(--line); }
+.local-report dl>div:last-child { padding-bottom: 0; }
+.local-report dt { color: var(--muted); }
+.local-report dd { margin: 0; max-width: 62%; text-align: right; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 870px) {
+  .local-pair { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .local-intro { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .local-tools .form-field textarea { height: 190px; font-size: 16px; }
+}
+@media (max-width: 520px) {
+  .local-tools { padding-top: 20px; }
+  .local-tools .local-actions { gap: 8px; }
+  .local-tools button { padding: 10px 12px; font-size: .8125rem; }
+  .local-tools .local-clear { padding-inline: 3px; }
+  .local-report dl>div { flex-wrap: wrap; gap: 4px 10px; }
+  .local-report dd { max-width: 100%; margin-inline-start: auto; }
+  .local-heading label { font-size: 1rem; }
+}

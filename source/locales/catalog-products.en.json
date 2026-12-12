@@ -45,8 +45,8 @@
   },
   {
     "id": "mobile",
-    "name": "Mobile Proxies",
-    "en": "MOBILE PROXIES",
+    "name": "Rotating Mobile Residential",
+    "en": "ROTATING MOBILE RESIDENTIAL",
     "route": "mobile-generator",
     "family": "mobile",
     "icon": "mobile-signal",

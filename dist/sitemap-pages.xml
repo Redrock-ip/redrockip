@@ -13,12 +13,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/products" />
   </url>
   <url>
-    <loc>https://redrock-ip.com/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/pricing" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/pricing" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/pricing" />
-  </url>
-  <url>
     <loc>https://redrock-ip.com/faq</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/faq" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/faq" />
@@ -47,6 +41,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/device-checker" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/device-checker" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/device-checker" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/tools/proxy-shuffler</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/proxy-shuffler" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/proxy-shuffler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/proxy-shuffler" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/tools/environment-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/environment-checker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/environment-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/environment-checker" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/tools/claude-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/claude-checker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/claude-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/claude-checker" />
   </url>
   <url>
     <loc>https://redrock-ip.com/products/rotating-residential</loc>
@@ -127,12 +139,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/products" />
   </url>
   <url>
-    <loc>https://redrock-ip.com/zh/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/pricing" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/pricing" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/pricing" />
-  </url>
-  <url>
     <loc>https://redrock-ip.com/zh/faq</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/faq" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/faq" />
@@ -161,6 +167,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/device-checker" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/device-checker" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/device-checker" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/zh/tools/proxy-shuffler</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/proxy-shuffler" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/proxy-shuffler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/proxy-shuffler" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/zh/tools/environment-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/environment-checker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/environment-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/environment-checker" />
+  </url>
+  <url>
+    <loc>https://redrock-ip.com/zh/tools/claude-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redrock-ip.com/tools/claude-checker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://redrock-ip.com/zh/tools/claude-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redrock-ip.com/tools/claude-checker" />
   </url>
   <url>
     <loc>https://redrock-ip.com/zh/products/rotating-residential</loc>

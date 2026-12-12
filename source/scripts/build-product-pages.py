@@ -5,12 +5,12 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 from lxml import html
 
 from build_seo import SiteSeo
-from pricing_display import coverage, lowest_plan, rate
+from pricing_display import AI_LINE_ICON, PRODUCT_PRICE_GROUPS, coverage, lowest_plan, rate
 
 
 def load(root, name):
@@ -70,7 +70,7 @@ def add_solutions_logos(source, lang, logos):
     if not count:
         raise ValueError('Homepage work scenarios section is missing')
     source = re.sub(r'<script data-solutions-logos[^>]*></script>', '', source)
-    return source.replace('</body>', '<script data-solutions-logos src="/solutions-logos.js?v=brand-mix"></script></body>', 1)
+    return source.replace('</body>', '<script data-solutions-logos src="/solutions-logos.js?v=usecase-center"></script></body>', 1)
 
 
 def link_home_product_cards(source):
@@ -86,34 +86,62 @@ def link_home_product_cards(source):
                     link_card, source, flags=re.S)
     source = source.replace('<p>拖动或左右滑动，浏览全部', '<p>用滚轮、拖动或左右滑动，浏览全部')
     source = source.replace('<p>Drag or swipe to explore all', '<p>Scroll, drag or swipe to explore all')
-    return re.sub(r'((?:href|src)="(?:\.\./)?product-motion\.(?:js|css))(?:\?[^\"]*)?(?=")', r'\1?v=wheel-ease', source)
+    return re.sub(r'((?:href|src)="(?:\.\./)?product-motion\.(?:js|css))(?:\?[^\"]*)?(?=")', r'\1?v=product-strip', source)
 
 
-def update_homepage(source, lang, logos):
+def build_home_product_carousel(source, lang, product):
+    localized = product[lang]
+    title = escape(localized['title'])
+    summary = escape(localized['menu'])
+    tags = ('Model APIs', 'Team workflows') if lang == 'en' else ('模型 API', '团队工作流')
+    target = ('/en' if lang == 'en' else '') + '/products/' + product['slug']
+    icon = AI_LINE_ICON.replace('<svg ', '<svg class="product-icon" focusable="false" ', 1)
+    card = (
+        f'<a class="product" data-product-card data-product-id="ai" href="{target}" '
+        f'aria-labelledby="home-product-ai-title" draggable="false">'
+        f'<div class="product-mark"><span class="product-badge" aria-hidden="true">{icon}</span>'
+        '<span class="product-number"></span></div>'
+        f'<h3 id="home-product-ai-title">{title}</h3><div class="en">AI DEDICATED LINE</div>'
+        f'<p>{summary}</p><div class="tags"><span>{tags[0]}</span><span>{tags[1]}</span></div></a>'
+    )
+    pattern = r'(<div\b[^>]*id="home-product-track"[^>]*>)(.*?)(</div>\s*(?=<div class="product-carousel-bottom"))'
+
+    def update_track(match):
+        entries = re.findall(r'<a\b[^>]*data-product-card\b[^>]*>.*?</a>', match[2], flags=re.S)
+        by_product = {re.search(r'data-product-id="([^"]+)"', entry)[1]: entry for entry in entries}
+        by_product['ai'] = card
+        priority = ('dynamic', 'mobile', 'static', 'ai')
+        cards = [by_product.pop(key) for key in priority] + list(by_product.values())
+        for index, entry in enumerate(cards, 1):
+            cards[index - 1] = re.sub(r'(<span class="product-number">)[^<]*(</span>)',
+                                      rf'\g<1>{index:02d} / {len(cards):02d}\2', entry, count=1)
+        return match[1] + ''.join(cards) + match[3]
+
+    source, count = re.subn(pattern, update_track, source, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('Homepage product card track is missing')
+    for previous, current in (
+        ('八类产品，按需连接。', '九类产品，按需连接。'),
+        ('八类代理产品，可左右滑动', '九类代理产品，可左右滑动'),
+        ('Eight proxy products; swipe left or right to browse', 'Nine proxy products; swipe left or right to browse'),
+        ('Eight products.', 'Nine products.'),
+        ('<strong>8</strong> 类产品', '<strong>9</strong> 类产品'),
+        ('<strong>8</strong> product types', '<strong>9</strong> product types'),
+        ('data-carousel-count>01 — 04 / 08', 'data-carousel-count>01 — 04 / 09'),
+    ):
+        source = source.replace(previous, current)
+    return source
+
+
+def update_homepage(source, lang, logos, ai_product):
     if lang == 'en':
         heading = 'Global Networks<br> <span>In Your Workflow</span>'
-        description = 'Rotating Residential, Static Residential, Mobile and Datacenter Proxies for your business.'
-        benefits = [
-            ('Eight proxy types', 'Compare networks and session options'),
-            ('Plan pricing', 'Choose by traffic, IP count, or bandwidth'),
-            ('One dashboard', 'Manage connections, orders, and usage'),
-        ]
-        intro = 'Why REDROCK'
+        description = 'Choose residential, mobile and datacenter proxies or an AI dedicated line for your business.'
     else:
         heading = '把全球网络<br><span>接入你的工作流</span>'
-        description = '提供动态住宅、静态住宅、移动和数据中心代理，适用于数据采集、市场研究与应用测试。'
-        benefits = [
-            ('八类代理产品', '按网络和会话需求选择'),
-            ('多种计费方式', '按流量、IP 数量或带宽选购'),
-            ('统一控制台', '管理连接、订单和用量'),
-        ]
-        intro = '为什么选择 REDROCK'
+        description = '提供动态住宅、静态住宅、动态移动住宅、数据中心代理与 AI 专线，适用于数据采集、市场研究与应用测试。'
     source = re.sub(r'<h1(?: class="hero-product-title")?>.*?</h1><p class="intro">.*?</p>',
                     f'<h1 class="hero-product-title">{heading}</h1><p class="intro">{description}</p>',
-                    source, count=1, flags=re.S)
-    rows = ''.join(f'<div><h3>{title}</h3><p>{detail}</p></div>' for title, detail in benefits)
-    source = re.sub(r'<section class="principles"(?: aria-labelledby="why-redrock")?>.*?</section>',
-                    f'<section class="principles" aria-labelledby="why-redrock"><h2 id="why-redrock">{intro}</h2>{rows}</section>',
                     source, count=1, flags=re.S)
     backdrop = re.search(r'<div class="hero-backdrop rock-backdrop" aria-hidden="true">(<svg\b.*?</svg>)</div>',
                          source, flags=re.S)
@@ -123,8 +151,9 @@ def update_homepage(source, lang, logos):
         source = re.sub(r'<body\b([^>]*)>', lambda match: f'<body data-home-flow{match[1]}>{artwork}', source, count=1)
     source = re.sub(r'<section class="website-examples"[^>]*>.*?</section>\n?', '', source, count=1, flags=re.S)
     source = re.sub(r'(?<=href=")((?:\.\./)?style\.css)(?:\?[^\"]*)?(?=")',
-                    r'\1?v=home-brand-mix', source, count=1)
-    return add_solutions_logos(link_home_product_cards(source), lang, logos)
+                    r'\1?v=usecase-aligned', source, count=1)
+    source = build_home_product_carousel(link_home_product_cards(source), lang, ai_product)
+    return add_solutions_logos(source, lang, logos)
 
 
 ANIMATED_SCENE_LAYERS = {
@@ -270,20 +299,75 @@ def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
 </main>'''
 
 
-def add_ai_catalogue_link(source, product, lang, prefix):
+def build_catalogue(source, product, lang, prefix):
+    en = lang == 'en'
+    word = lambda zh, english: english if en else zh
     item = product[lang]
-    title = escape(item['title'])
-    label = '查看 AI 专线' if lang == 'zh' else 'Explore AI Dedicated Line'
-    card = f'''<section class="page-shell content-section" id="ai-line-product" aria-labelledby="ai-line-title">
-  <div class="panel catalog-ai-line">
-    <div><h2 id="ai-line-title">{title}</h2><p>{escape(item["menu"])}</p></div>
-    <a class="button" href="{prefix}/products/{product['slug']}">{label}</a>
-  </div>
-</section>
-'''
+    title = word('AI 专线代理', item['title'])
+    path = f'{prefix}/products/{product["slug"]}'
+    icon = AI_LINE_ICON.replace('<svg ', '<svg class="product-icon" focusable="false" ', 1)
+    uses = word('模型 API 联调、AI 应用与团队工作流', 'Model API integration, AI applications and team workflows')
+    billing = word(f'{product["starting_price"]} 起', f'From {product["starting_price"]}')
+    checks = ''.join(f'<li>{escape(check)}</li>' for check in item['checks'])
+    subject = quote(word('产品咨询：', 'Product inquiry: ') + title)
+    ai_card = f'''<article class="catalog-solution panel" id="ai" data-product-family="static" aria-labelledby="product-ai-title">
+<div class="catalog-product-top"><span class="catalog-symbol" aria-hidden="true">{icon}</span><h2 id="product-ai-title"><a class="catalog-detail-link" href="{path}">{title}</a></h2></div>
+<div class="catalog-product-copy"><p>{escape(item["menu"])}</p><div class="catalog-card-tags"><span class="chip">{word('模型 API', 'Model APIs')}</span><span class="chip">{word('专线配置', 'Dedicated Line Setup')}</span></div></div>
+<div class="catalog-product-specs"><div class="catalog-usecase"><h3>{word('使用方向', 'Typical uses')}</h3><p>{uses}</p></div><div class="catalog-billing"><h3>{word('计费与配置', 'Billing &amp; Configuration')}</h3><p>{billing}</p></div></div>
+<details class="catalog-config"><summary>{word('配置前需要确认', 'Before You Configure')} <span aria-hidden="true">+</span></summary><ul>{checks}</ul></details>
+<div class="catalog-product-actions"><a class="text-link" href="mailto:support@redrock-ip.com?subject={subject}" data-open-contact data-contact-product="{title}" aria-haspopup="dialog" aria-controls="contact-dialog">{word('咨询此产品', 'Ask About This Product')} ↗</a><a class="button catalog-purchase-action" href="{path}">{word('查看线路与价格', 'View Route &amp; Pricing')} ↗</a></div>
+</article>'''
+    groups = [(keys[0], labels[int(en)], keys) for labels, keys in PRODUCT_PRICE_GROUPS]
+    order = [key for _, _, keys in groups for key in keys]
+    filters = [('all', word('全部产品', 'All Products'), order), *groups]
+    buttons = ''.join(
+        f'<button type="button" data-product-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label} · {len(keys):02}</button>'
+        for key, label, keys in filters
+    )
+    source = re.sub(r'(<div class="catalog-filters"[^>]*>).*?(</div>)',
+                    lambda match: match[1] + buttons + match[2], source, count=1, flags=re.S)
+    source = re.sub(r'(<p class="catalog-filter-status"[^>]*>).*?(</p>)',
+                    lambda match: match[1] + word(f'显示全部 {len(order)} 类产品', f'Showing all {len(order)} product types') + match[2],
+                    source, count=1, flags=re.S)
+
+    def render_cards(match):
+        markup = re.findall(r'(<article\b[^>]*\bid="([^"]+)"[^>]*>.*?</article>)', match[2], re.S)
+        cards = {key: card for card, key in markup}
+        cards['ai'] = ai_card
+        ordered = [
+            re.sub(r'data-product-family="[^"]+"', f'data-product-family="{family}"', cards[key], count=1)
+            for family, _, keys in groups for key in keys
+        ]
+        return match[1] + '\n'.join(ordered) + match[3]
+
+    source = re.sub(r'(<div class="catalog-solutions">\s*)((?:<article\b.*?</article>\s*)+)(</div>)',
+                    render_cards, source, count=1, flags=re.S)
     source = re.sub(r'<section\b[^>]*\bid="ai-line-product"[^>]*>.*?</section>\n?', '', source, flags=re.S)
-    position = source.index('<section class="page-shell content-section" id="comparison"')
-    return source[:position] + card + source[position:]
+
+    def render_comparison(match):
+        rows = {
+            re.search(r'href="#([^"]+)"', row)[1]: row
+            for row in re.findall(r'<tr\b.*?</tr>', match[2], re.S)
+        }
+        first_check = escape(item['checks'][0])
+        rows['ai'] = f'<tr><th scope="row"><a href="#ai">{title}</a></th><td>{uses}</td><td>{billing}</td><td>{first_check}</td></tr>'
+        return match[1] + ''.join(rows[key] for key in order) + match[3]
+
+    source = re.sub(r'(<div class="table-wrap catalog-comparison"[^>]*>.*?<tbody>)(.*?)(</tbody>)',
+                    render_comparison, source, count=1, flags=re.S)
+    labels = {
+        '探索八类产品': '探索全部产品',
+        'Explore Eight Products': 'Explore All Products',
+        '八类代理套餐': '九类代理产品',
+        'Eight Proxy Plans': 'Nine Proxy Products',
+        '八类产品对比表，可横向滚动': '九类产品对比表，可横向滚动',
+        'Comparison of eight products; scroll horizontally': 'Comparison of nine products; scroll horizontally',
+        '八类产品的使用方向与计费配置': '九类产品的使用方向与计费配置',
+        'Uses and billing configurations for eight product types': 'Uses and billing configurations for nine product types',
+    }
+    for old, new in labels.items():
+        source = source.replace(old, new)
+    return source
 
 
 def write_detail(dist, base, prefix, slug, main, seo):
@@ -354,12 +438,14 @@ def build(root):
     for lang, catalogue in catalogues.items():
         prefix = '/en' if lang == 'en' else ''
         base = dist / 'en' if prefix else dist
-        for name in ('index', 'products', 'pricing'):
+        for name in ('index', 'products'):
             path = base / (name + '.html')
             source = link_products(path.read_text(encoding='utf-8'), products, prefix, name == 'products')
             if name == 'products':
-                source = add_ai_catalogue_link(source, products['ai'], lang, prefix)
-            path.write_text(update_homepage(source, lang, logos) if name == 'index' else source, encoding='utf-8')
+                source = build_catalogue(source, products['ai'], lang, prefix)
+            else:
+                source = update_homepage(source, lang, logos, products['ai'])
+            path.write_text(source, encoding='utf-8')
         entries = {entry['id']: entry for entry in catalogue}
         for key, product in products.items():
             consultation = product.get('consultation')

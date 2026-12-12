@@ -1689,8 +1689,8 @@
   },
   {
     "id": "mobile",
-    "name": "移动代理",
-    "eyebrow": "MOBILE PROXIES",
+    "name": "动态移动住宅",
+    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
     "description": "通过移动网络建立连接，用于移动端体验检查与应用测试。",
     "plans": [
       {

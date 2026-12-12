@@ -26,70 +26,138 @@ html[data-theme=day] .site-theme-toggle .site-theme-moon { display: block; }
   .auth-header .text-link { white-space: nowrap; }
 }
 
+/* White surfaces, slate text and a single red action hierarchy across both shells. */
 html[data-theme=day] {
   color-scheme: light;
-  --paper: #fff8f6;
-  --surface: #fff;
-  --surface-raised: #faecea;
-  --field: #fff5f3;
-  --ink: #29191c;
-  --copy: #462d33;
-  --muted: #664e54;
-  --subtle: #745b61;
-  --red: #b32d39;
-  --link: #972732;
-  --line: #e6c9ca;
-  --control-line: #a5767d;
-  --action: #ad2532;
-  --action-hover: #8e1825;
-  --focus: #a32331;
-  --theme-selected: #f5d8da;
-  --theme-tint: #fce7e5;
-  --theme-strong-border: #c07882;
-  --theme-success: #176448;
-  --theme-success-surface: #e4f3eb;
-  --theme-warning: #774612;
-  --theme-warning-surface: #fff0dd;
-  --theme-info: #284f8c;
-  --theme-info-surface: #eaf0fc;
-  --theme-shadow: #54202b22;
-  --theme-overlay: #39212b63;
+  --paper: #f8fafc;
 }
+html[data-theme=day],
+html[data-theme=day] .workspace-page {
+  --surface: #fff;
+  --surface-raised: #eef2f6;
+  --field: #f5f7fa;
+  --ink: #171b24;
+  --copy: #343f50;
+  --muted: #525f71;
+  --subtle: #5c6879;
+  --line: #dce1e8;
+  --control-line: #7d8898;
+  --red: #d4212e;
+  --link: #b71928;
+  --action: #d21f2d;
+  --action-hover: #b51523;
+  --focus: #bd1627;
+  --theme-selected: #ffebe9;
+  --theme-tint: #fff4f2;
+  --theme-strong-border: #cc5360;
+  --theme-success: #086447;
+  --theme-success-surface: #e5f7ef;
+  --theme-success-border: #84bca9;
+  --theme-warning: #824505;
+  --theme-warning-surface: #fff4df;
+  --theme-warning-border: #d6ae70;
+  --theme-info: #295291;
+  --theme-info-surface: #eaf2ff;
+  --theme-shadow: #192b4514;
+  --theme-overlay: #131d305c;
+  --theme-accent-edge: #f6c9c8;
+}
+
+/* The workspace sets its own night tokens on the body. Keep table hover states neutral. */
+html[data-theme=day] .workspace-page {
+  --workspace-background: #f3f6fa;
+  --workspace-chrome: var(--surface);
+  --field: var(--surface);
+  --theme-tint: #f0f4f8;
+  --theme-chart-fill: color-mix(in srgb, var(--red) 9%, transparent);
+  --theme-focus-ring: color-mix(in srgb, var(--focus) 18%, transparent);
+}
+html[data-theme=day] .workspace-nav a[aria-current] {
+  color: var(--link);
+  border-color: var(--theme-accent-edge);
+}
+html[data-theme=day] .workspace-nav a:hover:not([aria-current]) { border-color: transparent; }
+html[data-theme=day] .balance-metric .workspace-metric-top svg { color: var(--red); }
+html[data-theme=day] :is(.workspace-metric, .workspace-panel) { box-shadow: 0 2px 5px #14243805; }
 
 html[data-theme=day] .wordmark-rock { color: var(--ink); }
 html[data-theme=day] :is(.button, .skip-link, .auth-submit) { color: #fff; }
-html[data-theme=day] :is(.button, .auth-submit) { --rock-opacity: .22; }
+html[data-theme=day] :is(.button, .auth-submit, .ws-button.primary, .ws-recharge .ws-button, .ws-affiliate .ws-button) { --rock-opacity: .16; }
+html[data-theme=day] :is(.catalog-filters button, .catalog-plan-tabs > a, .company-faq-filters button, .contact-launcher) { --rock-opacity: 0; }
 html[data-theme=day] .button.light { color: #fff; }
 html[data-theme=day] .button:disabled { opacity: .56; }
 
-html[data-theme=day] .home-flow .rock-strata { opacity: .29; mix-blend-mode: multiply; }
-html[data-theme=day] .home-flow[data-below-hero] .rock-strata { opacity: .16; }
+/* Paint the existing animated paths from sunlit edges through the red folds. */
+html[data-theme=day] .rock-strata .stratum-edge {
+  stroke: #fff;
+  stroke-opacity: .58;
+}
+html[data-theme=day] .rock-strata .stratum-fill { fill: var(--day-band, #ffe3d9); }
+html[data-theme=day] .stratum[data-layer="0"]  { --day-band: #ffe4da; }
+html[data-theme=day] .stratum[data-layer="1"]  { --day-band: #ffccbe; }
+html[data-theme=day] .stratum[data-layer="2"]  { --day-band: #ffe0d4; }
+html[data-theme=day] .stratum[data-layer="3"]  { --day-band: #ffbba9; }
+html[data-theme=day] .stratum[data-layer="4"]  { --day-band: #ff907e; }
+html[data-theme=day] .stratum[data-layer="5"]  { --day-band: #ffad96; }
+html[data-theme=day] .stratum[data-layer="6"]  { --day-band: #fd7868; }
+html[data-theme=day] .stratum[data-layer="7"]  { --day-band: #f3534b; }
+html[data-theme=day] .stratum[data-layer="8"]  { --day-band: #ff7861; }
+html[data-theme=day] .stratum[data-layer="9"]  { --day-band: #ec3939; }
+html[data-theme=day] .stratum[data-layer="10"] { --day-band: #d62332; }
+html[data-theme=day] .stratum[data-layer="11"] { --day-band: #ed493f; }
+html[data-theme=day] .stratum[data-layer="12"] { --day-band: #c91e30; }
+html[data-theme=day] .stratum[data-layer="13"] { --day-band: #b11c2f; }
+html[data-theme=day] .stratum[data-layer="14"] { --day-band: #d92a35; }
+html[data-theme=day] .stratum[data-layer="15"] { --day-band: #ef5149; }
+html[data-theme=day] .stratum[data-layer="16"] { --day-band: #f87b6b; }
+html[data-theme=day] .stratum[data-layer="17"] { --day-band: #f65c54; }
+html[data-theme=day] .stratum[data-layer="18"] { --day-band: #ff9986; }
+html[data-theme=day] .stratum[data-layer="19"] { --day-band: #ffc0ad; }
+html[data-theme=day] .stratum[data-layer="20"] { --day-band: #ffab9b; }
+html[data-theme=day] .stratum[data-layer="21"] { --day-band: #ffdbce; }
+html[data-theme=day] .home-flow {
+  background: radial-gradient(ellipse at 76% 35%, #fff 5%, transparent 72%), var(--paper);
+}
+html[data-theme=day] .home-flow .rock-strata {
+  opacity: .94;
+  mask-image: linear-gradient(180deg, transparent, #000 12% 46%, transparent 88%);
+}
 html[data-theme=day] .home-flow::after {
-  background: linear-gradient(90deg, #fff8f6 0%, #fff8f6d9 30%, #fff8f647 64%, transparent 100%);
+  background: linear-gradient(90deg, var(--paper) 4%, #f8fafcfa 32%, #f8fafce6 50%, #f8fafcbe 57%, #f8fafc26 70%, transparent 78%);
 }
+html[data-theme=day] .home-flow[data-below-hero] .rock-strata { opacity: .09; }
+html[data-theme=day] .hero .intro { color: var(--copy); }
+html[data-theme=day] :is(.hero, .auth-story) h1 span { color: var(--red); }
 html[data-theme=day] .auth-page-flow {
-  background: radial-gradient(ellipse at 72% 58%, #f8d3d2, transparent 68%), var(--paper);
+  background: radial-gradient(ellipse at 68% 35%, var(--surface), transparent 74%), var(--paper);
 }
-html[data-theme=day] .auth-page-flow .rock-strata { opacity: .24; mix-blend-mode: multiply; }
-html[data-theme=day] .auth-page-flow::after { background: linear-gradient(90deg, #fff8f6dc, transparent 76%); }
+html[data-theme=day] .auth-page-flow .rock-strata { opacity: .58; }
+html[data-theme=day] .auth-page-flow::after {
+  background: linear-gradient(90deg, #f8fafcf7 0%, #f8fafce0 33%, transparent 78%),
+              linear-gradient(180deg, var(--paper), transparent 28% 74%, var(--paper));
+}
 html[data-theme=day] :is(.auth-story-copy, .product-detail-intro) { text-shadow: none; }
-html[data-theme=day] .catalog-flow-backdrop { opacity: .38; }
+html[data-theme=day] .catalog-flow-backdrop { opacity: .58; }
+html[data-theme=day] #catalog-flow-base stop { stop-color: #f76a56; }
+html[data-theme=day] #catalog-flow-base stop:nth-child(2) { stop-color: var(--red); }
+html[data-theme=day] #catalog-flow-light stop:nth-child(3) { stop-color: #ff593c; }
+html[data-theme=day] body[data-page="products"] .catalog-intro > .catalog-flow-backdrop::after {
+  background: linear-gradient(90deg, var(--paper), #f8fafce0 29%, transparent 77%),
+              linear-gradient(180deg, var(--paper), transparent 15% 85%, var(--paper));
+}
 html[data-theme=day] .solutions-logo:not([aria-pressed=true]) img { filter: grayscale(1) brightness(.56); }
 html[data-theme=day] .solutions-logo:not([aria-pressed=true]) .website-logo-mark::after { mix-blend-mode: multiply; }
 html[data-theme=day] .site-header--capsule[data-stage-ready] > .nav-surface {
-  background: linear-gradient(155deg, #fffcfbf7, #fff5f4fa);
+  background: linear-gradient(155deg, #fffffff7, #fbfcfefa);
   border-color: var(--line);
-}
-html[data-theme=day] .site-header--capsule .nav-highlight {
-  background: var(--theme-tint);
-  border-color: var(--line);
+  box-shadow: 0 10px 32px var(--theme-shadow), inset 0 1px #fff;
 }
 html[data-theme=day] .contact-launcher { color: var(--link); background: var(--surface); }
 html[data-theme=day] .contact-launcher:hover { background: var(--theme-tint); }
 html[data-theme=day] .loading-spinner { color: var(--red); }
 html[data-theme=day] .loading-spinner[data-spinner='arc']::before { border-right-color: var(--red); }
 html[data-theme=day] .loading-spinner[data-spinner='comet']::before {
-  background: conic-gradient(from 40deg, transparent 30%, #e8b0b6 64%, var(--red) 90%, var(--link));
+  background: conic-gradient(from 40deg, transparent 30%, var(--theme-accent-edge) 64%, var(--red) 90%, var(--link));
 }
 html[data-theme=day] .loading-spinner[data-spinner='dual']::before { border-right-color: var(--theme-strong-border); }
 html[data-theme=day] .loading-spinner[data-spinner='dual']::after { border-bottom-color: var(--theme-strong-border); border-left-color: var(--red); }
@@ -116,7 +184,7 @@ html[data-theme=day] body:has(.options-main) {
   --accent: var(--red);
   --success: var(--theme-success);
   --border: var(--line);
-  --muted: #664e54;
+  --muted: #525f71;
 }
 html[data-theme=day] :is(.resources .resource, .cover-grid figure, .loading-sample, .option) {
   border-color: var(--line);
@@ -171,7 +239,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) nav a[aria-current] { color: var(--ink); }
 :where(html[data-theme=day]) .login { color: var(--copy); }
 :where(html[data-theme=day]) .login:hover { color: var(--ink); }
-:where(html[data-theme=day]) .button { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .button { border-color: var(--action); }
 :where(html[data-theme=day]) .button:hover:not(:disabled, [aria-disabled=true]) { box-shadow: 0 8px 35px var(--theme-shadow); }
 :where(html[data-theme=day]) .hero::before { background: radial-gradient(ellipse at 75% 90%,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 55%); }
 :where(html[data-theme=day]) .hero-backdrop::after { background: linear-gradient(180deg,var(--paper) 0%,color-mix(in srgb, var(--paper) 69%, transparent) 23%,transparent 70%),linear-gradient(90deg,color-mix(in srgb, var(--paper) 72%, transparent) 0%,color-mix(in srgb, var(--paper) 35%, transparent) 38%,transparent 72%); }
@@ -179,27 +247,26 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .eyebrow i { box-shadow: 0 0 12px var(--theme-shadow); }
 :where(html[data-theme=day]) h1 span { color: var(--link); }
 :where(html[data-theme=day]) .text-link:hover { color: var(--link); }
-:where(html[data-theme=day]) .home-flow { background: radial-gradient(ellipse at 78% 42%, color-mix(in srgb, var(--theme-tint) 37%, transparent), transparent 60%); }
-:where(html[data-theme=day]) .home-flow::after { background: linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 56%, transparent) 36%, color-mix(in srgb, var(--paper) 30%, transparent) 68%, transparent 100%); }
 :where(html[data-theme=day]) [data-home-flow] .contact { background-color: var(--paper); }
-:where(html[data-theme=day]) .product::before { background: radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 75%); }
+:where(html[data-theme=day]) .product::before { background: radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),var(--theme-tint),transparent 75%); }
 :where(html[data-theme=day]) .product:hover {
   border-color: var(--theme-strong-border);
   box-shadow: 0 18px 40px var(--theme-shadow);
 }
 :where(html[data-theme=day]) .product-badge {
-  border-color: var(--line);
-  background: linear-gradient(145deg,color-mix(in srgb, var(--theme-tint) 47%, transparent),color-mix(in srgb, var(--paper) 30%, transparent));
-  color: var(--link);
+  border-color: var(--theme-accent-edge);
+  background: linear-gradient(145deg, var(--theme-tint), var(--surface));
+  color: var(--red);
 }
 :where(html[data-theme=day]) .product-icon .icon-detail { stroke: var(--red); }
 :where(html[data-theme=day]) .product:hover .product-badge {
   border-color: var(--theme-strong-border);
-  background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent);
+  background: var(--theme-tint);
 }
 :where(html[data-theme=day]) .tags span {
   border-color: var(--line);
-  color: var(--muted);
+  background: var(--field);
+  color: var(--copy);
 }
 :where(html[data-theme=day]) .product>a { border-top-color: var(--line); }
 :where(html[data-theme=day]) .product>a:hover { color: var(--link); }
@@ -234,8 +301,8 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 }
 :where(html[data-theme=day]) .contact::before { background: radial-gradient(ellipse at 65% 45%,color-mix(in srgb, var(--theme-tint) 28%, transparent),transparent 45%); }
 :where(html[data-theme=day]) .contact .eyebrow { color: var(--link); }
-:where(html[data-theme=day]) .contact p { color: var(--link); }
-:where(html[data-theme=day]) .button.light { border-color: var(--theme-strong-border); }
+:where(html[data-theme=day]) .contact p { color: var(--copy); }
+:where(html[data-theme=day]) .button.light { border-color: var(--action); }
 :where(html[data-theme=day]) .contact-right button { color: var(--link); }
 :where(html[data-theme=day]) .contact-right button:hover { color: var(--ink); }
 :where(html[data-theme=day]) #copy-status { color: var(--copy); }
@@ -255,7 +322,15 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 @media (max-width:720px) {
   :where(html[data-theme=day]) .menu { border-color: var(--line); }
   :where(html[data-theme=day]) .hero-backdrop::after { background: linear-gradient(180deg,var(--paper) 0%,var(--paper) 49%,color-mix(in srgb, var(--paper) 69%, transparent) 65%,transparent 88%); }
-  :where(html[data-theme=day]) .home-flow::after { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 55%, transparent), transparent 45%), linear-gradient(90deg, color-mix(in srgb, var(--paper) 74%, transparent), color-mix(in srgb, var(--paper) 30%, transparent) 88%); }
+  html[data-theme=day] .home-flow::after {
+    background: linear-gradient(180deg, var(--paper) 3rem, #f8fafcf2 16rem, #f8fafc9e 24rem, transparent 34rem),
+                linear-gradient(90deg, #f8fafcad, transparent 88%);
+  }
+  html[data-theme=day] .home-flow .rock-strata { opacity: .8; }
+  html[data-theme=day] .auth-page-flow .rock-strata { opacity: .32; }
+  html[data-theme=day] body[data-page="products"] .catalog-intro > .catalog-flow-backdrop::after {
+    background: linear-gradient(180deg, var(--paper), #f8fafca8 58%, transparent 86%, var(--paper));
+  }
 }
 :where(html[data-theme=day]) .product-carousel-tools>p { color: var(--muted); }
 :where(html[data-theme=day]) .product-carousel-tools strong { color: var(--ink); }
@@ -274,15 +349,15 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .page-intro { background: radial-gradient(ellipse at 95% 0,color-mix(in srgb, var(--theme-tint) 15%, transparent),transparent 55%); }
 :where(html[data-theme=day]) .chip {
   border-color: var(--line);
-  background-color: color-mix(in srgb, var(--theme-tint) 15%, transparent);
-  color: var(--link);
+  background-color: var(--field);
+  color: var(--copy);
 }
 :where(html[data-theme=day]) .empty-state { border-color: var(--line); }
 :where(html[data-theme=day]) .empty-state h3 { color: var(--copy); }
 :where(html[data-theme=day]) .data-table th { color: var(--copy); }
 :where(html[data-theme=day]) .data-table td,
 :where(html[data-theme=day]) .data-table th { border-bottom-color: var(--line); }
-:where(html[data-theme=day]) .data-table td { color: var(--link); }
+:where(html[data-theme=day]) .data-table td { color: var(--copy); }
 :where(html[data-theme=day]) .data-table tbody tr:hover { background-color: color-mix(in srgb, var(--theme-tint) 50%, transparent); }
 :where(html[data-theme=day]) .form-field>label { color: var(--copy); }
 :where(html[data-theme=day]) .form-field input[aria-invalid=true],
@@ -292,11 +367,16 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   background-color: color-mix(in srgb, var(--theme-tint) 28%, transparent);
   color: var(--link);
 }
-:where(html[data-theme=day]) .button.secondary {
-  color: #fff;
-  border-color: var(--line);
+html[data-theme=day] .button.secondary {
+  background: var(--surface);
+  color: var(--copy);
+  border-color: var(--control-line);
 }
-:where(html[data-theme=day]) .button.secondary:hover { background-color: var(--action-hover); }
+html[data-theme=day] .button.secondary:hover:not(:disabled, [aria-disabled=true]) {
+  background: var(--theme-tint);
+  color: var(--link);
+  border-color: var(--theme-strong-border);
+}
 :where(html[data-theme=day]) .card:hover { border-color: var(--theme-strong-border); }
 :where(html[data-theme=day]) .metric { border-color: var(--line); }
 :where(html[data-theme=day]) .metric strong { color: var(--copy); }
@@ -321,12 +401,12 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .catalog-filters button[aria-pressed="true"] {
   color: var(--link);
   border-color: var(--theme-strong-border);
-  background-color: var(--surface);
+  background-color: var(--theme-selected);
 }
 :where(html[data-theme=day]) .catalog-symbol {
-  border-color: var(--line);
-  background: linear-gradient(145deg,color-mix(in srgb, var(--theme-tint) 56%, transparent),transparent);
-  color: var(--link);
+  border-color: var(--theme-accent-edge);
+  background: var(--theme-tint);
+  color: var(--red);
 }
 :where(html[data-theme=day]) .catalog-symbol .icon-detail { stroke: var(--red); }
 :where(html[data-theme=day]) .catalog-detail-link:is(:hover,:focus-visible) { color: var(--copy); }
@@ -334,13 +414,13 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .catalog-product-copy>p { color: var(--muted); }
 :where(html[data-theme=day]) .catalog-product-copy .chip {
   border-color: var(--line);
-  color: var(--link);
+  color: var(--copy);
 }
 :where(html[data-theme=day]) .catalog-usecase { border-top-color: var(--line); }
 :where(html[data-theme=day]) .catalog-usecase h3,
 :where(html[data-theme=day]) .catalog-plan-checklist h4 { color: var(--ink); }
 :where(html[data-theme=day]) .catalog-config { border-top-color: var(--line); }
-:where(html[data-theme=day]) .catalog-config summary { color: var(--copy); }
+:where(html[data-theme=day]) .catalog-config summary:hover { color: var(--link); }
 :where(html[data-theme=day]) .catalog-config summary span { color: var(--link); }
 :where(html[data-theme=day]) .catalog-config li::marker,
 :where(html[data-theme=day]) .catalog-plan-checklist li::marker { color: var(--link); }
@@ -359,8 +439,8 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 }
 :where(html[data-theme=day]) .catalog-plan-tabs>a[aria-selected="true"] {
   border-color: var(--theme-strong-border);
-  color: var(--copy);
-  background-color: var(--surface);
+  color: var(--link);
+  background-color: var(--theme-selected);
 }
 :where(html[data-theme=day]) .catalog-tab-symbol { color: var(--link); }
 :where(html[data-theme=day]) .catalog-unit { border-top-color: var(--line); }
@@ -369,7 +449,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .catalog-price-placeholder { border-color: var(--line); }
 :where(html[data-theme=day]) .catalog-price-placeholder strong { color: var(--ink); }
 :where(html[data-theme=day]) .catalog-price-placeholder>a { color: var(--link); }
-:where(html[data-theme=day]) .catalog-request-form .form-field>label { color: var(--link); }
+:where(html[data-theme=day]) .catalog-request-form .form-field>label { color: var(--copy); }
 :where(html[data-theme=day]) .catalog-request-form input,
 :where(html[data-theme=day]) .catalog-request-form select,
 :where(html[data-theme=day]) .catalog-request-form textarea { color: var(--ink); }
@@ -396,10 +476,10 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   border-top-color: var(--line);
   border-bottom-color: var(--line);
 }
-:where(html[data-theme=day]) .catalog-config summary { color: var(--link); }
+:where(html[data-theme=day]) .catalog-config summary { color: var(--copy); }
 :where(html[data-theme=day]) .catalog-config summary span { color: var(--link); }
 :where(html[data-theme=day]) .catalog-config ul,
-:where(html[data-theme=day]) .catalog-plan-checklist ul { color: var(--link); }
+:where(html[data-theme=day]) .catalog-plan-checklist ul { color: var(--copy); }
 :where(html[data-theme=day]) .catalog-billing strong { color: var(--link); }
 :where(html[data-theme=day]) .catalog-unit { border-top-color: var(--line); }
 :where(html[data-theme=day]) .catalog-unit strong { color: var(--link); }
@@ -434,15 +514,14 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   box-shadow: 0 12px 35px var(--theme-shadow);
 }
 :where(html[data-theme=day]) [data-page="products"] .catalog-solution:hover .catalog-symbol { border-color: var(--theme-strong-border); }
-:where(html[data-theme=day]) [data-page="products"] .catalog-flow-backdrop::after { background: linear-gradient(90deg,color-mix(in srgb, var(--paper) 53%, transparent),transparent 70%); }
 
 /* company-pages.css */
 :where(html[data-theme=day]) .company-search-input #faq-clear { color: var(--link); }
 :where(html[data-theme=day]) .company-faq-filters button:hover { color: var(--ink); }
 :where(html[data-theme=day]) .company-faq-filters button[aria-pressed="true"] {
-  color: var(--ink);
+  color: var(--link);
   border-left-color: var(--theme-strong-border);
-  background-color: var(--surface);
+  background-color: var(--theme-selected);
 }
 :where(html[data-theme=day]) .company-faq-filters button[aria-pressed="true"] span { color: var(--link); }
 :where(html[data-theme=day]) .company-faq-filters button:focus-visible { outline-color: var(--focus); }
@@ -524,7 +603,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   border-color: var(--line);
   background: linear-gradient(135deg,color-mix(in srgb, var(--theme-tint) 44%, transparent),var(--paper));
 }
-:where(html[data-theme=day]) .tool-notice p { color: var(--link); }
+:where(html[data-theme=day]) .tool-notice p { color: var(--copy); }
 :where(html[data-theme=day]) .tool-error {
   color: var(--link) !important;
   border-left-color: var(--theme-strong-border);
@@ -538,18 +617,14 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 }
 :where(html[data-theme=day]) .tool-result-badge.is-valid {
   border-color: color-mix(in srgb, var(--theme-success) 66%, transparent);
-  color: var(--copy);
-  background-color: color-mix(in srgb, var(--theme-success-surface) 20%, transparent);
+  color: var(--theme-success);
+  background-color: var(--theme-success-surface);
 }
 :where(html[data-theme=day]) .tool-copy-status { color: var(--link); }
 :where(html[data-theme=day]) .tool-device-ready { border-top-color: var(--line); }
-:where(html[data-theme=day]) .tool-device-ready p { color: var(--link); }
+:where(html[data-theme=day]) .tool-device-ready p { color: var(--copy); }
 
 /* login.css */
-:where(html[data-theme=day]) .auth-page-flow { background: radial-gradient(ellipse at 19% 40%, var(--surface), transparent 68%),
-    radial-gradient(ellipse at 84% 64%, var(--theme-tint), transparent 72%), var(--surface); }
-:where(html[data-theme=day]) .auth-page-flow::after { background: radial-gradient(ellipse at 25% 44%, color-mix(in srgb, var(--paper) 68%, transparent), transparent 57%),
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 65%, transparent), transparent 30% 80%, color-mix(in srgb, var(--paper) 50%, transparent)); }
 :where(html[data-theme=day]) .preview-badge {
   border-color: var(--line);
   color: var(--link);
@@ -564,7 +639,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .form-field>label { color: var(--copy); }
 :where(html[data-theme=day]) .input-wrap input {
   color: var(--ink);
-  color: var(--ink);
+  background-color: var(--surface);
 }
 :where(html[data-theme=day]) .input-wrap input:hover { border-color: var(--theme-strong-border); }
 :where(html[data-theme=day]) .input-wrap input:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 23%, transparent); }
@@ -579,8 +654,8 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   color: var(--ink);
 }
 :where(html[data-theme=day]) .field-error { color: var(--link); }
-:where(html[data-theme=day]) .caps-warning { color: var(--link); }
-:where(html[data-theme=day]) .remember { color: var(--link); }
+:where(html[data-theme=day]) .caps-warning { color: var(--theme-warning); }
+:where(html[data-theme=day]) .remember { color: var(--copy); }
 :where(html[data-theme=day]) .remember input { accent-color: var(--action); }
 :where(html[data-theme=day]) .form-options a { color: var(--link); }
 :where(html[data-theme=day]) .form-options a:hover { color: var(--link); }
@@ -589,26 +664,27 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   border-left-color: var(--theme-strong-border);
   background-color: color-mix(in srgb, var(--theme-tint) 56%, transparent);
 }
-:where(html[data-theme=day]) .auth-divider { color: var(--link); }
+:where(html[data-theme=day]) .auth-divider { color: var(--muted); }
 :where(html[data-theme=day]) .auth-divider::before,
-:where(html[data-theme=day]) .auth-divider::after { background-color: var(--surface); }
+:where(html[data-theme=day]) .auth-divider::after { background-color: var(--line); }
 :where(html[data-theme=day]) .auth-provider-button { color: var(--ink); }
 :where(html[data-theme=day]) .auth-provider-button:hover:not(:disabled) {
   background-color: var(--theme-tint);
   border-color: var(--theme-strong-border);
 }
-:where(html[data-theme=day]) .auth-provider-availability { color: var(--link); }
+:where(html[data-theme=day]) .auth-provider-availability { color: var(--muted); }
 :where(html[data-theme=day]) .register-prompt a { color: var(--link); }
 :where(html[data-theme=day]) .original-login { border-top-color: var(--line); }
 :where(html[data-theme=day]) .original-login a { color: var(--link); }
 :where(html[data-theme=day]) .auth-footer { border-top-color: var(--line); }
 :where(html[data-theme=day]) .auth-footer a:hover { color: var(--link); }
-:where(html[data-theme=day]) .dashboard-preview-link { color: var(--link); }
+:where(html[data-theme=day]) .dashboard-preview-link { color: var(--muted); }
 :where(html[data-theme=day]) .dashboard-preview-link a:hover { color: var(--link); }
 :where(html[data-theme=day]) .auth-panel .auth-card {
-  border-top-color: var(--theme-strong-border);
-  background: radial-gradient(ellipse at 15% 0%,var(--surface) 0%,var(--surface) 64%);
-  box-shadow: 0 24px 60px var(--theme-shadow);
+  border-color: var(--line);
+  border-top-color: var(--red);
+  background: var(--surface);
+  box-shadow: 0 20px 60px #15273c12, 0 4px 10px #15273c08;
 }
 :where(html[data-theme=day]) .auth-card :is(button,a):focus-visible { outline-color: var(--focus); }
 :where(html[data-theme=day]) .recovery-steps li {
@@ -636,15 +712,18 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .recovery-secondary:hover:enabled,
 :where(html[data-theme=day]) .recovery-visibility:hover:enabled { background-color: var(--theme-tint); }
 :where(html[data-theme=day]) .recovery-field-hint,
-:where(html[data-theme=day]) .recovery-destination { color: var(--link); }
+:where(html[data-theme=day]) .recovery-destination { color: var(--muted); }
 :where(html[data-theme=day]) .recovery-link { color: var(--link); }
 :where(html[data-theme=day]) .register-consent a { color: var(--link); }
 
 /* product-motion.css */
-:where(html[data-theme=day]) .home-product-carousel .product-grid.product-carousel-track { scrollbar-color: var(--control-line) var(--control-line); }
-:where(html[data-theme=day]) .home-product-carousel .product-carousel-track::-webkit-scrollbar-thumb { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .home-product-carousel {
+  --carousel-rail: var(--line);
+  --carousel-indicator: var(--red);
+  --carousel-indicator-active: var(--action-hover);
+}
 :where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] h3 { color: var(--ink); }
-:where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] p,
+:where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] p { color: var(--copy); }
 :where(html[data-theme=day]) .home-product-carousel .product-carousel-track > [data-product-card] .en { color: var(--muted); }
 :where(html[data-theme=day]) .home-product-carousel [data-carousel-prev],
 :where(html[data-theme=day]) .home-product-carousel [data-carousel-next] {
@@ -658,9 +737,6 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 }
 :where(html[data-theme=day]) .home-product-carousel [data-carousel-prev]:disabled,
 :where(html[data-theme=day]) .home-product-carousel [data-carousel-next]:disabled { border-color: var(--line); }
-:where(html[data-theme=day]) .home-product-carousel [data-carousel-progress] { background-color: var(--surface); }
-:where(html[data-theme=day]) .home-product-carousel [data-carousel-progress] > span { background-color: var(--theme-tint); }
-:where(html[data-theme=day]) .home-product-carousel [data-carousel-count] { color: var(--copy); }
 
 /* contact-widget.css */
 :where(html[data-theme=day]) .contact-launcher {
@@ -673,80 +749,8 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   background-color: var(--theme-tint);
   border-color: var(--theme-strong-border);
 }
-:where(html[data-theme=day]) .contact-dialog {
-  color: var(--ink);
-  box-shadow: 0 24px 90px var(--theme-shadow);
-}
-:where(html[data-theme=day]) .contact-dialog::backdrop { background-color: #39212b63; }
-:where(html[data-theme=day]) .contact-dialog .contact-dialog-header h2 { color: var(--ink); }
-:where(html[data-theme=day]) .contact-dialog-eyebrow { color: var(--link); }
-:where(html[data-theme=day]) .contact-dialog .contact-dialog-intro { color: var(--muted); }
-:where(html[data-theme=day]) .contact-dialog>p:not(#contact-widget-status) { color: var(--muted); }
-:where(html[data-theme=day]) #contact-dialog-close {
-  border-color: var(--line);
-  background-color: var(--surface);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) #contact-dialog-close:hover {
-  background-color: var(--theme-tint);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) .contact-dialog .contact-channel { color: var(--ink); }
-:where(html[data-theme=day]) .contact-dialog .contact-channel:hover {
-  border-color: var(--theme-strong-border);
-  background-color: var(--theme-tint);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) .contact-dialog .contact-channel svg { color: var(--link); }
-:where(html[data-theme=day]) .contact-dialog .contact-channel>b { color: var(--copy); }
-:where(html[data-theme=day]) .contact-dialog .contact-channel strong { color: var(--ink); }
-:where(html[data-theme=day]) .contact-dialog .contact-channel small { color: var(--muted); }
-:where(html[data-theme=day]) .contact-dialog [data-contact-copy] {
-  border-color: var(--line);
-  background-color: var(--surface);
-  color: var(--copy);
-}
-:where(html[data-theme=day]) .contact-dialog [data-contact-copy]:hover {
-  background-color: var(--theme-tint);
-  border-color: var(--theme-strong-border);
-}
-:where(html[data-theme=day]) #contact-wecom-toggle { color: var(--ink); }
-:where(html[data-theme=day]) #contact-wecom-toggle:hover,
-:where(html[data-theme=day]) #contact-wecom-toggle[aria-expanded=true] {
-  border-color: var(--theme-strong-border);
-  background-color: var(--theme-selected);
-}
-:where(html[data-theme=day]) #contact-wecom-toggle [data-wecom-label] { color: var(--link); }
-:where(html[data-theme=day]) #contact-wecom-panel p { color: var(--link); }
-:where(html[data-theme=day]) .contact-qr { border-color: var(--line); }
+:where(html[data-theme=day]) .contact-qr,
 :where(html[data-theme=day]) .contact-qr-wrap { border-color: var(--line); }
-:where(html[data-theme=day]) #contact-wecom-panel .contact-qr-note { color: var(--link); }
-:where(html[data-theme=day]) .contact-dialog .contact-qr-large {
-  border-color: var(--line);
-  background-color: var(--surface);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) .contact-dialog .contact-qr-large:hover {
-  border-color: var(--theme-strong-border);
-  background-color: var(--theme-tint);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) #contact-wecom-panel .contact-qr-pending {
-  border-color: var(--line);
-  color: var(--link);
-  background-color: var(--surface);
-}
-:where(html[data-theme=day]) #contact-widget-status { color: var(--copy); }
-:where(html[data-theme=day]) [data-contact-copy-status] { color: var(--copy); }
-:where(html[data-theme=day]) [data-contact-copy][data-contact-feedback]::after {
-  border-color: var(--theme-strong-border);
-  background-color: var(--surface);
-  color: var(--ink);
-}
-:where(html[data-theme=day]) .contact-launcher:focus-visible,
-:where(html[data-theme=day]) #contact-dialog-close:focus-visible,
-:where(html[data-theme=day]) .contact-dialog a:focus-visible,
-:where(html[data-theme=day]) .contact-dialog button:focus-visible { outline-color: var(--focus); }
 
 /* nav-menus.css */
 :where(html[data-theme=day]) .site-header--capsule > .brand,
@@ -797,7 +801,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   background-color: var(--surface);
 }
 :where(html[data-theme=day]) .site-header--capsule .mega-link-copy strong { color: var(--ink); }
-:where(html[data-theme=day]) .site-header--capsule .mega-link-copy small { color: var(--link); }
+:where(html[data-theme=day]) .site-header--capsule .mega-link-copy small { color: var(--muted); }
 :where(html[data-theme=day]) .site-header--capsule .mega-link-arrow { color: var(--link); }
 :where(html[data-theme=day]) .site-header .mega-eyebrow { color: var(--link); }
 :where(html[data-theme=day]) .site-header .mega-reference-date { color: var(--muted); }
@@ -814,9 +818,9 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .site-header .mega-product-top>b { color: var(--link); }
 :where(html[data-theme=day]) .site-header .mega-description { color: var(--muted); }
 :where(html[data-theme=day]) .site-header .mega-price { border-top-color: var(--line); }
-:where(html[data-theme=day]) .site-header .mega-price strong { color: var(--ink); }
+:where(html[data-theme=day]) .site-header .mega-price strong { color: var(--link); }
 :where(html[data-theme=day]) .site-header .mega-price>span { color: var(--copy); }
-:where(html[data-theme=day]) .site-header .mega-condition { color: var(--link); }
+:where(html[data-theme=day]) .site-header .mega-condition { color: var(--muted); }
 :where(html[data-theme=day]) .site-header .mega-footer { border-top-color: var(--line); }
 :where(html[data-theme=day]) .site-header .mega-footer p { color: var(--muted); }
 :where(html[data-theme=day]) .site-header .mega-footer>a { color: var(--copy); }
@@ -845,7 +849,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   color: var(--ink);
   border-bottom-color: var(--line);
 }
-:where(html[data-theme=day]) .pricing-reference-table .reference-price { color: var(--ink); }
+:where(html[data-theme=day]) .pricing-reference-table .reference-price { color: var(--link); }
 :where(html[data-theme=day]) .pricing-reference-table tr:target>* { background-color: var(--surface); }
 :where(html[data-theme=day]) .pricing-reference-note { color: var(--muted); }
 @media(max-width:1040px) {
@@ -858,15 +862,10 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   }
 }
 @media(min-width:1041px) {
-  :where(html[data-theme=day]) .site-header--capsule[data-stage-ready] > .nav-surface {
-    border-color: var(--line);
-    background: linear-gradient(156deg,var(--surface),var(--paper) 65%);
-    box-shadow: 0 14px 46px var(--theme-shadow),inset 0 1px transparent;
-  }
-  :where(html[data-theme=day]) .site-header--capsule .nav-surface::after { background: radial-gradient(130px circle at var(--glow-x,50%) var(--glow-y,50%),var(--theme-tint),color-mix(in srgb, var(--theme-tint) 49%, transparent) 50%,transparent 76%); }
+  :where(html[data-theme=day]) .site-header--capsule .nav-surface::after { background: radial-gradient(130px circle at var(--glow-x,50%) var(--glow-y,50%),var(--theme-strong-border),transparent 76%); }
   :where(html[data-theme=day]) .site-header--capsule[data-stage-ready] .nav-highlight {
-    border-color: var(--theme-strong-border);
-    background: linear-gradient(145deg,color-mix(in srgb, var(--theme-selected) 65%, transparent),color-mix(in srgb, var(--theme-selected) 50%, transparent));
+    border-color: var(--theme-accent-edge);
+    background: var(--theme-tint);
   }
 }
 :where(html[data-theme=day]) .site-header--capsule #nav .nav-split-link:hover,
@@ -890,7 +889,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   color: var(--ink);
   box-shadow: 0 22px 90px var(--theme-shadow), 0 1px transparent inset;
 }
-:where(html[data-theme=day]) .payment-window::backdrop { background-color: #39212b63; }
+:where(html[data-theme=day]) .payment-window::backdrop { background-color: var(--theme-overlay); }
 :where(html[data-theme=day]) .payment-window-top { border-bottom-color: var(--line); }
 :where(html[data-theme=day]) .payment-preview-tag { color: var(--copy); }
 :where(html[data-theme=day]) .payment-preview-tag::before {
@@ -908,24 +907,29 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
   color: var(--ink);
 }
 :where(html[data-theme=day]) .payment-status-row h2 { color: var(--ink); }
-:where(html[data-theme=day]) .payment-status-row p { color: var(--link); }
-:where(html[data-theme=day]) .payment-status-dots i { background-color: var(--theme-tint); }
+:where(html[data-theme=day]) .payment-status-row p { color: var(--copy); }
+:where(html[data-theme=day]) .payment-status-dots i { background-color: var(--red); }
 :where(html[data-theme=day]) [data-payment-status='paid'] .payment-status-badge {
   background-color: var(--theme-success-surface);
   color: var(--theme-success);
 }
-:where(html[data-theme=day]) .payment-details dt { color: var(--link); }
+:where(html[data-theme=day]) .payment-details dt { color: var(--muted); }
 :where(html[data-theme=day]) .payment-details dd { color: var(--ink); }
 :where(html[data-theme=day]) .payment-preview .payment-action {
   border-color: var(--theme-strong-border);
   background-color: var(--action);
 }
 :where(html[data-theme=day]) .payment-preview .payment-action:hover { background-color: var(--action-hover); }
-:where(html[data-theme=day]) .payment-window .payment-replay {
-  border-color: color-mix(in srgb, var(--theme-success) 66%, transparent);
+html[data-theme=day] .payment-window .payment-replay {
+  --rock-opacity: 0;
+  color: var(--theme-success);
+  border-color: var(--theme-success-border);
   background-color: var(--theme-success-surface);
 }
-:where(html[data-theme=day]) .payment-window .payment-replay:hover { background-color: var(--theme-success-surface); }
+html[data-theme=day] .payment-window .payment-replay:hover:not(:disabled, [aria-disabled=true]) {
+  background-color: #d3f2e4;
+  border-color: var(--theme-success);
+}
 :where(html[data-theme=day]) .payment-motion { color: var(--copy); }
 :where(html[data-theme=day]) .payment-motion:hover { color: var(--ink); }
 :where(html[data-theme=day]) #payment-motion-icon { color: var(--link); }
@@ -971,8 +975,8 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .blog-code-copy { color: var(--copy); }
 :where(html[data-theme=day]) .blog-filters button[aria-pressed="true"] {
   border-color: var(--theme-strong-border);
-  background-color: var(--surface);
-  color: var(--ink);
+  background-color: var(--theme-selected);
+  color: var(--link);
 }
 :where(html[data-theme=day]) .blog-filters button:hover,
 :where(html[data-theme=day]) .blog-code-copy:hover { border-color: var(--theme-strong-border); }
@@ -981,7 +985,7 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .blog-card:hover,
 :where(html[data-theme=day]) .blog-card:focus-within {
   border-color: var(--theme-strong-border);
-  box-shadow: 0 14px 38px color-mix(in srgb, var(--red) 28%, transparent);
+  box-shadow: 0 14px 38px var(--theme-shadow);
 }
 :where(html[data-theme=day]) .blog-cover::after { background: linear-gradient(180deg, transparent 78%, color-mix(in srgb, var(--paper) 30%, transparent)); }
 :where(html[data-theme=day]) .blog-card .blog-cover { border-bottom-color: var(--line); }
@@ -1024,11 +1028,11 @@ html[data-theme=day] .options-main[data-state=paid] :is(.option-status, .option-
 :where(html[data-theme=day]) .product-detail-crumbs a { color: var(--copy); }
 :where(html[data-theme=day]) .product-detail-intro { text-shadow: 0 1px 12px transparent; }
 :where(html[data-theme=day]) .product-detail-intro .product-detail-starting-rate { color: var(--ink); }
-:where(html[data-theme=day]) .product-detail-starting-rate strong { color: var(--link); }
+:where(html[data-theme=day]) .product-detail-starting-rate strong { color: var(--red); }
 :where(html[data-theme=day]) .product-detail .text-link,
 :where(html[data-theme=day]) .product-detail-resources a { color: var(--copy); }
 :where(html[data-theme=day]) .product-detail-terms > div { border-top-color: var(--line); }
-:where(html[data-theme=day]) .product-detail-terms dt { color: var(--link); }
+:where(html[data-theme=day]) .product-detail-terms dt { color: var(--muted); }
 :where(html[data-theme=day]) .product-detail-terms dd { color: var(--ink); }
 :where(html[data-theme=day]) .product-detail-terms-note { color: var(--copy); }
 :where(html[data-theme=day]) .product-detail-grid ul,

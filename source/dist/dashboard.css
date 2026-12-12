@@ -43,37 +43,6 @@
   font-size: .9375rem;
 }
 
-html[data-theme=day] .workspace-page {
-  --workspace-background: #f5f3f1;
-  --workspace-chrome: #fcfbfa;
-  --surface: #fffdfc;
-  --surface-raised: #eeebe9;
-  --field: #fff;
-  --ink: #292426;
-  --copy: #443d40;
-  --muted: #62585c;
-  --subtle: #706569;
-  --line: #ded8d5;
-  --control-line: #8d7f82;
-  --red: #ac2838;
-  --link: #982736;
-  --action: #ae2937;
-  --action-hover: #8d202d;
-  --focus: #982736;
-  --theme-tint: #efebea;
-  --theme-selected: #f6e6e7;
-  --theme-strong-border: #ae6974;
-  --theme-success: #246245;
-  --theme-success-surface: #e6f0e9;
-  --theme-success-border: #97b5a1;
-  --theme-warning: #74491e;
-  --theme-warning-surface: #f7eddf;
-  --theme-warning-border: #bc9e77;
-  --theme-info: #33598c;
-  --theme-shadow: #27202329;
-  --theme-overlay: #27202370;
-}
-
 .workspace-page .eyebrow { color: var(--link); }
 .workspace-page .motion-control { background: var(--workspace-chrome); color: var(--copy); border-color: var(--control-line); }
 .workspace-page .motion-control:hover { color: var(--link); border-color: var(--focus); }

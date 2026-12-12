@@ -74,7 +74,6 @@
 
   // One-shot reveals; observing continues while paused so switching motion back on never hides read content.
   const revealGroups = [
-    ['.principles>p, .principles>div', 80],
     ['.section-head', 0],
     ['.product', 90],
     ['.usecase-nav, .case-panel', 100],
@@ -223,5 +222,6 @@
       status.textContent = 'Copy the email address manually: support@redrock-ip.com';
     }
   });
-  document.querySelector('#year').textContent = new Date().getFullYear();
+  const year = document.querySelector('#year');
+  if (year) year.textContent = new Date().getFullYear();
 })();

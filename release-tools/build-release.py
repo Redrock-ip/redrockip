@@ -131,7 +131,7 @@ def rewrite_page(path, target, seo):
         ids(name)[0].set('id',value)
 
     remove([script for script in document.xpath('//script[@src] | //link[@href]')
-            if PurePosixPath(script.get('src') or script.get('href')).name in REMOVED])
+            if PurePosixPath(urlsplit(script.get('src') or script.get('href')).path).name in REMOVED])
 
     for link in document.xpath('//a[@href]'):
         href = link.get('href')
@@ -141,6 +141,9 @@ def rewrite_page(path, target, seo):
         if not parts.netloc and len(query) != len(parse_qsl(parts.query,keep_blank_values=True)):
             link.set('href',urlunsplit(parts._replace(query=urlencode(query))))
         if parts.netloc in {'redrock-ip.com','www.redrock-ip.com'}:
+            # Only the official site can redeem real codes. Keep this action external.
+            if parts.path == '/dashboard/cdk' and stem == 'cdk':
+                continue
             route = parts.path.rstrip('/')
             file = target / (prefix.lstrip('/') + route).lstrip('/')
             if route and file.with_suffix('.html').is_file():
@@ -150,6 +153,7 @@ def rewrite_page(path, target, seo):
                 link.set('href',prefix + '/' + route.split('/')[-1])
         copy = ' '.join(link.text_content().split())
         replacements = {
+            'Try a demo purchase ↗': 'Choose a plan ↗', 'View Console Preview ↗': 'Open dashboard ↗',
             '模拟选购 ↗': '选购套餐 ↗', 'Simulate purchase ↗': 'Choose a plan ↗',
             '查看配置预览 ↗': '查看配置 ↗', 'View configuration preview ↗': 'View configuration ↗',
             '登录页面预览 ↗': '登录账户 ↗', 'Login page preview ↗': 'Sign in ↗',
@@ -173,14 +177,6 @@ def rewrite_page(path, target, seo):
         remove(class_nodes('hero-demo-link'))
         for n in main.xpath(".//a[@href=$url]",url=prefix+'/login'):
             set_text(n,t('登录控制台 ↗','Sign in to the dashboard ↗'))
-    if stem == 'pricing':
-        for n in ids('all-product-pricing')[0].xpath('.//p[1]'):
-            if '2026' in n.text_content():
-                n.set('data-release-rate-note','')
-        for n in main.xpath(".//a[@href=$url]",url=prefix+'/pricing'):
-            n.set('href',prefix+'/dashboard/purchase')
-            set_text(n,t('查看可选套餐 ↗','View available plans ↗'))
-        write_class('pricing-reference-note', t('起价根据已公布的最低单位价格整理，实际价格以订单报价为准。','Starting rates reflect the lowest published unit price. Your order quote confirms the current price.'))
 
     if stem == 'login':
         remove(class_nodes('dashboard-preview-link') + class_nodes('auth-dashboard-preview'))
@@ -211,10 +207,9 @@ def rewrite_page(path, target, seo):
         for n in main.xpath('.//noscript'):
             set_text(n,js_required)
         for n in main.xpath('.//a[@href]'):
-            if urlsplit(n.get('href')).path == (prefix+'/dashboard' + ('' if stem == 'dashboard' else '/'+stem)):
+            dest = urlsplit(n.get('href'))
+            if not dest.netloc and dest.path == (prefix+'/dashboard' + ('' if stem == 'dashboard' else '/'+stem)):
                 remove([n])
-        for n in document.xpath('//a[@href and contains(@href,"/dashboard/cdk")]'):
-            remove([n])
     if stem == 'dashboard':
         hide('data-mode','notice-open','notice-dialog','orders-table-wrap')
         show('orders-empty','notice-empty')
@@ -484,6 +479,12 @@ def build():
         for path, destination in public_pages:
             destination.parent.mkdir(parents=True, exist_ok=True)
             (staged / path.relative_to(target)).rename(destination)
+        # The published site serves English at the root and Chinese under /zh.
+        (target / '_redirects').write_text(''.join(
+            f'{prefix}/pricing{suffix} {destination}/products 301\n'
+            for prefix, destination in (('', ''), ('/en', ''), ('/zh', '/zh'))
+            for suffix in ('', '/', '.html')
+        ), encoding='utf-8')
         seo.write_sitemaps(target)
         for asset in ('redrock-backend.js','release-runtime.js','release.css','payment-status.js','payment-status.css'):
             shutil.copyfile(TOOLS/asset,target/asset)

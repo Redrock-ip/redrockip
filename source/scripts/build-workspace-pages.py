@@ -4,13 +4,14 @@ import argparse, html, json, re
 from pricing_display import coverage, starting_price
 from purchase_display import build_purchase_data
 
-parser=argparse.ArgumentParser(description='Build the matching purchase, billing, orders, referral and usage workspace pages.')
+parser=argparse.ArgumentParser(description='Build the shared workspace pages, including CDK management.')
 parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parent.parent)
 ROOT=parser.parse_args().root.resolve();DIST=ROOT/'dist'
 pages={
  'purchase':('购买代理','workspace-purchase'),
  'recharge':('账户充值','workspace-recharge'),
  'orders':('订单记录','workspace-records'),
+ 'cdk':('CDK 管理','workspace-cdk'),
  'affiliate':('推广奖励','workspace-affiliate'),
  'usage':('用量统计','workspace-records')
 }
@@ -29,6 +30,7 @@ routes={
  '/dashboard/recharge':'/dashboard/recharge',
  '/dashboard/billing':'/dashboard/recharge',
  '/dashboard/orders':'/dashboard/orders',
+ '/dashboard/cdk':'/dashboard/cdk',
  '/dashboard/affiliate':'/dashboard/affiliate',
  '/dashboard/usage':'/dashboard/usage'
 }
@@ -54,7 +56,6 @@ purchase_script.write_text(purchase_source)
 (ROOT/'locales/workspace-pricing.json').write_text(json.dumps(price_translations, ensure_ascii=False, indent=2)+'\n')
 
 def localize_workspace_links(source):
-    source=re.sub(r'<a\b[^>]*href="https://(?:www\.)?redrock-ip.com/dashboard/cdk[^\"]*"[^>]*>.*?</a>','',source,flags=re.S)
     def anchor(match):
         tag=match.group();href=re.search(r'href="([^\"]*)"',tag)
         if not href:return tag
@@ -171,4 +172,4 @@ for key,(label,style) in pages.items():
         document = document.replace(script, '<script src="/workspace-demo.js"></script>' + script)
     (DIST/'dashboard').mkdir(exist_ok=True)
     (DIST/'dashboard'/(key+'.html')).write_text(document)
-print('Built five workspace pages and removed the CDK link; overview navigation now opens the matching local preview pages.')
+print(f"Built {len(pages)} workspace pages with shared navigation.")

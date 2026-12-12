@@ -70,6 +70,21 @@ def build(source, output, base):
     for page in output.rglob('*.html'):
         update_page(page, output, base)
 
+    # Pages ignores _redirects. Keep existing bookmarks for the merged pricing catalogue.
+    for locale, destination in (('', ''), ('en/', ''), ('zh/', '/zh')):
+        target = base + destination + '/products'
+        label = '产品与价格' if locale == 'zh/' else 'Products and pricing'
+        redirect = (
+            '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, follow">'
+            f'<title>{label} | REDROCK</title>'
+            f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0;url={target}"><a href="{target}">{label}</a>\n'
+        )
+        for filename in ('pricing.html', 'pricing/index.html'):
+            path = output / locale / filename
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(redirect, encoding='utf-8')
+
     if base:
         for style in output.rglob('*.css'):
             original = style.read_text(encoding='utf-8')

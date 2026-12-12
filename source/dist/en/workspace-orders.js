@@ -4,7 +4,7 @@
  if (!page) return;
  const $ = selector => page.querySelector(selector);
  const products = {
-  dynamic: 'Rotating Residential', static: 'Static Residential', mobile: 'Mobile Proxies', datacenter: 'Datacenter Proxies',
+  dynamic: 'Rotating Residential', static: 'Static Residential', mobile: 'Rotating Mobile Residential', datacenter: 'Datacenter Proxies',
   'static-daily': 'Daily Residential', live: 'Live Connection', unlimited: 'Bandwidth Plans', short: 'Short-Term Residential'
  };
  const orders = [

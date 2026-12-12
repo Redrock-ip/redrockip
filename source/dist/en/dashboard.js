@@ -5,7 +5,7 @@
  const sampleOrders=[
   {name:'Rotating Residential · 10 GB',id:'DEMO-1005',amount:'24.00',status:'paid'},
   {name:'Static Residential · 2 IPs',id:'DEMO-1004',amount:'12.00',status:'paid'},
-  {name:'Mobile Proxies · 5 GB',id:'DEMO-1003',amount:'18.00',status:'pending'},
+  {name:'Rotating Mobile Residential · 5 GB',id:'DEMO-1003',amount:'18.00',status:'pending'},
   {name:'Datacenter Proxies · 4 IPs',id:'DEMO-1002',amount:'8.00',status:'paid'},
   {name:'Static Residential · 2 IPs',id:'DEMO-1001',amount:'12.00',status:'paid'}
  ];

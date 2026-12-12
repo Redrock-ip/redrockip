@@ -10,7 +10,7 @@
   function applyTheme(theme) {
     const day = theme === 'day';
     root.dataset.theme = day ? 'day' : 'night';
-    if (themeColor) themeColor.content = day ? '#fff8f6' : nightColor;
+    if (themeColor) themeColor.content = day ? '#f8fafc' : nightColor;
     if (!toggle) return;
 
     const english = root.lang.startsWith('en');

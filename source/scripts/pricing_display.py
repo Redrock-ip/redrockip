@@ -1,3 +1,17 @@
+PRODUCT_PRICE_GROUPS = (
+    (('动态住宅', 'Rotating Residential'), ('dynamic', 'mobile', 'unlimited')),
+    (('静态住宅', 'Static Residential'), ('static', 'static-daily', 'live', 'ai')),
+    (('短效住宅', 'Short-Term Residential'), ('short',)),
+    (('数据中心', 'Datacenter'), ('datacenter',)),
+)
+
+AI_LINE_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+    'stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/>'
+    '<path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3m-9-6 3 3-3 3-3-3z"/></svg>'
+)
+
+
 def money(value):
     return f'${value:,.2f}'
 

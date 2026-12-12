@@ -1689,8 +1689,8 @@
   },
   {
     "id": "mobile",
-    "name": "Mobile Proxies",
-    "eyebrow": "MOBILE PROXIES",
+    "name": "Rotating Mobile Residential",
+    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
     "description": "Connect through mobile networks for mobile experience checks and application testing.",
     "plans": [
       {

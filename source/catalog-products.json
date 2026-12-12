@@ -45,8 +45,8 @@
   },
   {
     "id": "mobile",
-    "name": "移动代理",
-    "en": "MOBILE PROXIES",
+    "name": "动态移动住宅",
+    "en": "ROTATING MOBILE RESIDENTIAL",
     "route": "mobile-generator",
     "family": "mobile",
     "icon": "mobile-signal",

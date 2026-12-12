@@ -5,7 +5,7 @@
  const sampleOrders=[
   {name:'动态住宅代理 · 10 GB',id:'DEMO-1005',amount:'24.00',status:'paid'},
   {name:'静态住宅代理 · 2 个 IP',id:'DEMO-1004',amount:'12.00',status:'paid'},
-  {name:'移动代理 · 5 GB',id:'DEMO-1003',amount:'18.00',status:'pending'},
+  {name:'动态移动住宅 · 5 GB',id:'DEMO-1003',amount:'18.00',status:'pending'},
   {name:'数据中心代理 · 4 个 IP',id:'DEMO-1002',amount:'8.00',status:'paid'},
   {name:'静态住宅代理 · 2 个 IP',id:'DEMO-1001',amount:'12.00',status:'paid'}
  ];

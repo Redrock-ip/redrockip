@@ -3,7 +3,7 @@
   const products = {
     dynamic: { name: '动态住宅代理', unit: 'GB', traffic: true },
     static: { name: '静态住宅代理', unit: '个 IP', traffic: false },
-    mobile: { name: '移动代理', unit: 'GB', traffic: true },
+    mobile: { name: '动态移动住宅', unit: 'GB', traffic: true },
     datacenter: { name: '数据中心代理', unit: '个 IP', traffic: false }
   };
   const page = document.querySelector('main[data-page]');

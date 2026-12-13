@@ -1,11 +1,38 @@
-<section class="ws-panel" id="traffic-keys" role="tabpanel" aria-labelledby="traffic-keys-tab" tabindex="0" hidden>
-  <h2>已购买列表</h2>
-  <p id="traffic-key-status" class="service-traffic-status" role="status">密钥列表暂不可用。</p>
-  <div id="traffic-key-results" class="ws-table-wrap" hidden>
-    <table class="ws-table service-traffic-table">
-      <caption class="visually-hidden">已购买的不限量密钥</caption>
-      <thead><tr><th scope="col">不限量密钥</th><th scope="col">状态</th><th scope="col">购买时间（UTC+8）</th></tr></thead>
-      <tbody id="traffic-key-rows"></tbody>
-    </table>
+<form class="ws-panel setup-tools ws-field" id="setup-search">
+  <input id="setup-query" type="search" aria-label="搜索 KEY / 订单号" placeholder="搜索 KEY / 订单号">
+  <select id="setup-filter" aria-label="状态"><option value="all">全部</option><option value="valid">有效</option><option value="expired">已过期</option></select>
+  <button type="submit" class="ws-button primary">搜索</button>
+  <div class="setup-actions">
+    <button type="button" class="ws-button" id="setup-renew" disabled><span>续费</span><span id="setup-selected"></span></button>
+    <button id="setup-refresh" type="button" class="ws-button">刷新</button>
   </div>
-</section>
+</form>
+<div class="ws-table-wrap" id="setup-inventory" tabindex="0" hidden>
+  <table class="ws-table" aria-labelledby="traffic-keys-tab"><thead><tr>
+    <th scope="col"><input id="setup-all" type="checkbox" aria-label="选择当前页"></th>
+    <th scope="col">Unlimited KEY</th><th scope="col">带宽</th><th scope="col">购买时长</th>
+    <th scope="col">到期时间</th><th scope="col">状态</th><th scope="col">订单号</th>
+    <th scope="col">创建时间</th><th scope="col">操作</th>
+  </tr></thead><tbody id="setup-rows"></tbody></table>
+</div>
+<div class="ws-empty" id="setup-no-rows" hidden>暂无 Unlimited KEY</div>
+<dialog class="ws-dialog" id="setup-checkout" aria-labelledby="setup-checkout-title">
+  <h2 id="setup-checkout-title">续费动态不限量</h2><p>请确认选中的 Unlimited KEY 和续费周期</p>
+  <form id="setup-payment">
+    <div class="setup-pair">
+      <div class="setup-summary"><span>选中 KEY</span><strong id="setup-keys-count"></strong></div>
+      <div class="setup-summary"><span>增加时长</span><strong id="setup-duration"></strong></div>
+    </div>
+    <div id="setup-bill"></div>
+    <fieldset><legend>支付方式</legend>
+      <label><input type="radio" name="method" value="balance" checked> <span>余额支付</span></label>
+      <label><input type="radio" name="method" value="online"> <span>在线支付</span></label>
+      <label><input type="radio" name="method" value="crypto"> <span>加密货币</span></label>
+    </fieldset>
+    <div class="setup-summary"><span>当前余额</span><strong id="setup-balance"></strong></div>
+    <div class="setup-summary"><span>预计金额</span><strong id="setup-total"></strong></div>
+    <p id="setup-warning" hidden>余额不足，请选择其他支付方式。</p>
+    <p>模拟续费不会产生真实扣款。</p>
+    <div class="setup-actions"><button type="button" class="ws-button setup-cancel">取消</button><button type="submit" class="ws-button primary">确认模拟续费</button></div>
+  </form>
+</dialog>

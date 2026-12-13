@@ -156,47 +156,16 @@ def update_homepage(source, lang, logos, ai_product):
     return add_solutions_logos(source, lang, logos)
 
 
-ANIMATED_SCENE_LAYERS = {
-    "live-connection": '''
-        <span class="studio-beam studio-beam--left"></span>
-        <span class="studio-beam studio-beam--right"></span>
-        <div class="studio-screen">
-          <span class="studio-screen-light"></span>
-          <span class="studio-live-host"></span>
-        </div>''',
-    "rotating-residential": '''
-        <span class="neighborhood-walker">
-          <span class="neighborhood-shadow"></span>
-          <span class="neighborhood-walk-frames"></span>
-        </span>''',
-    "daily-residential": '''
-        <div class="daily-window-sky">
-          <span class="daily-sky-daylight"></span>
-          <span class="daily-sun"></span>
-          <span class="daily-moon"></span>
-        </div>''',
-    "short-term-residential": '''
-        <div class="short-term-hourglass">
-          <span class="hourglass-stream"></span>
-          <span class="hourglass-upper"></span>
-          <span class="hourglass-lower"></span>
-        </div>''',
-    "datacenter": '''
-        <span class="datacenter-light"></span>
-        <span class="datacenter-fan datacenter-fan--left"><span class="datacenter-rotor"></span></span>
-        <span class="datacenter-fan datacenter-fan--right"><span class="datacenter-rotor"></span></span>
-        <span class="datacenter-leds"><span></span><span></span><span></span><span></span><span></span></span>''',
-    "mobile": '''
-        <span class="mobile-waves"><span></span><span></span><span></span></span>
-        <span class="mobile-packet"></span>
-        <span class="mobile-nodes"><span></span><span></span><span></span><span></span><span></span><span></span></span>''',
-    "bandwidth": '''
-        <span class="bandwidth-display">∞</span>
-        <span class="bandwidth-leds"><span></span><span></span><span></span><span></span><span></span><span></span></span>''',
-    "static-residential": '''
-        <span class="residential-waves residential-waves--left"><span></span><span></span><span></span></span>
-        <span class="residential-waves residential-waves--right"><span></span><span></span><span></span></span>''',
+MESA_FILMS = {
+    'mobile', 'bandwidth', 'short-term-residential', 'static-residential', 'datacenter',
+    'daily-residential', 'live-connection',
 }
+ANIMATED_SCENE_LAYERS = {
+    "rotating-residential": '''
+        <canvas class="residential-world" width="1170" height="780" hidden></canvas>
+        <script type="module" src="/residential-world.js?v=world-02"></script>''',
+}
+SCENE_REVISION = 'mesa6'
 
 
 def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
@@ -238,11 +207,8 @@ def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
         <div><dt>{word('覆盖地区', 'Locations')}</dt><dd>{locations}</dd></div></dl>
       <p class="product-detail-terms-note">{word('当前报价、可用地区与接入协议以所选套餐为准。', 'Check the selected plan for the current quote, available locations, and supported protocols.')}</p>'''
     slug = product['slug']
-    hero_class = 'product-detail-hero'
-    backdrop = f'''<img src="/assets/product-scenes/{slug}.webp" alt="" width="1536" height="1024"
-           decoding="async" fetchpriority="high">'''
-    if key == 'ai':
-        hero_class += ' product-detail-hero--ai'
+    if slug == 'ai-dedicated-line':
+        hero_class = 'product-detail-hero product-detail-hero--ai'
         backdrop = '''<div class="ai-scene">
         <img src="/assets/product-scenes/ai-dedicated-line.webp?v=departure" alt="" width="1536" height="1024"
              decoding="async" fetchpriority="high">
@@ -261,16 +227,22 @@ def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
           </div>
         </div>
       </div>'''
-    elif slug in ANIMATED_SCENE_LAYERS:
-        hero_class += ' product-detail-hero--animated'
-        revision = {
-            'rotating-residential': 'neighborhood',
-            'daily-residential': 'day-night',
-            'short-term-residential': 'hourglass',
-        }.get(slug, 'animated-scenes')
+    else:
+        hero_class = 'product-detail-hero product-detail-hero--animated'
+        if slug in MESA_FILMS:
+            hero_class += ' product-detail-hero--film'
+            revision = SCENE_REVISION
+            layers = f'''
+        <canvas data-film="{slug}" width="900" height="600" hidden></canvas>
+        <script type="module" src="/mesa-scenes.js?v={revision}"></script>'''
+            width, height = 900, 600
+        else:
+            revision = 'world-02'
+            layers = ANIMATED_SCENE_LAYERS[slug]
+            width, height = 1536, 1024
         backdrop = f'''<div class="product-scene product-scene--{slug}">
-        <img src="/assets/product-scenes/{slug}.webp?v={revision}" alt="" width="1536" height="1024"
-             decoding="async" fetchpriority="high">{ANIMATED_SCENE_LAYERS[slug]}
+        <img src="/assets/product-scenes/{slug}.webp?v={revision}" alt="" width="{width}" height="{height}"
+             decoding="async" fetchpriority="high">{layers}
       </div>'''
     return f'''<main class="page-shell product-detail" id="main">
   <nav class="product-detail-crumbs" aria-label="{word('面包屑导航', 'Breadcrumb')}"><ol>
@@ -401,26 +373,19 @@ def write_detail(dist, base, prefix, slug, main, seo):
         node.set('href', ('' if prefix else '/en') + '/products/' + slug)
     target = base / 'products' / (slug + '.html')
     head = document.find('head')
-    stylesheet = '/product-detail.css'
-    if slug in ANIMATED_SCENE_LAYERS:
-        stylesheet += '?v=animated-scenes'
-    elif slug == 'ai-dedicated-line':
-        stylesheet += '?v=auto-coding'
-    head.append(html.Element('link', rel='stylesheet', href=stylesheet))
-    if slug in ANIMATED_SCENE_LAYERS:
-        scene_stylesheet = '/product-detail-scenes.css'
-        if slug == 'live-connection':
-            scene_stylesheet += '?v=live-host'
-        elif slug == 'rotating-residential':
-            scene_stylesheet += '?v=pixel-mascot'
-        elif slug == 'daily-residential':
-            scene_stylesheet += '?v=vertical-day-night'
-        elif slug == 'short-term-residential':
-            scene_stylesheet += '?v=hourglass'
-        elif slug in {'bandwidth', 'static-residential'}:
-            scene_stylesheet += '?v=router-and-console'
-        head.append(html.Element('link', rel='stylesheet', href=scene_stylesheet))
-    head.append(html.Element('link', rel='stylesheet', href='/product-detail-day.css?v=2'))
+    if slug == 'ai-dedicated-line':
+        base_revision = day_revision = 'departure'
+        scene_revision = None
+    elif slug in MESA_FILMS:
+        base_revision = scene_revision = day_revision = SCENE_REVISION
+    else:
+        base_revision = 'animated-scenes'
+        scene_revision = day_revision = 'world-02'
+    for suffix, revision in [('',base_revision),('-scenes',scene_revision),('-day',day_revision)]:
+        if revision is None:
+            continue
+        url = f'/product-detail{suffix}.css?v={revision}'
+        head.append(html.Element('link', rel='stylesheet', href=url))
     seo.update_head(head, target.relative_to(dist), production=False)
     rendered = html.tostring(document, encoding='unicode', doctype='<!doctype html>')
     rendered = re.sub(r'<span data-product-svg="(\d+)"></span>', lambda m: icons[int(m[1])], rendered)

@@ -1,0 +1,16 @@
+<form class="ws-panel setup-tools ws-field" id="setup-search">
+  <input id="setup-query" type="search" aria-label="搜索 IP" placeholder="搜索 IP">
+  <button type="submit" class="ws-button primary">搜索</button>
+  <div class="setup-actions">
+    <details id="setup-export"><summary class="ws-button">导出</summary><div>
+      <button type="button" id="setup-csv">CSV</button><button type="button" id="setup-xlsx">Excel (.xlsx)</button>
+    </div></details>
+    <button id="setup-refresh" type="button" class="ws-button">刷新</button>
+  </div>
+</form>
+<div class="ws-table-wrap" id="setup-inventory" tabindex="0" hidden>
+  <table class="ws-table" aria-labelledby="traffic-keys-tab"><thead><tr>
+    <th scope="col">IP</th><th scope="col">位置</th><th scope="col">ISP</th><th scope="col">代理</th><th scope="col">创建时间</th><th scope="col">过期时间</th>
+  </tr></thead><tbody id="setup-rows"></tbody></table>
+</div>
+<div class="ws-empty" id="setup-no-rows">暂无短效住宅 IP</div>

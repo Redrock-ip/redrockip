@@ -4,6 +4,23 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 
+# Use the source location before translating the label. Product IDs do not
+# encode a country consistently (some start with a continent or carrier).
+COUNTRY_CODES = {
+    'Australia': 'AU', 'United States': 'US', 'Vietnam': 'VN', 'China': 'CN',
+    'Canada': 'CA', 'Germany': 'DE', 'United Kingdom': 'GB', 'Spain': 'ES',
+    'France': 'FR', 'Italy': 'IT', 'Japan': 'JP', 'Indonesia': 'ID',
+    'Philippines': 'PH', 'Russia': 'RU', 'Singapore': 'SG', 'Korea': 'KR',
+    'Mexico': 'MX', 'Nigeria': 'NG', 'Saudi Arabia': 'SA', 'Malaysia': 'MY',
+    'Thailand': 'TH', 'Tai Wan': 'TW', 'Brazil': 'BR',
+}
+
+
+def plan_country(location):
+    country = (location or '').partition('-')[2].partition('-')[0]
+    return COUNTRY_CODES.get(country)
+
+
 def build_purchase_data(root, products):
     snapshot = json.loads((root/'data/purchase-plans.json').read_text())
     stamp = datetime.fromisoformat(snapshot['checked_at_utc']).astimezone(ZoneInfo('Asia/Shanghai'))
@@ -55,7 +72,9 @@ def build_purchase_data(root, products):
             english = region.split('-',1)[1] if '-' in region else region
             location = localized(location, english)
         return {
-            'id': row['id'], 'label': location, 'quantity': quantity, 'duration': duration,
+            'id': row['id'], 'label': location,
+            **({'countryCode': code} if (code := plan_country(region)) else {}),
+            'quantity': quantity, 'duration': duration,
             'areaKey': area_key, 'area': area, 'durationOrder': duration_order,
             'total': row['total'], 'unit': f'${row["unitPrice"]:.2f}'+denominator, 'soldOut': row['soldOut'],
         }

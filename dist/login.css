@@ -166,7 +166,6 @@ html[data-motion=off] .auth-story-copy,html[data-motion=off] .auth-card { animat
 .account-captcha-sample { color: #fae6f0; font: 700 20px/1 monospace; letter-spacing: .1em; transform: rotate(-4deg); }
 .recovery-secondary,.recovery-visibility { padding: 0 10px; border: 1px solid #583746; border-radius: 4px; font: inherit; font-size: .875rem; color: #f0d6e3; background: #24121b; white-space: nowrap; }
 .recovery-secondary:hover:enabled,.recovery-visibility:hover:enabled { background: #3c1929; }
-.recovery-card button:disabled { opacity: .65; cursor: not-allowed; }
 .recovery-password input { padding-right: 65px; }
 .recovery-visibility { position: absolute; top: 8px; right: 8px; height: 34px; }
 .recovery-field-hint,.recovery-destination { font-size: .875rem; color: #d0bac4; margin: 8px 0 0; }

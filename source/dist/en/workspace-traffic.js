@@ -12,9 +12,6 @@
     const preview = window.RedRockUsagePreview;
     const method = unlimited ? 'loadUnlimitedUsage' : 'loadUsage';
     const load = release?.has(method) ? data => release.call(method, data) : preview?.[method];
-    const loadKeys = release?.has('loadUnlimitedKeys')
-      ? () => release.call('loadUnlimitedKeys', {})
-      : preview?.loadUnlimitedKeys;
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
     const ranges = [...page.querySelectorAll('[data-traffic-range]')];
     const results = $('traffic-results');
@@ -25,10 +22,9 @@
     const dateTime = new Intl.DateTimeFormat(document.documentElement.lang, {
       timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     });
-    let range = ranges[0].dataset.trafficRange;
+    let range = ranges[0]?.dataset.trafficRange;
     let generation = 0;
     let loaded = false;
-    let keysRequest;
     tablist.hidden = false;
 
     function appendRow(parent, values) {
@@ -39,33 +35,6 @@
         row.append(cell);
       }
       parent.append(row);
-    }
-
-    function updateKeys() {
-      if (keysRequest || !loadKeys) return;
-      const info = $('traffic-key-status');
-      info.textContent = 'Loading purchased keys…';
-      keysRequest = Promise.resolve().then(loadKeys).then(response => {
-        if (!Array.isArray(response?.keys)) throw new Error('Invalid key list');
-        const keys = response.keys.filter(key => typeof key?.id === 'string' && key.id && typeof key.label === 'string');
-        for (const key of keys) {
-          const option = document.createElement('option');
-          option.value = key.id;
-          option.textContent = key.label;
-          keySelect.append(option);
-          const stamp = new Date(key.purchasedAt ?? NaN);
-          appendRow($('traffic-key-rows'), [
-            key.label, typeof key.status === 'string' ? key.status : '—',
-            Number.isFinite(stamp.valueOf()) ? dateTime.format(stamp) : '—'
-          ]);
-        }
-        keySelect.disabled = !load || !keys.length;
-        $('traffic-key-results').hidden = !keys.length;
-        info.textContent = keys.length ? (response.notice || '') : 'No purchased keys yet.';
-      }).catch(() => {
-        keysRequest = null;
-        info.textContent = 'Could not load purchased keys. Try again later.';
-      });
     }
 
     function renderDaily(response) {
@@ -177,7 +146,6 @@
       status.textContent = 'Loading traffic usage…';
       $('traffic-usage').setAttribute('aria-busy','true');
       if (!unlimited) refresh.hidden = true;
-      if (unlimited) updateKeys();
       try {
         const input = unlimited ? {keyId:keySelect.value || null, range} : {productId,days:Number(range)};
         const response = await load(input);
@@ -209,7 +177,6 @@
         if (analytics) analytics.activate();
         else if (!loaded) updateUsage();
       }
-      if (tab.id === 'traffic-keys-tab') updateKeys();
     }
 
     function selectTab(tab) {
@@ -255,8 +222,10 @@
         updateUsage();
       });
     }
-    refresh.disabled = !load;
-    refresh.addEventListener('click',updateUsage);
+    if (refresh) {
+      refresh.disabled = !load;
+      refresh.addEventListener('click',updateUsage);
+    }
     keySelect?.addEventListener('change',updateUsage);
     window.addEventListener('popstate',activateFromLocation);
     window.addEventListener('hashchange',activateFromLocation);

@@ -112,7 +112,7 @@ class SiteSeo:
         public = route in self.routes
         workspace = route == 'dashboard' or route.startswith('dashboard/')
         style_revision = 'workspace-palette' if workspace else STYLE_REVISION
-        for node in head.xpath('./script[@data-site-theme] | ./link[@data-site-theme]'):
+        for node in head.xpath('./script[@data-site-theme] | ./link[@data-site-theme] | ./script[@data-workspace-select]'):
             head.remove(node)
         stylesheets = head.xpath('./link[@rel="stylesheet" and @href]')
         theme_script = html.Element('script', src='/site-theme.js?v=1', attrib={'data-site-theme': ''})
@@ -120,6 +120,9 @@ class SiteSeo:
             stylesheets[0].addprevious(theme_script)
         else:
             head.append(theme_script)
+        if workspace:
+            theme_script.addnext(html.Element('script', src='/workspace-select.js', defer='defer',
+                                              attrib={'data-workspace-select': ''}))
         for node in stylesheets:
             url = urlsplit(node.get('href'))
             if url.scheme or url.netloc or not url.path.endswith('.css'):
@@ -247,6 +250,8 @@ def build_preview(root):
     site = SiteSeo(root)
     dist = root / 'dist'
     for page in sorted(dist.rglob('*.html')):
+        if page.relative_to(dist).parts[0] in {'ja', 'ko', 'zh-hant', 'fr', 'de'}:
+            continue
         source = page.read_text(encoding='utf-8')
 
         def rewrite_head(match):

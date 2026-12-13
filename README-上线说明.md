@@ -1,6 +1,6 @@
 # REDROCK 正式站前端更新包
 
-此包基于 V139 中英文视觉稿，包含 90 个页面。九类产品介绍和价格已合并至产品总览。原价格链接跳转至对应语言的产品总览。工具栏包含代理检测、设备检测、代理打乱、电脑环境检测和 Claude 环境检测。
+此包基于 V160 七语视觉稿，包含 308 个页面。九类产品介绍和价格已合并至产品总览。原价格链接跳转至对应语言的产品总览。工具栏包含代理检测、设备检测、代理打乱、电脑环境检测和 Claude 环境检测。
 
 控制台「账户与账单」已恢复 CDK 管理，中文路径为 `/dashboard/cdk`，英文路径为 `/en/dashboard/cdk`。演示码仅在当前标签页的会话内有效，无法修改真实账户额度。GitHub Pages 上的「前往原站管理 CDK」打开 `https://redrock-ip.com/dashboard/cdk`。部署到原站域名时，请保留现有 CDK 业务路由，避免将真实兑换入口指回演示页。
 
@@ -13,15 +13,15 @@ AI 专线详情页位于 `/products/ai-dedicated-line` 和 `/zh/products/ai-dedi
 3. 将无扩展名路径指向同名 HTML 文件。以 [Nginx 路由片段](deploy/nginx-routes.conf) 为例保留原来的 API、支付回调、登录回调、账户授权、注册和密码找回接口、服务条款、隐私政策和账户设置路由。控制台路径的登录校验继续由现有服务或网关处理。
 4. 接上真实接口后，在测试环境依次验收登录、注册、图形验证码和密码重置、八类产品的套餐与库存、优惠码、报价、购买、订单、充值、用量和推广数据。确认资费与套餐同步后再切换正式流量。
 
-`dist/` 是部署目录。`source/` 保留可编辑的视觉稿与双语构建资源。`release-tools/` 生成前端产物，移除模拟订单、支付和账户数据，保留明确标注的 CDK 演示。GitHub Pages 从 `main` 分支的 `dist/` 自动构建并发布。
+`dist/` 是部署目录。`source/` 保留可编辑的视觉稿与七种语言的构建资源。`release-tools/` 生成前端产物，移除模拟订单、支付和账户数据，保留明确标注的 CDK 演示。GitHub Pages 从 `main` 分支的 `dist/` 自动构建并发布。
 
 ## 首页按地区显示语言
 
-在 `dist/` 通过正式站提供中英文首页后，在腾讯云 EdgeOne 的「边缘函数」中新建并部署 [首页分流函数](deploy/edgeone-home-language.js)。将函数触发规则绑定到域名 `redrock-ip.com`，URL 路径精确匹配 `/`。
+在正式站部署七种语言的首页后，在腾讯云 EdgeOne 的「边缘函数」中新建并部署 [首页分流函数](deploy/edgeone-home-language.js)。将函数触发规则绑定到域名 `redrock-ip.com`，URL 路径精确匹配 `/`。
 
-函数读取 EdgeOne 提供的访问者地区码。中国大陆、香港、澳门和台湾的请求以临时 302 跳转到 `/zh`，并保留原查询参数。其他地区和地区未知时返回英文首页。手动进入中文首页可使用 `/zh`，英文入口为 `/?lang=en`。产品等内页保持各自的语言路径。首页的 canonical 与 hreflang 对应 `/` 和 `/zh`。
+首页优先采用 URL 中的 `lang` 参数或用户保存的语言。没有明确选择时，函数读取边缘节点提供的地区码。中国大陆对应简体中文（`/zh`），香港、澳门和台湾对应繁体中文（`/zh-hant/`）。日本、韩国、法国、德国分别对应 `/ja/`、`/ko/`、`/fr/`、`/de/`。多语言地区和未知地区会参考浏览器语言。英文首页为 `/`，明确选择英文可用 `/?lang=en`。
 
-分流仅使用边缘节点已有的地区信息。中文跳转响应禁止缓存，避免不同地区共用同一个跳转结果。可通过两种地区网络核对首页，并在中文网络验证「EN」入口。需要撤回时停用该函数的触发规则。 [EdgeOne 官方地区分流示例](https://edgeone.ai/developer/examples/redirect-based-on-the-location)
+函数仅处理首页 GET 和 HEAD 请求，临时跳转保留查询参数并禁止缓存。GitHub Pages 不运行 EdgeOne 函数。其他语言首页可从语言菜单进入。英文和简体中文的公开内容保留原有搜索收录设置，其他五种语言暂时保留 `noindex`。
 
 公开价格默认展示 2026-11-18 整理的最低单位起价和地区概括。接入 `loadStartingPrices` 后可同步公开起价。购买页在实时目录未加载时可切换浏览八类产品及历史套餐参考。创建订单需要实时目录和服务端报价。登录、充值和连接配置操作在各自接口启用后可用。订单、用量、推广、余额和账户统计使用正式账户接口填充。住宅动态代理和移动代理生成页可按 UTC+8 查询最多 30 天，查看请求指标、使用趋势、国家分布和热门目标域名。动态不限量页包含已购买密钥列表、带宽和连接趋势，接口字段详见接入说明。
 
@@ -48,6 +48,6 @@ python -m pip install -r release-tools/requirements-build.txt
 python release-tools/build-release.py
 ```
 
-需重新生成英文页面时，在正式构建前运行 `python source/locales/build-english.py`。常规页面搜索标题与摘要保存在 `source/data/seo-pages.json`，产品详情和博客分别在 `source/data/product-pages.json`、`source/data/blog-posts.json` 中维护。构建会替换根目录的 `dist/`，请把持久的接口改动保存在 `release-tools/redrock-backend.js`。
+需重新生成各语言页面时，在正式构建前运行 `python source/locales/build-english.py`。常规页面搜索标题与摘要保存在 `source/data/seo-pages.json`，产品详情和博客分别在 `source/data/product-pages.json`、`source/data/blog-posts.json` 中维护。构建会替换根目录的 `dist/`，请把持久的接口改动保存在 `release-tools/redrock-backend.js`。
 
 `REVISION.txt` 记录视觉稿原始提交。发布入口与视觉稿源码的校验值见 `SHA256SUMS.txt`。

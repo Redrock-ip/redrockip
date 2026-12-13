@@ -1,0 +1,122 @@
+<section class="workspace-heading">
+  <div class="workspace-heading-text">
+    <div class="eyebrow">[[HEADING]] / PROXY CONFIGURATION</div>
+    <h1>[[TITLE]]</h1>
+    <p>[[SUBTITLE]]</p>
+  </div>
+  <div class="workspace-heading-actions">
+    <button type="button" class="ws-button" id="ai-refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.3 8.3 0 0 0-14-4L3 9m0-6v6h6M4 14a8.3 8.3 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>刷新</button>
+    <button type="button" class="ws-button" id="ai-export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出</button>
+  </div>
+</section>
+<form id="ai-filters" class="ws-panel ws-field" role="search">
+  <input type="search" id="ai-keyword" aria-label="搜索 IP 或备注" placeholder="搜索 IP 或备注" autocomplete="off">
+<!-- standard -->  <select id="ai-type" aria-label="类型">
+    <option value="all">全部类型</option><option value="0">独享</option><option value="1">共享</option>
+  </select>
+<!-- end -->  <select id="ai-state" aria-label="状态">
+    <option value="all">全部状态</option><option value="valid">可用的</option><option value="expiringsoon">即将到期</option><option value="exp">已过期</option>
+  </select>
+  <button class="ws-button primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>搜索</button>
+</form>
+<section class="ws-panel" id="ai-list" aria-labelledby="ai-title">
+  <div class="ai-title-row">
+    <h2 id="ai-title">代理列表</h2>
+    <!-- datacenter --><button type="button" class="ws-button primary" id="dc-batch" hidden><span>批量续费</span> <span id="dc-count"></span></button>
+    <!-- end --><div class="ai-meta"><span id="ai-proxy-ip-preview" class="ws-badge">演示数据</span><span>IP 数量</span><strong role="status" id="ai-proxy-ip-count">—</strong></div>
+  </div>
+  <div class="ws-table-wrap" id="ai-scroll" role="region" tabindex="0" aria-labelledby="ai-title" hidden>
+    <table class="ws-table" aria-labelledby="ai-title">
+<!-- standard -->      <thead><tr><th scope="col">位置</th><th scope="col">类型</th><th scope="col">到期时间</th><th scope="col">出口 IP</th><th scope="col">原始 IP</th><th scope="col">中转代理</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead>
+<!-- end --><!-- datacenter -->      <thead><tr>
+        <th scope="col"><input type="checkbox" id="dc-all" aria-label="选择当前页"></th>
+        <th scope="col">位置</th><th scope="col">到期时间</th><th scope="col">原始 IP</th>
+        <th scope="col"><span class="dc-wide">Shadowrocket </span><span class="dc-wide">二维码</span><span class="dc-narrow">QR</span></th>
+        <th scope="col"><span class="dc-wide">Nekobox </span><span class="dc-wide">二维码</span><span class="dc-narrow">QR</span></th>
+        <th scope="col">备注</th><th scope="col">操作</th>
+      </tr></thead>
+<!-- end -->      <tbody id="ai-rows"></tbody>
+    </table>
+  </div>
+  <div class="ws-empty" id="ai-empty" hidden>暂无代理</div>
+  <div class="ws-empty" id="ai-loading" role="status">加载中…</div>
+  <div id="ai-pages" hidden><button class="ws-button" id="ai-prev" type="button">上一页</button><span id="ai-page"></span><button class="ws-button" id="ai-next" type="button">下一页</button></div>
+  <p id="ai-status" role="status"></p>
+</section>
+<template id="ai-row">
+  <tr>
+<!-- standard -->    <td></td><td></td><td><time></time></td><td></td><td></td><td></td>
+<!-- end --><!-- datacenter -->    <td><input type="checkbox" class="dc-select" aria-label="选择"></td>
+    <td></td><td><time></time></td><td><code class="dc-ip"></code></td>
+    <td><button class="dc-link" type="button" aria-label="Shadowrocket" aria-haspopup="dialog"><span class="dc-wide">Shadowrocket</span><span class="dc-narrow">SR</span></button></td>
+    <td><button class="dc-link" type="button" aria-label="Nekobox" aria-haspopup="dialog"><span class="dc-wide">Nekobox</span><span class="dc-narrow">NB</span></button></td>
+<!-- end -->    <td><button type="button" class="ai-note" title="点击编辑" aria-label="编辑备注"></button></td>
+    <td><div class="ai-actions"><!-- standard --><button type="button" class="ws-button" data-devices>查看设备</button><!-- end --><!-- datacenter --><button type="button" class="ws-button" data-copy aria-label="复制"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span class="dc-wide">复制</span></button><!-- end --><button type="button" class="ws-button" data-renew>续费</button></div></td>
+  </tr>
+</template>
+<!-- standard --><template id="ai-address">
+  <div class="ai-address">
+    <span></span>
+    <button class="ai-icon ai-copy" type="button" aria-label="复制" title="复制"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
+<!-- end --><!-- chooser -->    <button class="ai-icon ai-qr" type="button" aria-label="二维码" title="二维码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h4v4m-4 0h.1M21 14v2m0 4v1"/></svg></button>
+<!-- end --><!-- standard -->  </div>
+</template>
+<!-- end --><!-- daily --><template id="ai-daily">
+  <div class="daily-qr">
+    <button type="button" class="ai-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h4v4m-4 0h.1M21 14v2m0 4v1"/></svg>Shadowrocket</button>
+    <button type="button" class="daily-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="ai-more">更多二维码<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+</template>
+<div class="qr-pop" id="ai-more" role="dialog" aria-label="更多二维码" popover="manual" hidden>
+  <button type="button">Shadowrocket</button>
+  <button type="button">Nekobox</button>
+</div>
+<!-- end --><template id="ai-edit">
+  <form class="ws-field ai-edit"><input aria-label="编辑备注" maxlength="120" autocomplete="off"><button type="submit" class="ws-button">保存</button><button type="button" class="ws-button">取消</button></form>
+</template>
+<div class="qr-pop" id="ai-qr" role="dialog" aria-labelledby="ai-qr-title" popover="manual" hidden>
+  <span id="ai-qr-title" hidden>二维码</span>
+<!-- chooser -->  <div class="ai-options" role="tablist" aria-labelledby="ai-qr-title">
+    <button type="button" role="tab" id="qr-sr" aria-controls="ai-code" aria-selected="true">Shadowrocket</button>
+    <button type="button" role="tab" id="qr-nb" aria-controls="ai-code" aria-selected="false" tabindex="-1">Nekobox</button>
+    <button type="button" role="tab" id="qr-v2" aria-controls="ai-code" aria-selected="false" tabindex="-1">V2ray</button>
+  </div>
+<!-- end -->  <div id="ai-code"></div>
+</div>
+<!-- standard --><dialog class="ws-dialog" id="ai-devices" aria-labelledby="ai-devices-title">
+  <div class="ai-title-row"><h2 id="ai-devices-title">设备管理</h2><button type="button" class="ai-close" aria-label="关闭">×</button></div>
+  <p class="ai-which"></p>
+  <div class="ai-options"><button type="button" aria-pressed="true">已连接设备</button><button type="button" aria-pressed="false">封禁设置</button></div>
+  <div id="ai-device-list"></div>
+  <p role="status"></p>
+</dialog>
+<!-- end --><dialog class="ws-dialog" id="ai-renew" aria-labelledby="ai-renew-title">
+  <div class="ai-title-row"><h2 id="ai-renew-title">续费代理</h2><button type="button" class="ai-close" aria-label="关闭">×</button></div>
+  <p class="ai-which"></p>
+  <form id="ai-plans" data-days="[[DAYS]]" data-price="[[CENTS]]">
+    <fieldset><legend>选择套餐</legend><!-- standard --><label class="ai-plan"><input type="radio" name="plan" checked> <span>[[DAYS]] 天</span><strong>[[PRICE]]</strong></label><!-- end --><!-- datacenter -->[[DC_PLANS]]<!-- end --></fieldset>
+    <label for="ai-promo">优惠码</label>
+    <div class="ws-field ai-promo"><input id="ai-promo" placeholder="输入优惠码" autocomplete="off"><button type="button" id="ai-apply" class="ws-button">应用</button></div>
+    <p id="ai-discount" role="status">试用演示优惠码 REDROCK10，查看 9 折效果。</p>
+    <div class="ai-amount"><span>当前余额</span><strong id="ai-balance"></strong></div>
+    <fieldset><legend>支付方式</legend><div class="ai-methods">
+      <label><input type="radio" name="payment" value="balance" checked><span>余额支付</span></label>
+      <label><input type="radio" name="payment" value="online"><span>在线支付</span></label>
+      <label><input type="radio" name="payment" value="crypto"><span>加密货币</span></label>
+    </div></fieldset>
+    <div class="ai-amount"><span>总金额</span><strong id="ai-total">[[PRICE]]</strong></div>
+    <p id="ai-terms" role="status">模拟续费不会产生真实扣款。</p>
+    <div class="ai-actions"><button type="button" class="ws-button ai-cancel">取消</button><button type="submit" class="ws-button primary">确认模拟续费</button></div>
+  </form>
+</dialog>
+<template id="ai-labels">
+<!-- datacenter -->  <span data-key="batch">批量续费代理</span><span data-key="days">选择天数</span>
+  <span data-key="selected">已选择 {count} 个代理</span><span data-key="extended">已模拟续费 90 天。</span>
+<!-- end -->  <span data-key="us">美国</span><span data-key="copied">已复制</span><span data-key="select">已选中文本，请手动复制。</span>
+  <span data-key="refreshed">刷新成功</span><span data-key="saved">备注已保存</span><span data-key="failed">操作失败，请重试。</span>
+  <span data-key="none">暂无已连接设备</span><span data-key="noBans">暂无已封禁设备</span>
+  <span data-key="remove">移除</span><span data-key="ban">封禁并移出</span><span data-key="unban">解除封禁</span>
+  <span data-key="confirm">确认</span><span data-key="cancel">取消</span>
+  <span data-key="valid">已应用演示优惠码，享受 9 折。</span><span data-key="invalid">演示码无效，请使用 REDROCK10。</span>
+  <span data-key="funds">余额不足，请选择其他支付方式。</span><span data-key="renewed">[[RENEWED]]</span>
+</template>

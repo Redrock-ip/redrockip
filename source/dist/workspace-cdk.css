@@ -19,7 +19,7 @@
 }
 .cdk-ticket-top,.cdk-ticket-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .cdk-ticket-top { color: var(--link); margin-bottom: 38px; letter-spacing: .12em; font-size: .8rem; }
-.cdk-ticket-top span { font: 600 .875rem/1.5 ui-monospace,monospace; }
+.cdk-ticket-top span { font-size: .875rem; font-weight: 600; line-height: 1.5; }
 .cdk-wave { position: absolute; width: 72%; top: 0; right: 0; z-index: -1; color: var(--red); opacity: .36; mask-image: linear-gradient(115deg,transparent 10%,black 90%); }
 #cdk-preview-quota { display: block; margin: 6px 0 26px; font: 600 clamp(24px,2.25vw,34px)/1.3 'DM Sans',sans-serif; color: var(--ink); overflow-wrap: anywhere; }
 .cdk-ticket-bottom { position: relative; padding-top: 18px; border-top: 1px dashed var(--control-line); }
@@ -28,7 +28,6 @@
 .cdk-ticket-bottom::after { right: -37px; }
 #cdk-total { font-size: 1.125rem; color: var(--ink); overflow-wrap: anywhere; }
 .cdk-search { display: grid; grid-template-columns: minmax(0,440px) auto; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-#cdk-code,#cdk-rows td:first-child { font-family: ui-monospace,monospace; }
 #cdk-rows button { color: var(--link); border: none; padding: 6px 0; background: transparent; font: inherit; cursor: pointer; }
 #cdk-rows button:hover { text-decoration: underline; }
 #cdk-rows button + button { margin-left: 16px; }

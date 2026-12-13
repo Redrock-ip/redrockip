@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090708">
+  <title>지불 흐름 미리보기 · REDROCK</title>
+  <script>
+    if (new URLSearchParams(location.search).get('stage') === 'loading') {
+      document.documentElement.dataset.paymentLoading = '';
+    }
+  </script>
+  <link rel="icon" href="/assets/logo.jpg">
+  <script src="/site-theme.js?v=1" data-site-theme=""></script><link rel="stylesheet" href="/style.css?theme=contrast">
+  <link rel="stylesheet" href="/payment-preview.css?theme=contrast">
+  <link rel="stylesheet" href="/loading-spinner.css?theme=contrast">
+<link rel="stylesheet" href="/locale.css?theme=contrast"><link rel="stylesheet" href="/site-theme.css?v=1" data-site-theme=""><meta name="robots" content="noindex, follow"></head>
+<body class="payment-preview">
+  <a class="skip-link" href="#main">지불 예보로 이동</a>
+  <header class="payment-preview-header">
+    <a href="/ko/" class="brand" aria-label="REDROCK home">
+      <img class="original-logo" src="/assets/logo.jpg" width="40" height="40" alt="">
+      <span class="original-wordmark"><span class="wordmark-red">RED</span><span class="wordmark-rock">ROCK</span></span>
+    </a>
+    <a class="text-link" href="/ko/dashboard">다시 Dashboard로 돌아갑니다. ↗</a>
+  </header>
+  <main id="main" class="payment-preview-main">
+    <div class="payment-launcher" id="payment-launcher">
+      <h1>지불 흐름 예보</h1>
+      <button class="button payment-action" type="button" id="payment-open">개방된 지불 예보 <span aria-hidden="true">↗</span></button>
+      <a class="loading-preview-link" href="/ko/loading-options">다운로드 동기화 보기</a>
+      <noscript><p>JavaScript를 사용하여 지불 예보를 볼 수 있습니다.</p></noscript>
+    </div>
+
+    <div class="page-loading-preview" id="page-loading-preview" role="progressbar" aria-label="페이지 로딩 중" hidden>
+      <span class="loading-spinner" data-spinner="dual" aria-hidden="true"></span>
+    </div>
+
+    <dialog id="payment-window" class="payment-window" aria-labelledby="payment-connect-title" data-payment-status="pending">
+      <div class="payment-window-top">
+        <p class="payment-preview-tag">샘플 주문</p>
+        <div class="header-actions"><a class="language-switch" data-language-switch href="/en/payment-preview" hreflang="en" lang="en" aria-label="English">EN</a><button type="button" class="payment-close" id="payment-close" aria-label="근접한 지불 예보">×</button></div>
+      </div>
+
+      <div class="payment-status-row">
+        <div>
+          <section data-payment-stage="connect" id="payment-connect">
+            <h2 id="payment-connect-title" tabindex="-1">체크인에 연결하기</h2>
+            <p>지불 링크가 준비되고 있습니다. 지불 공급자는 준비가 되었을 때 열립니다.</p>
+          </section>
+          <section data-payment-stage="return" id="payment-return" hidden>
+            <h2 id="payment-return-title" tabindex="-1">귀하의 지불 확인</h2>
+            <p>이 창은 체크인 공급자가 지불 결과를 반환 할 때 업데이트됩니다.</p>
+          </section>
+          <section data-payment-stage="complete" id="payment-complete" hidden>
+            <h2 id="payment-complete-title" tabindex="-1">성공적인 지불</h2>
+            <p>이 주문에 대한 지불이 확인되었습니다.</p>
+          </section>
+        </div>
+        <span class="payment-status-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="payment-status-badge"><i aria-hidden="true"></i>결제 완료</span>
+      </div>
+
+      <dl class="payment-details">
+        <div><dt>주문 ID</dt><dd>DEMO-P042</dd></div>
+        <div><dt>주문 금액</dt><dd>$50.00</dd></div>
+      </dl>
+      <div class="payment-footer">
+        <button type="button" class="button payment-action" id="payment-forward">시뮬레이션 체크인에서 반환 <span aria-hidden="true">→</span></button>
+        <button type="button" class="button payment-action" id="payment-confirm" hidden>시뮬레이션 지불 완료 <span aria-hidden="true">→</span></button>
+        <button type="button" class="button payment-action payment-replay" id="payment-replay" hidden>재생 예보 <span aria-hidden="true">↻</span></button>
+        <button type="button" class="payment-motion" id="payment-motion" aria-pressed="false"><span id="payment-motion-icon" aria-hidden="true">▷</span><span id="payment-motion-label">애니메이션 재생</span></button>
+        <a class="loading-preview-link" href="/ko/dashboard/purchase?demo=1&amp;tab=dynamic">데모 구매를 시도해 보세요.</a>
+      </div>
+    </dialog>
+  </main>
+  <script src="/ko/payment-preview.js"></script>
+<script src="/language-switch.js"></script></body>
+</html>

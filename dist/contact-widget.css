@@ -164,9 +164,6 @@
 .contact-qr-wrap { display: block; box-sizing: border-box; width: min(100%,260px); max-width: 100%; margin: 16px auto 12px; padding: 14px; border: 1px solid #eee; border-radius: 10px; background: #fff; }
 .contact-qr-wrap>.contact-qr { width: 100%; max-width: 100%; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; object-fit: contain; }
 #contact-wecom-panel .contact-qr-note { max-width: 270px; margin: 9px auto 0; color: var(--muted); }
-.contact-dialog .contact-qr-large { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 13px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--copy); font-size: .8125rem; line-height: 1.6; text-decoration: none; }
-.contact-dialog .contact-qr-large:hover { border-color: var(--channel-outline); background: var(--channel-hover); color: var(--link); }
-#contact-wecom-panel .contact-qr-pending { margin: 16px 0 3px; padding: 19px 14px; border: 1px dashed var(--control-line); border-radius: 5px; color: var(--muted); background: var(--surface); }
 #contact-widget-status { min-height: 17px; color: var(--copy); font-size: .8125rem; line-height: 1.8; margin: 16px 0 0; overflow-wrap: anywhere; }
 [data-contact-copy-status] { color: var(--copy); font-size: .8125rem; line-height: 1.8; min-height: 17px; overflow-wrap: anywhere; }
 [data-contact-copy][data-contact-feedback] { position: relative; overflow: visible; }

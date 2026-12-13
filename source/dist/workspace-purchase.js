@@ -104,6 +104,7 @@
       {
         "id": "auqu3060",
         "label": "澳大利亚-昆士兰",
+        "countryCode": "AU",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Australia",
@@ -116,6 +117,7 @@
       {
         "id": "usml3070",
         "label": "美国-马里兰州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -128,6 +130,7 @@
       {
         "id": "usva3060",
         "label": "美国-弗吉尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -140,6 +143,7 @@
       {
         "id": "ashanoi3060",
         "label": "越南-河内",
+        "countryCode": "VN",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -152,6 +156,7 @@
       {
         "id": "ashk3060",
         "label": "中国-香港",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -164,6 +169,7 @@
       {
         "id": "cano3070",
         "label": "加拿大-安大略省",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -176,6 +182,7 @@
       {
         "id": "euhesse3060",
         "label": "德国-黑森州",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -188,6 +195,7 @@
       {
         "id": "eulodon3060",
         "label": "英国-伦敦",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -200,6 +208,7 @@
       {
         "id": "eumadrid3060",
         "label": "西班牙-马德里",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -212,6 +221,7 @@
       {
         "id": "eupr3060",
         "label": "法国-巴黎",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -224,6 +234,7 @@
       {
         "id": "itlom3060",
         "label": "意大利-伦巴帝",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -236,6 +247,7 @@
       {
         "id": "jpnew3070",
         "label": "日本-东京",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -248,6 +260,7 @@
       {
         "id": "usca3060",
         "label": "美国-加利福尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -260,6 +273,7 @@
       {
         "id": "usin3060",
         "label": "美国-华盛顿",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -272,6 +286,7 @@
       {
         "id": "usnew3070",
         "label": "美国-新上架IP",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -284,6 +299,7 @@
       {
         "id": "usnewny3070",
         "label": "美国-纽约",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -296,6 +312,7 @@
       {
         "id": "uste3060",
         "label": "美国-德克萨斯州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -308,6 +325,7 @@
       {
         "id": "asidja3070",
         "label": "印尼-雅加达",
+        "countryCode": "ID",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -320,6 +338,7 @@
       {
         "id": "asph30800",
         "label": "菲律宾-马尼拉",
+        "countryCode": "PH",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -332,6 +351,7 @@
       {
         "id": "ruspb30800",
         "label": "俄罗斯-圣彼得堡",
+        "countryCode": "RU",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -344,6 +364,7 @@
       {
         "id": "assg3060",
         "label": "新加坡",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -356,6 +377,7 @@
       {
         "id": "astw3060",
         "label": "中国-台湾",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -368,6 +390,7 @@
       {
         "id": "krsejong3070",
         "label": "韩国-世宗运营商",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -380,6 +403,7 @@
       {
         "id": "krsl3070",
         "label": "韩国-首尔",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -392,6 +416,7 @@
       {
         "id": "mx3090",
         "label": "墨西哥-墨西哥",
+        "countryCode": "MX",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -404,6 +429,7 @@
       {
         "id": "ngab30",
         "label": "尼日利亚-阿布贾",
+        "countryCode": "NG",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Africa",
@@ -416,6 +442,7 @@
       {
         "id": "sari3070",
         "label": "沙特阿拉伯-利雅得",
+        "countryCode": "SA",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -428,6 +455,7 @@
       {
         "id": "usgemini30900",
         "label": "美国-AI优化线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -440,6 +468,7 @@
       {
         "id": "asmykl30110",
         "label": "马来西亚-吉隆坡",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -452,6 +481,7 @@
       {
         "id": "asthmg30110",
         "label": "泰国-曼谷",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -464,6 +494,7 @@
       {
         "id": "auqu601140",
         "label": "澳大利亚-昆士兰",
+        "countryCode": "AU",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Australia",
@@ -476,6 +507,7 @@
       {
         "id": "usml601330",
         "label": "美国-马里兰州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -488,6 +520,7 @@
       {
         "id": "usva601140",
         "label": "美国-弗吉尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -500,6 +533,7 @@
       {
         "id": "ashanoi601140",
         "label": "越南-河内",
+        "countryCode": "VN",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -512,6 +546,7 @@
       {
         "id": "ashk601140",
         "label": "中国-香港",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -524,6 +559,7 @@
       {
         "id": "cano601330",
         "label": "加拿大-安大略省",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -536,6 +572,7 @@
       {
         "id": "euhesse601140",
         "label": "德国-黑森州",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -548,6 +585,7 @@
       {
         "id": "eulodon601140",
         "label": "英国-伦敦",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -560,6 +598,7 @@
       {
         "id": "eumadrid601140",
         "label": "西班牙-马德里",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -572,6 +611,7 @@
       {
         "id": "eupr601140",
         "label": "法国-巴黎",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -584,6 +624,7 @@
       {
         "id": "itlom601140",
         "label": "意大利-伦巴帝",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -596,6 +637,7 @@
       {
         "id": "jpnew601330",
         "label": "日本-东京",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -608,6 +650,7 @@
       {
         "id": "usca601140",
         "label": "美国-加利福尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -620,6 +663,7 @@
       {
         "id": "usin601140",
         "label": "美国-华盛顿",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -632,6 +676,7 @@
       {
         "id": "usnew601330",
         "label": "美国-新上架IP",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -644,6 +689,7 @@
       {
         "id": "usnewny601330",
         "label": "美国-纽约",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -656,6 +702,7 @@
       {
         "id": "uste601140",
         "label": "美国-德克萨斯州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -668,6 +715,7 @@
       {
         "id": "asidja601330",
         "label": "印尼-雅加达",
+        "countryCode": "ID",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -680,6 +728,7 @@
       {
         "id": "asph601520",
         "label": "菲律宾-马尼拉",
+        "countryCode": "PH",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -692,6 +741,7 @@
       {
         "id": "ruspb60152",
         "label": "俄罗斯-圣彼得堡",
+        "countryCode": "RU",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -704,6 +754,7 @@
       {
         "id": "assg601140",
         "label": "新加坡",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -716,6 +767,7 @@
       {
         "id": "astw601140",
         "label": "中国-台湾",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -728,6 +780,7 @@
       {
         "id": "krsejong601330",
         "label": "韩国-世宗运营商",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -740,6 +793,7 @@
       {
         "id": "krsl601330",
         "label": "韩国-首尔",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -752,6 +806,7 @@
       {
         "id": "mx60171",
         "label": "墨西哥-墨西哥",
+        "countryCode": "MX",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -764,6 +819,7 @@
       {
         "id": "ngab60",
         "label": "尼日利亚-阿布贾",
+        "countryCode": "NG",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Africa",
@@ -776,6 +832,7 @@
       {
         "id": "sari601330",
         "label": "沙特阿拉伯-利雅得",
+        "countryCode": "SA",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -788,6 +845,7 @@
       {
         "id": "usgemini601710",
         "label": "美国-AI优化线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -800,6 +858,7 @@
       {
         "id": "astwchunghwa3060",
         "label": "台湾-中华电信运营商",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -812,6 +871,7 @@
       {
         "id": "asmykl60209",
         "label": "马来西亚-吉隆坡",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -824,6 +884,7 @@
       {
         "id": "asthmg60209",
         "label": "泰国-曼谷",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -836,6 +897,7 @@
       {
         "id": "auqu12022320",
         "label": "澳大利亚-昆士兰",
+        "countryCode": "AU",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Australia",
@@ -848,6 +910,7 @@
       {
         "id": "usml1202604",
         "label": "美国-马里兰州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -860,6 +923,7 @@
       {
         "id": "usva12022320",
         "label": "美国-弗吉尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -872,6 +936,7 @@
       {
         "id": "ashanoi12022320",
         "label": "越南-河内",
+        "countryCode": "VN",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -884,6 +949,7 @@
       {
         "id": "ashk12022320",
         "label": "中国-香港",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -896,6 +962,7 @@
       {
         "id": "cano1202604",
         "label": "加拿大-安大略省",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -908,6 +975,7 @@
       {
         "id": "euhesse12022320",
         "label": "德国-黑森州",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -920,6 +988,7 @@
       {
         "id": "eulodon12022320",
         "label": "英国-伦敦",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -932,6 +1001,7 @@
       {
         "id": "eumadrid12022320",
         "label": "西班牙-马德里",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -944,6 +1014,7 @@
       {
         "id": "eupr12022320",
         "label": "法国-巴黎",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -956,6 +1027,7 @@
       {
         "id": "itlom12022320",
         "label": "意大利-伦巴帝",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -968,6 +1040,7 @@
       {
         "id": "jpnew1202604",
         "label": "日本-东京",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -980,6 +1053,7 @@
       {
         "id": "usca12022320",
         "label": "美国-加利福尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -992,6 +1066,7 @@
       {
         "id": "usin12022320",
         "label": "美国-华盛顿",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1004,6 +1079,7 @@
       {
         "id": "usnew1202604",
         "label": "美国-新上架IP",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1016,6 +1092,7 @@
       {
         "id": "usnewny1202604",
         "label": "美国-纽约",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1028,6 +1105,7 @@
       {
         "id": "uste12022320",
         "label": "美国-德克萨斯州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1040,6 +1118,7 @@
       {
         "id": "asidja1202604",
         "label": "印尼-雅加达",
+        "countryCode": "ID",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1052,6 +1131,7 @@
       {
         "id": "asph1202976",
         "label": "菲律宾-马尼拉",
+        "countryCode": "PH",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1064,6 +1144,7 @@
       {
         "id": "ruspb1202976",
         "label": "俄罗斯-圣彼得堡",
+        "countryCode": "RU",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -1076,6 +1157,7 @@
       {
         "id": "assg12022320",
         "label": "新加坡",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1088,6 +1170,7 @@
       {
         "id": "astw12022320",
         "label": "中国-台湾",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1100,6 +1183,7 @@
       {
         "id": "krsejong1202604",
         "label": "韩国-世宗运营商",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1112,6 +1196,7 @@
       {
         "id": "krsl1202604",
         "label": "韩国-首尔",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1124,6 +1209,7 @@
       {
         "id": "mx1203348",
         "label": "墨西哥-墨西哥",
+        "countryCode": "MX",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1136,6 +1222,7 @@
       {
         "id": "ngab120",
         "label": "尼日利亚-阿布贾",
+        "countryCode": "NG",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Africa",
@@ -1148,6 +1235,7 @@
       {
         "id": "sari1202604",
         "label": "沙特阿拉伯-利雅得",
+        "countryCode": "SA",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1160,6 +1248,7 @@
       {
         "id": "usgemini1203348",
         "label": "美国-AI优化线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1172,6 +1261,7 @@
       {
         "id": "astwchunghwa601140",
         "label": "台湾-中华电信运营商",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -1184,6 +1274,7 @@
       {
         "id": "asmykl120409",
         "label": "马来西亚-吉隆坡",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1196,6 +1287,7 @@
       {
         "id": "asthmg120409",
         "label": "泰国-曼谷",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1208,6 +1300,7 @@
       {
         "id": "auqu3606480",
         "label": "澳大利亚-昆士兰",
+        "countryCode": "AU",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Australia",
@@ -1220,6 +1313,7 @@
       {
         "id": "usml3607560",
         "label": "美国-马里兰州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1232,6 +1326,7 @@
       {
         "id": "usva3606480",
         "label": "美国-弗吉尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1244,6 +1339,7 @@
       {
         "id": "astwchunghwa12022320",
         "label": "台湾-中华电信运营商",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -1256,6 +1352,7 @@
       {
         "id": "ashanoi3606480",
         "label": "越南-河内",
+        "countryCode": "VN",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1268,6 +1365,7 @@
       {
         "id": "ashk3606480",
         "label": "中国-香港",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1280,6 +1378,7 @@
       {
         "id": "cano3607560",
         "label": "加拿大-安大略省",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1292,6 +1391,7 @@
       {
         "id": "euhesse3606480",
         "label": "德国-黑森州",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1304,6 +1404,7 @@
       {
         "id": "eulodon3606480",
         "label": "英国-伦敦",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1316,6 +1417,7 @@
       {
         "id": "eumadrid3606480",
         "label": "西班牙-马德里",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1328,6 +1430,7 @@
       {
         "id": "eupr3606480",
         "label": "法国-巴黎",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1340,6 +1443,7 @@
       {
         "id": "itlom3606480",
         "label": "意大利-伦巴帝",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1352,6 +1456,7 @@
       {
         "id": "jpnew3607560",
         "label": "日本-东京",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1364,6 +1469,7 @@
       {
         "id": "usca3606480",
         "label": "美国-加利福尼亚州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1376,6 +1482,7 @@
       {
         "id": "usin3606480",
         "label": "美国-华盛顿",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1388,6 +1495,7 @@
       {
         "id": "usnew3607560",
         "label": "美国-新上架IP",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1400,6 +1508,7 @@
       {
         "id": "usnewny3607560",
         "label": "美国-纽约",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1412,6 +1521,7 @@
       {
         "id": "uste3606480",
         "label": "美国-德克萨斯州",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1424,6 +1534,7 @@
       {
         "id": "asidja3607560",
         "label": "印尼-雅加达",
+        "countryCode": "ID",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1436,6 +1547,7 @@
       {
         "id": "asph3608640",
         "label": "菲律宾-马尼拉",
+        "countryCode": "PH",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1448,6 +1560,7 @@
       {
         "id": "ruspb3608640",
         "label": "俄罗斯-圣彼得堡",
+        "countryCode": "RU",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -1460,6 +1573,7 @@
       {
         "id": "assg3606480",
         "label": "新加坡",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1472,6 +1586,7 @@
       {
         "id": "astw3606480",
         "label": "中国-台湾",
+        "countryCode": "CN",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1484,6 +1599,7 @@
       {
         "id": "krsejong3607560",
         "label": "韩国-世宗运营商",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1496,6 +1612,7 @@
       {
         "id": "krsl3607560",
         "label": "韩国-首尔",
+        "countryCode": "KR",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1508,6 +1625,7 @@
       {
         "id": "mx360972",
         "label": "墨西哥-墨西哥",
+        "countryCode": "MX",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1520,6 +1638,7 @@
       {
         "id": "ngab360",
         "label": "尼日利亚-阿布贾",
+        "countryCode": "NG",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Africa",
@@ -1532,6 +1651,7 @@
       {
         "id": "sari3607560",
         "label": "沙特阿拉伯-利雅得",
+        "countryCode": "SA",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1544,6 +1664,7 @@
       {
         "id": "usgemin3609720",
         "label": "美国-AI优化线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1556,6 +1677,7 @@
       {
         "id": "asmykl3601188",
         "label": "马来西亚-吉隆坡",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1568,6 +1690,7 @@
       {
         "id": "asthmg3601188",
         "label": "泰国-曼谷",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1580,6 +1703,7 @@
       {
         "id": "astwchunghwa3606480",
         "label": "台湾-中华电信运营商",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -1592,6 +1716,7 @@
       {
         "id": "brrj3060",
         "label": "巴西-里约热内卢",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -1604,6 +1729,7 @@
       {
         "id": "usverzion3090",
         "label": "美国-Verizon运营商",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -1616,6 +1742,7 @@
       {
         "id": "brrj601140",
         "label": "巴西-里约热内卢",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -1628,6 +1755,7 @@
       {
         "id": "usverzion601710",
         "label": "美国-Verizon运营商",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -1640,6 +1768,7 @@
       {
         "id": "brrj12022320",
         "label": "巴西-里约热内卢",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1652,6 +1781,7 @@
       {
         "id": "usverzion1203348",
         "label": "美国-Verizon运营商",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -1664,6 +1794,7 @@
       {
         "id": "brrj3606480",
         "label": "巴西-里约热内卢",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1676,6 +1807,7 @@
       {
         "id": "usverzion3609720",
         "label": "美国-Verizon运营商",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -1788,6 +1920,7 @@
       {
         "id": "br1",
         "label": "巴西",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "South America",
@@ -1800,6 +1933,7 @@
       {
         "id": "ca1",
         "label": "加拿大",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "North America",
@@ -1812,6 +1946,7 @@
       {
         "id": "fr1",
         "label": "法国",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -1824,6 +1959,7 @@
       {
         "id": "ge1",
         "label": "德国",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -1836,6 +1972,7 @@
       {
         "id": "it1",
         "label": "意大利",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -1848,6 +1985,7 @@
       {
         "id": "sp1",
         "label": "西班牙",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -1860,6 +1998,7 @@
       {
         "id": "th1",
         "label": "泰国",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -1872,6 +2011,7 @@
       {
         "id": "uk1",
         "label": "英国",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -1884,6 +2024,7 @@
       {
         "id": "us1",
         "label": "美国",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -1896,6 +2037,7 @@
       {
         "id": "br2",
         "label": "巴西",
+        "countryCode": "BR",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "South America",
@@ -1908,6 +2050,7 @@
       {
         "id": "ca2",
         "label": "加拿大",
+        "countryCode": "CA",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "North America",
@@ -1920,6 +2063,7 @@
       {
         "id": "fr2",
         "label": "法国",
+        "countryCode": "FR",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Europe",
@@ -1932,6 +2076,7 @@
       {
         "id": "ge2",
         "label": "德国",
+        "countryCode": "DE",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Europe",
@@ -1944,6 +2089,7 @@
       {
         "id": "it2",
         "label": "意大利",
+        "countryCode": "IT",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Europe",
@@ -1956,6 +2102,7 @@
       {
         "id": "sp2",
         "label": "西班牙",
+        "countryCode": "ES",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Europe",
@@ -1968,6 +2115,7 @@
       {
         "id": "th2",
         "label": "泰国",
+        "countryCode": "TH",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Asia",
@@ -1980,6 +2128,7 @@
       {
         "id": "uk2",
         "label": "英国",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "Europe",
@@ -1992,6 +2141,7 @@
       {
         "id": "us2",
         "label": "美国",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "90 天",
         "areaKey": "America",
@@ -2012,6 +2162,7 @@
       {
         "id": "usindianaoneday-10",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "10 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2024,6 +2175,7 @@
       {
         "id": "usindianaoneday-25",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "25 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2036,6 +2188,7 @@
       {
         "id": "usindianaoneday-65",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "65 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2048,6 +2201,7 @@
       {
         "id": "usindianaoneday-180",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "180 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2060,6 +2214,7 @@
       {
         "id": "usindianaoneday-450",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "450 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2072,6 +2227,7 @@
       {
         "id": "usindianaoneday-1000",
         "label": "美国-一天",
+        "countryCode": "US",
         "quantity": "1000 IP",
         "duration": "1 天",
         "areaKey": "America",
@@ -2092,6 +2248,7 @@
       {
         "id": "jplive30",
         "label": "日本-直播线路",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -2104,6 +2261,7 @@
       {
         "id": "mylive30",
         "label": "马来西亚-直播线路",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -2116,6 +2274,7 @@
       {
         "id": "sglive30",
         "label": "新加坡-直播线路",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -2128,6 +2287,7 @@
       {
         "id": "twlivechunghwa30",
         "label": "台湾-中华电信直播线路",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Asia",
@@ -2140,6 +2300,7 @@
       {
         "id": "uklive30",
         "label": "英国-直播线路",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "Europe",
@@ -2152,6 +2313,7 @@
       {
         "id": "uslive30",
         "label": "美国-直播线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "30 天",
         "areaKey": "America",
@@ -2164,6 +2326,7 @@
       {
         "id": "jplive60",
         "label": "日本-直播线路",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -2176,6 +2339,7 @@
       {
         "id": "mylive60",
         "label": "马来西亚-直播线路",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -2188,6 +2352,7 @@
       {
         "id": "sglive60",
         "label": "新加坡-直播线路",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -2200,6 +2365,7 @@
       {
         "id": "twlivechunghwa60",
         "label": "台湾-中华电信直播线路",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Asia",
@@ -2212,6 +2378,7 @@
       {
         "id": "uklive60",
         "label": "英国-直播线路",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "Europe",
@@ -2224,6 +2391,7 @@
       {
         "id": "uslive60",
         "label": "美国-直播线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "60 天",
         "areaKey": "America",
@@ -2236,6 +2404,7 @@
       {
         "id": "jplive120",
         "label": "日本-直播线路",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -2248,6 +2417,7 @@
       {
         "id": "mylive120",
         "label": "马来西亚-直播线路",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -2260,6 +2430,7 @@
       {
         "id": "sglive120",
         "label": "新加坡-直播线路",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -2272,6 +2443,7 @@
       {
         "id": "twlivechunghwa120",
         "label": "台湾-中华电信直播线路",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Asia",
@@ -2284,6 +2456,7 @@
       {
         "id": "uklive120",
         "label": "英国-直播线路",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "Europe",
@@ -2296,6 +2469,7 @@
       {
         "id": "uslive120",
         "label": "美国-直播线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "120 天",
         "areaKey": "America",
@@ -2308,6 +2482,7 @@
       {
         "id": "jplive360",
         "label": "日本-直播线路",
+        "countryCode": "JP",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -2320,6 +2495,7 @@
       {
         "id": "mylive360",
         "label": "马来西亚-直播线路",
+        "countryCode": "MY",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -2332,6 +2508,7 @@
       {
         "id": "sglive360",
         "label": "新加坡-直播线路",
+        "countryCode": "SG",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -2344,6 +2521,7 @@
       {
         "id": "twlivechunghwa360",
         "label": "台湾-中华电信直播线路",
+        "countryCode": "TW",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Asia",
@@ -2356,6 +2534,7 @@
       {
         "id": "uklive360",
         "label": "英国-直播线路",
+        "countryCode": "GB",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "Europe",
@@ -2368,6 +2547,7 @@
       {
         "id": "uslive360",
         "label": "美国-直播线路",
+        "countryCode": "US",
         "quantity": "1 IP",
         "duration": "360 天",
         "areaKey": "America",
@@ -3074,6 +3254,32 @@
   $('#purchase-summary-unit').textContent = selected.plan?.unit ?? '—';
   renderTotals();
  }
+ function planFlag(code) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const flag = document.createElementNS(ns, 'svg');
+  flag.setAttribute('class', 'ws-plan-flag');
+  flag.setAttribute('viewBox', '0 0 30 20');
+  flag.setAttribute('aria-hidden', 'true');
+  flag.setAttribute('focusable', 'false');
+  const icon = document.createElementNS(ns, 'use');
+  icon.setAttribute('href', '/assets/plan-flags.svg#' + (code || 'global'));
+  flag.append(icon);
+  return flag;
+ }
+ function renderPlanTitle(title, item, fallback) {
+  const name = document.createElement('span');
+  const text = item.label || fallback;
+  const split = item.countryCode ? text.indexOf('-') : -1;
+  name.textContent = split > 0 ? text.slice(0, split) : text;
+  if (split > 0) {
+   const detail = document.createElement('span');
+   detail.className = 'ws-plan-region';
+   detail.textContent = text.slice(split + 1);
+   name.append(' – ', detail);
+  }
+  title.className = 'ws-plan-place';
+  title.append(planFlag(item.countryCode), name);
+ }
  function renderBandwidthPlans(plans) {
   const groups = new Map();
   const cards = [];
@@ -3114,7 +3320,8 @@
    term.type = 'button';
    term.disabled = !available.length;
    const termCopy = part(term, 'span', 'ws-bandwidth-term-copy');
-   part(termCopy, 'span', 'ws-bandwidth-term', title);
+   const termLabel = part(termCopy, 'span', 'ws-bandwidth-term', title);
+   termLabel.prepend(planFlag(initial.countryCode));
    const overview = part(termCopy, 'span', 'ws-bandwidth-overview');
    const amount = part(term, 'strong', 'ws-bandwidth-amount');
    const chevron = part(term, 'span', 'ws-bandwidth-chevron');
@@ -3261,7 +3468,7 @@
    label.className = 'ws-purchase-plan-option'; label.dataset.selected = String(item.id === plan.id);
    input.type = 'radio'; input.name = 'purchase-plan'; input.id = 'purchase-plan-' + item.id; input.value = item.id; input.checked = item.id === plan.id;
    input.disabled = item.soldOut;
-   title.textContent = item.label || (traffic ? label : '套餐');
+   renderPlanTitle(title, item, traffic ? quantityLabel(product) : '套餐');
    quantity.textContent = displayQuantity(product, item);
    price.textContent = item.soldOut ? '已售罄' : money(item.total); condition.textContent = item.unit + ' · ' + item.duration;
    body.className = 'ws-purchase-plan-option-body'; body.append(title, quantity, condition); label.append(input, body, price); options.append(label);

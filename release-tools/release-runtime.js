@@ -1,9 +1,10 @@
 (() => {
   'use strict';
   const backend = window.RedRockBackend || {};
-  const english = document.documentElement.lang.startsWith('en');
+  const language = document.documentElement.lang;
+  const english = !language.startsWith('zh');
   const t = (zh,en) => english ? en : zh;
-  const context = { language:english ? 'en' : 'zh-CN', path:window.location.pathname };
+  const context = { language, path:window.location.pathname };
   const $ = id => document.getElementById(id);
   const has = method => typeof backend[method] === 'function';
   const pending = t('服务暂不可用，请稍后再试。','This service is temporarily unavailable.');
@@ -34,7 +35,8 @@
     catch { status(output,failed); }
     finally { button.disabled = false; }
   }
-  const local = path => (english ? '/en' : '') + path;
+  const prefix = language === 'zh-CN' ? '' : '/' + language.toLowerCase();
+  const local = path => prefix + path;
   window.RedRockRelease = {has,call,status,redirect,action,t,local,pending,failed};
 
   const login = $('login-form');

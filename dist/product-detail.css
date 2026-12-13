@@ -105,6 +105,15 @@
   background: linear-gradient(90deg, var(--field) 2%, transparent 29%),
     linear-gradient(180deg, var(--field), transparent 11% 94%, var(--field));
 }
+.product-detail-hero--ai .product-detail-intro h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (min-width: 751px) {
+  .product-detail-hero--ai .product-detail-intro h1 {
+    font-size: clamp(2.15rem, 4.3vw, 3.875rem);
+  }
+}
 .ai-scene {
   --ai-mascot-origin: 64%;
   --ai-walkway: 61.3%;
@@ -185,6 +194,30 @@
   );
   transform: translate(-50%, -50%);
 }
+
+/* Light the rock and the terminal independently of the walking sprite. */
+html[data-theme=night] .ai-scene > img {
+  filter: saturate(.36) hue-rotate(225deg) brightness(1.86) contrast(.97);
+}
+html[data-theme=night] .ai-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 24% 18% at 72% 52%, #70efff29, transparent),
+    radial-gradient(ellipse 59% 57% at 52% 32%, #608eff40, transparent);
+}
+html[data-theme=night] .ai-scene-traveller { z-index: 1; }
+html[data-theme=night] .ai-scene-shadow { background: #071630a3; }
+html[data-theme=night] .ai-scene-screen {
+  z-index: 1;
+  background: linear-gradient(155deg, #142c47, #081428);
+}
+html[data-theme=night] .ai-scene-code { color: #eef8ff; }
+html[data-theme=night] .ai-scene-code b { color: #82e4ff; }
+html[data-theme=night] .ai-scene-code > span:last-child { color: #9aefd1; }
+html[data-theme=night] .ai-scene-code > span:last-child::after { background: currentColor; }
+
 html[data-motion] .ai-scene-traveller {
   animation: ai-scene-travel var(--ai-walk-duration) cubic-bezier(.32, .14, .68, .88) var(--ai-departure-delay) both;
 }
@@ -202,6 +235,7 @@ html[data-motion] .ai-scene-code > span {
   animation: ai-scene-type-line .86s steps(var(--ai-line-length, 17), end)
     calc(var(--ai-departure-delay) + var(--ai-line-delay, 0s)) both;
 }
+html[data-motion=off] .ai-scene-code > span { clip-path: inset(0) !important; }
 .ai-scene-code > span:nth-child(2) { --ai-line-delay: .94s; --ai-line-length: 16; }
 .ai-scene-code > span:nth-child(3) { --ai-line-delay: 1.88s; --ai-line-length: 13; }
 .ai-scene-code > span:nth-child(4) { --ai-line-delay: 2.82s; --ai-line-length: 16; }

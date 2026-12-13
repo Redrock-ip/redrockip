@@ -190,6 +190,8 @@ nav_stylesheet = re.compile(r'(href="(?:/|(?:\.\./)*)nav-menus\.css)(?:\?[^"]*)?
 nav_script = re.compile(r'(src="[^"]*?nav-menus\.js)(?:\?[^"]*)?"')
 
 for page in sorted(DIST.rglob('*.html')):
+    if page.relative_to(DIST).parts[0] in {'ja', 'ko', 'zh-hant', 'fr', 'de'}:
+        continue
     source = page.read_text(encoding='utf-8')
     route = page.relative_to(DIST)
     lang = 'en' if route.parts[0] == 'en' else 'zh'

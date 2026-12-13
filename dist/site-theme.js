@@ -13,10 +13,15 @@
     if (themeColor) themeColor.content = day ? '#f8fafc' : nightColor;
     if (!toggle) return;
 
-    const english = root.lang.startsWith('en');
-    const label = day
-      ? (english ? 'Switch to night mode' : '切换到夜间模式')
-      : (english ? 'Switch to day mode' : '切换到日间模式');
+    const labels = {
+      en: ['Switch to day mode', 'Switch to night mode'],
+      'zh-Hant': ['切換到日間模式', '切換到夜間模式'],
+      ja: ['ライトモードに切り替え', 'ダークモードに切り替え'],
+      ko: ['라이트 모드로 전환', '다크 모드로 전환'],
+      fr: ['Passer au thème clair', 'Passer au thème sombre'],
+      de: ['Zum hellen Design wechseln', 'Zum dunklen Design wechseln']
+    };
+    const label = (labels[root.lang] || ['切换到日间模式', '切换到夜间模式'])[Number(day)];
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
   }

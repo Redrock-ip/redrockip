@@ -1,4 +1,4 @@
-"""Build the deployable site from the editable Chinese and English source."""
+"""Build the deployable site from the seven editable locales."""
 import re
 import shutil
 import sys
@@ -14,6 +14,7 @@ SOURCE = ROOT / 'source' / 'dist'
 sys.path.insert(0, str(SOURCE.parent / 'scripts'))
 from build_seo import SiteSeo
 
+EXTRA_LANGUAGES = ('de', 'fr', 'ja', 'ko', 'zh-hant')
 REMOVED = {'dashboard.js', 'workspace-demo.js', 'workspace-demo.css',
            'workspace-orders.js', 'workspace-usage.js', 'workspace-affiliate.js',
            'workspace-recharge.js', 'workspace-service.js', 'recovery-preview.js', 'registration-preview.js',
@@ -73,9 +74,10 @@ def purchase_script(content):
 
 def rewrite_page(path, target, seo):
     relative = path.relative_to(target)
-    en = relative.parts[0] == 'en'
+    locale = relative.parts[0] if relative.parts[0] in ('en', *EXTRA_LANGUAGES) else ''
+    en = locale not in ('', 'zh-hant')
     stem = path.stem
-    prefix = '/en' if en else ''
+    prefix = '/' + locale if locale else ''
     t = lambda zh, english: english if en else zh
     pending = t('服务暂不可用，请稍后再试。','This service is temporarily unavailable.')
     loading = t('账户数据暂不可用。','Account data is currently unavailable.')
@@ -130,6 +132,8 @@ def rewrite_page(path, target, seo):
     def rename(name,value):
         ids(name)[0].set('id',value)
 
+    # The preview-only location lookup assumes Simplified Chinese at /.
+    remove(document.xpath('//script[@data-home-language]'))
     remove([script for script in document.xpath('//script[@src] | //link[@href]')
             if PurePosixPath(urlsplit(script.get('src') or script.get('href')).path).name in REMOVED])
 
@@ -198,7 +202,7 @@ def rewrite_page(path, target, seo):
     is_workspace = stem == 'dashboard' or 'dashboard' in relative.parts
     if is_workspace:
         write('ai-proxy-ip-count',t('暂不可用','Unavailable'))
-        remove(ids('ai-proxy-ip-preview'))
+        remove(ids('ai-proxy-ip-preview', 'setup-demo', 'ai-renew', 'setup-checkout'))
         remove(class_nodes('workspace-original'))
         for n in document.xpath('//header//*[normalize-space(text())="预览工作区" or normalize-space(text())="Preview workspace"]'):
             n.text = t('账户','Account')
@@ -312,7 +316,7 @@ def rewrite_page(path, target, seo):
         for n in ids('recharge-review-dialog')[0].xpath('.//span[contains(text(),"PREVIEW /")]'):
             set_text(n,'CONFIRM / ADD FUNDS')
         append_status(pending)
-    if main is not None and main.get('data-workspace-page') == 'service':
+    if ids('service-form'):
         heading = main.xpath(f'.//*[{CLASS("service-heading")}]')[0]
         for n in heading.xpath('.//a'):
             set_text(n,t('选购套餐 ↗','Choose a plan ↗'))
@@ -325,6 +329,10 @@ def rewrite_page(path, target, seo):
             write_class('workspace-preview-banner',loading)
         remove(class_nodes('service-next'))
         form = ids('service-form')[0]
+        mode = main.get('data-service-mode')
+        for field in form.xpath('.//*[@data-service-fields]'):
+            if mode not in field.get('data-service-fields').split():
+                field.set('hidden','')
         set_disabled(form.xpath('.//button'))
         for n in form.xpath('.//option[contains(text(),"示例线路") or contains(text(),"Sample route") or contains(text(),"Example route")]'):
             prefix_option = n.getparent()
@@ -362,7 +370,7 @@ def rewrite_page(path, target, seo):
             if main.get('data-workspace-page') == 'service' and isinstance(n.tag,str) and n.text and n.text.strip() in service_text:
                 n.text = service_text[n.text.strip()]
         # Integration hooks can write account labels without changing navigation.
-        for n in document.xpath('//script[@src and contains(@src,"workspace-purchase.js")]'):
+        for n in document.xpath('//script[@src and (contains(@src,"workspace-purchase.js") or contains(@src,"workspace-setup.js") or contains(@src,"workspace-ai.js"))]'):
             n.addprevious(html.Element('script',src='/redrock-backend.js'))
             n.addprevious(html.Element('script',src='/release-runtime.js'))
     copy_updates = {
@@ -425,7 +433,7 @@ def rewrite_page(path, target, seo):
     body = document.xpath('//body')[0]
     if stem == 'dashboard':
         body.append(html.Element('script',src=prefix+'/workspace-shell.js'))
-    if stem != 'purchase':
+    if not document.xpath('//script[@src="/release-runtime.js"]'):
         body.append(html.Element('script',src='/redrock-backend.js'))
         body.append(html.Element('script',src='/release-runtime.js'))
     head = document.xpath('//head')[0]
@@ -450,10 +458,51 @@ def rewrite_page(path, target, seo):
     # An explicit English home link must bypass the EdgeOne location redirect.
     for link in document.xpath('//a[@href="/"]'):
         link.set('href', '/?lang=en')
-    seo.update_head(document.find('head'), relative, production=True)
+    # The additional locales already carry their localized head and noindex policy.
+    if locale not in EXTRA_LANGUAGES:
+        seo.update_head(document.find('head'), relative, production=True)
     rendered = html.tostring(document,encoding='unicode',method='html',doctype='<!doctype html>')
     rendered = re.sub(r'<span data-rr-svg="(\d+)"></span>',lambda m:svgs[int(m[1])],rendered)
     path.write_text(rendered,encoding='utf-8')
+
+
+def provider_scripts(target):
+    """Ship only the production adapters. The source preview keeps its sample data."""
+    ai = target / 'workspace-ai.js'
+    source = between(ai.read_text(), '  const term =', '  const day =', '')
+    source = between(source, '  const money =', '  const fragment =', '')
+    source = source.replace('term === 1', "product === 'static-daily'")
+    source = between(source, '  function demoProvider()', '  const adapter =', '')
+    source = between(source, '  const demo =', '  let records =',
+                     '  const provider = adapter || {list: async () => []};\n')
+    source = source.replace('!demo && ', '').replace(",demo && $('proxy-ip-preview').textContent", '')
+    source = re.sub(r'^ +if \(demo\) return openRenew.*\n', '', source, flags=re.M)
+    source = between(source, "  const plans = $('plans');", '  load();\n})();', '')
+    ai.write_text(source)
+
+    setup = target / 'workspace-setup.js'
+    source = between(setup.read_text(), '  const hour =', '  const title =', '')
+    source = between(source, '  const store =', '  const provider =', '')
+    source = between(source, '  const demo =', '  const pageSize =', '')
+    source = between(source, '  let sample, checkout;', '  const node =', '')
+    source = between(source, '  function generateShort(', "  $('form').addEventListener", '')
+    source = between(source, 'const values = demo ?', 'await provider.generate(options)', 'const values = ')
+    source = source.replace('(demo || provider?.generate)', 'provider?.generate').replace('!demo && ', '')
+    source = source.replace('demo ? sample : provider ?', 'provider ?')
+    source = source.replace("await release.call('loadUnlimitedKeys',{});",
+                            "hasKeys ? await release.call('loadUnlimitedKeys',{}) : {rows:[],remaining:'—'};")
+    source = between(source, '  // Short-term quota', '  async function exportHistory', '')
+    source = source.replace('demo ? redeemSample(code) : ', '')
+    source = between(source, '    if (!demo) {', '  function initUnlimited()', """    try { await provider.requestRenewal(items.map(item=>item.id)); await refresh(); }
+    catch { $('history-status').textContent = text.error; }
+  }
+""")
+    source = between(source, "    $('payment').addEventListener", '  if (short) initShort();',
+                     """  }
+  const cancel = document.querySelector('#main .setup-cancel');
+  cancel?.addEventListener('click',()=>cancel.closest('dialog').close());
+""")
+    setup.write_text(source)
 
 
 def build():
@@ -488,13 +537,17 @@ def build():
         seo.write_sitemaps(target)
         for asset in ('redrock-backend.js','release-runtime.js','release.css','payment-status.js','payment-status.css'):
             shutil.copyfile(TOOLS/asset,target/asset)
-        for new in (target,target/'en'):
+        shutil.rmtree(target / 'assets/blog-design', ignore_errors=True)
+        provider_scripts(target)
+        for new in (target, target/'en', *(target/code for code in EXTRA_LANGUAGES)):
             for name in REMOVED:
                 (new/name).unlink(missing_ok=True)
             home = new/'app.js'
-            home.write_text(home.read_text(encoding='utf-8').replace("  document.querySelector('#year').textContent = new Date().getFullYear();", "  const year = document.querySelector('#year');\n  if (year) year.textContent = new Date().getFullYear();"),encoding='utf-8')
+            if home.is_file():
+                home.write_text(home.read_text(encoding='utf-8').replace("  document.querySelector('#year').textContent = new Date().getFullYear();", "  const year = document.querySelector('#year');\n  if (year) year.textContent = new Date().getFullYear();"),encoding='utf-8')
             login = new/'login.js'
-            login.write_text(login.read_text(encoding='utf-8').split('  const form = ',1)[0]+'})();\n',encoding='utf-8')
+            if login.is_file():
+                login.write_text(login.read_text(encoding='utf-8').split('  const form = ',1)[0]+'})();\n',encoding='utf-8')
             purchase = new/'workspace-purchase.js'
             purchase.write_text(purchase_script(purchase.read_text(encoding='utf-8')),encoding='utf-8')
         if (ROOT/'dist').exists():

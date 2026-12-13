@@ -1,0 +1,19 @@
+<div class="ws-field"><label for="setup-key">Unlimited KEY</label><select id="setup-key" required></select></div>
+<div class="setup-summary setup-key">
+  <div><b id="setup-current"></b><span class="ws-badge" id="setup-active">有效</span></div>
+  <small><span>到期时间</span> · <time id="setup-expires"></time></small>
+  <span id="setup-unavailable" hidden>暂无可用 Unlimited KEY</span>
+</div>
+<div class="ws-field"><label for="setup-sticky">IP 固定切换时间</label><select id="setup-sticky">
+  <option value="0">每次请求更换</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30" selected>30 min</option>
+</select></div>
+<div class="ws-field"><label for="setup-country">国家/地区</label><select id="setup-country"><option value="random">随机国家</option></select></div>
+<div class="setup-pair">
+  <div class="ws-field"><label for="setup-protocol">生成类型</label><select id="setup-protocol"><option value="socks5">SOCKS5</option><option value="http">HTTP(S)</option></select></div>
+  <div class="ws-field"><label for="setup-count">数量</label><input type="number" inputmode="numeric" id="setup-count" min="1" max="1000" value="1" required></div>
+</div>
+<div class="ws-field"><label for="setup-format">生成格式</label><select id="setup-format">
+  <option value="0">hostname:port:username:password</option>
+  <option value="1">username:password@hostname:port</option>
+  <option value="2">username:password:hostname:port</option>
+</select></div>

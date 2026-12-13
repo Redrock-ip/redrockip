@@ -1,0 +1,1122 @@
+{
+  "管理您的 AI 专线代理": {
+    "en": "Manage your AI Dedicated Line proxies",
+    "zh-hant": "管理您的 AI 專線代理",
+    "ja": "AI専用回線のプロキシを管理します",
+    "ko": "AI 전용 회선 프록시를 관리하세요",
+    "fr": "Gérez vos proxys de ligne dédiée IA",
+    "de": "Verwalten Sie die Proxys Ihrer KI-Standleitung"
+  },
+  "刷新": {
+    "en": "Refresh",
+    "zh-hant": "重新整理",
+    "ja": "更新",
+    "ko": "새로고침",
+    "fr": "Actualiser",
+    "de": "Aktualisieren"
+  },
+  "导出": {
+    "en": "Export",
+    "zh-hant": "匯出",
+    "ja": "エクスポート",
+    "ko": "내보내기",
+    "fr": "Exporter",
+    "de": "Exportieren"
+  },
+  "搜索 IP 或备注": {
+    "en": "Search IP or Remark",
+    "zh-hant": "搜尋 IP 或備註",
+    "ja": "IP またはメモを検索",
+    "ko": "IP 또는 메모 검색",
+    "fr": "Rechercher une IP ou une note",
+    "de": "IP oder Notiz suchen"
+  },
+  "类型": {
+    "en": "Type",
+    "zh-hant": "類型",
+    "ja": "タイプ",
+    "ko": "유형",
+    "fr": "Type",
+    "de": "Typ"
+  },
+  "全部类型": {
+    "en": "All Types",
+    "zh-hant": "所有類型",
+    "ja": "すべてのタイプ",
+    "ko": "모든 유형",
+    "fr": "Tous les types",
+    "de": "Alle Typen"
+  },
+  "独享": {
+    "en": "Exclusive",
+    "zh-hant": "獨享",
+    "ja": "専用",
+    "ko": "전용",
+    "fr": "Exclusif",
+    "de": "Exklusiv"
+  },
+  "共享": {
+    "en": "Shared",
+    "zh-hant": "共用",
+    "ja": "共有",
+    "ko": "공유",
+    "fr": "Partagé",
+    "de": "Geteilt"
+  },
+  "状态": {
+    "en": "Status",
+    "zh-hant": "狀態",
+    "ja": "ステータス",
+    "ko": "상태",
+    "fr": "Statut",
+    "de": "Status"
+  },
+  "全部状态": {
+    "en": "All Status",
+    "zh-hant": "所有狀態",
+    "ja": "すべての状態",
+    "ko": "모든 상태",
+    "fr": "Tous les statuts",
+    "de": "Alle Status"
+  },
+  "可用的": {
+    "en": "Valid",
+    "zh-hant": "可用",
+    "ja": "有効",
+    "ko": "유효",
+    "fr": "Valide",
+    "de": "Gültig"
+  },
+  "即将到期": {
+    "en": "Expiring Soon",
+    "zh-hant": "即將到期",
+    "ja": "まもなく期限切れ",
+    "ko": "곧 만료",
+    "fr": "Expire bientôt",
+    "de": "Läuft bald ab"
+  },
+  "已过期": {
+    "en": "Expired",
+    "zh-hant": "已過期",
+    "ja": "期限切れ",
+    "ko": "만료됨",
+    "fr": "Expiré",
+    "de": "Abgelaufen"
+  },
+  "搜索": {
+    "en": "Search",
+    "zh-hant": "搜尋",
+    "ja": "検索",
+    "ko": "검색",
+    "fr": "Rechercher",
+    "de": "Suchen"
+  },
+  "代理列表": {
+    "en": "Proxy List",
+    "zh-hant": "代理清單",
+    "ja": "プロキシ一覧",
+    "ko": "프록시 목록",
+    "fr": "Liste des proxys",
+    "de": "Proxy-Liste"
+  },
+  "演示数据": {
+    "en": "Demo data",
+    "zh-hant": "示範資料",
+    "ja": "デモデータ",
+    "ko": "데모 데이터",
+    "fr": "Données de démo",
+    "de": "Demodaten"
+  },
+  "IP 数量": {
+    "en": "IP count",
+    "zh-hant": "IP 數量",
+    "ja": "IP 数",
+    "ko": "IP 수",
+    "fr": "Nombre d’IP",
+    "de": "IP-Anzahl"
+  },
+  "位置": {
+    "en": "Location",
+    "zh-hant": "位置",
+    "ja": "ロケーション",
+    "ko": "위치",
+    "fr": "Localisation",
+    "de": "Standort"
+  },
+  "到期时间": {
+    "en": "Expires At",
+    "zh-hant": "到期時間",
+    "ja": "有効期限",
+    "ko": "만료 시간",
+    "fr": "Expiration",
+    "de": "Ablaufdatum"
+  },
+  "出口 IP": {
+    "en": "Exit IP",
+    "zh-hant": "出口 IP",
+    "ja": "出口 IP",
+    "ko": "출구 IP",
+    "fr": "IP de sortie",
+    "de": "Ausgangs-IP"
+  },
+  "原始 IP": {
+    "en": "Original IP",
+    "zh-hant": "原始 IP",
+    "ja": "元の IP",
+    "ko": "원본 IP",
+    "fr": "IP d’origine",
+    "de": "Original-IP"
+  },
+  "中转代理": {
+    "en": "Transit Proxy",
+    "zh-hant": "中轉代理",
+    "ja": "中継プロキシ",
+    "ko": "중계 프록시",
+    "fr": "Proxy relais",
+    "de": "Transit-Proxy"
+  },
+  "备注": {
+    "en": "Remark",
+    "zh-hant": "備註",
+    "ja": "メモ",
+    "ko": "메모",
+    "fr": "Note",
+    "de": "Notiz"
+  },
+  "操作": {
+    "en": "Actions",
+    "zh-hant": "操作",
+    "ja": "操作",
+    "ko": "작업",
+    "fr": "Actions",
+    "de": "Aktionen"
+  },
+  "暂无代理": {
+    "en": "No proxies found",
+    "zh-hant": "尚無代理",
+    "ja": "プロキシがありません",
+    "ko": "프록시가 없습니다",
+    "fr": "Aucun proxy trouvé",
+    "de": "Keine Proxys gefunden"
+  },
+  "加载中…": {
+    "en": "Loading…",
+    "zh-hant": "載入中…",
+    "ja": "読み込み中…",
+    "ko": "불러오는 중…",
+    "fr": "Chargement…",
+    "de": "Laden…"
+  },
+  "上一页": {
+    "en": "Previous",
+    "zh-hant": "上一頁",
+    "ja": "前へ",
+    "ko": "이전",
+    "fr": "Précédent",
+    "de": "Zurück"
+  },
+  "下一页": {
+    "en": "Next",
+    "zh-hant": "下一頁",
+    "ja": "次へ",
+    "ko": "다음",
+    "fr": "Suivant",
+    "de": "Weiter"
+  },
+  "点击编辑": {
+    "en": "Click to edit",
+    "zh-hant": "點擊編輯",
+    "ja": "クリックして編集",
+    "ko": "클릭하여 수정",
+    "fr": "Cliquer pour modifier",
+    "de": "Zum Bearbeiten klicken"
+  },
+  "编辑备注": {
+    "en": "Edit remark",
+    "zh-hant": "編輯備註",
+    "ja": "メモを編集",
+    "ko": "메모 수정",
+    "fr": "Modifier la note",
+    "de": "Notiz bearbeiten"
+  },
+  "查看设备": {
+    "en": "Devices",
+    "zh-hant": "查看裝置",
+    "ja": "デバイス",
+    "ko": "기기",
+    "fr": "Appareils",
+    "de": "Geräte"
+  },
+  "续费": {
+    "en": "Renew",
+    "zh-hant": "續費",
+    "ja": "更新",
+    "ko": "갱신",
+    "fr": "Renouveler",
+    "de": "Verlängern"
+  },
+  "复制": {
+    "en": "Copy",
+    "zh-hant": "複製",
+    "ja": "コピー",
+    "ko": "복사",
+    "fr": "Copier",
+    "de": "Kopieren"
+  },
+  "二维码": {
+    "en": "QR Code",
+    "zh-hant": "QR 碼",
+    "ja": "QRコード",
+    "ko": "QR 코드",
+    "fr": "Code QR",
+    "de": "QR-Code"
+  },
+  "更多二维码": {
+    "en": "More QR",
+    "zh-hant": "更多 QR 碼",
+    "ja": "他のQRコード",
+    "ko": "QR 코드 더보기",
+    "fr": "Autres codes QR",
+    "de": "Weitere QR-Codes"
+  },
+  "保存": {
+    "en": "Save",
+    "zh-hant": "儲存",
+    "ja": "保存",
+    "ko": "저장",
+    "fr": "Enregistrer",
+    "de": "Speichern"
+  },
+  "取消": {
+    "en": "Cancel",
+    "zh-hant": "取消",
+    "ja": "キャンセル",
+    "ko": "취소",
+    "fr": "Annuler",
+    "de": "Abbrechen"
+  },
+  "关闭": {
+    "en": "Close",
+    "zh-hant": "關閉",
+    "ja": "閉じる",
+    "ko": "닫기",
+    "fr": "Fermer",
+    "de": "Schließen"
+  },
+  "设备管理": {
+    "en": "Device Management",
+    "zh-hant": "裝置管理",
+    "ja": "デバイス管理",
+    "ko": "기기 관리",
+    "fr": "Gestion des appareils",
+    "de": "Geräteverwaltung"
+  },
+  "已连接设备": {
+    "en": "Connected Devices",
+    "zh-hant": "已連線裝置",
+    "ja": "接続中のデバイス",
+    "ko": "연결된 기기",
+    "fr": "Appareils connectés",
+    "de": "Verbundene Geräte"
+  },
+  "封禁设置": {
+    "en": "Ban Settings",
+    "zh-hant": "封鎖設定",
+    "ja": "ブロック設定",
+    "ko": "차단 설정",
+    "fr": "Blocages",
+    "de": "Sperreinstellungen"
+  },
+  "续费代理": {
+    "en": "Renew Proxy",
+    "zh-hant": "續費代理",
+    "ja": "プロキシの更新",
+    "ko": "프록시 갱신",
+    "fr": "Renouveler le proxy",
+    "de": "Proxy verlängern"
+  },
+  "选择套餐": {
+    "en": "Select Plan",
+    "zh-hant": "選擇方案",
+    "ja": "プランを選択",
+    "ko": "요금제 선택",
+    "fr": "Choisir une offre",
+    "de": "Tarif wählen"
+  },
+  "30 天": {
+    "en": "30 Days",
+    "zh-hant": "30 天",
+    "ja": "30 日間",
+    "ko": "30일",
+    "fr": "30 jours",
+    "de": "30 Tage"
+  },
+  "优惠码": {
+    "en": "Promo code",
+    "zh-hant": "優惠碼",
+    "ja": "プロモコード",
+    "ko": "프로모션 코드",
+    "fr": "Code promo",
+    "de": "Aktionscode"
+  },
+  "输入优惠码": {
+    "en": "Enter a promo code",
+    "zh-hant": "輸入優惠碼",
+    "ja": "プロモコードを入力",
+    "ko": "프로모션 코드 입력",
+    "fr": "Saisir un code promo",
+    "de": "Aktionscode eingeben"
+  },
+  "应用": {
+    "en": "Apply",
+    "zh-hant": "套用",
+    "ja": "適用",
+    "ko": "적용",
+    "fr": "Appliquer",
+    "de": "Anwenden"
+  },
+  "试用演示优惠码 REDROCK10，查看 9 折效果。": {
+    "en": "Try demo code REDROCK10 to preview 10% off.",
+    "zh-hant": "試用示範優惠碼 REDROCK10，查看九折效果。",
+    "ja": "デモコード REDROCK10 で 10% 割引をお試しください。",
+    "ko": "데모 코드 REDROCK10으로 10% 할인을 체험하세요.",
+    "fr": "Essayez REDROCK10 pour simuler une remise de 10 %.",
+    "de": "Mit REDROCK10 erhalten Sie in der Demo 10 % Rabatt."
+  },
+  "当前余额": {
+    "en": "Current Balance",
+    "zh-hant": "目前餘額",
+    "ja": "現在の残高",
+    "ko": "현재 잔액",
+    "fr": "Solde actuel",
+    "de": "Aktuelles Guthaben"
+  },
+  "支付方式": {
+    "en": "Payment Method",
+    "zh-hant": "付款方式",
+    "ja": "お支払い方法",
+    "ko": "결제 방법",
+    "fr": "Moyen de paiement",
+    "de": "Zahlungsmethode"
+  },
+  "余额支付": {
+    "en": "Balance",
+    "zh-hant": "餘額付款",
+    "ja": "残高",
+    "ko": "잔액",
+    "fr": "Solde",
+    "de": "Guthaben"
+  },
+  "在线支付": {
+    "en": "Online Payment",
+    "zh-hant": "線上付款",
+    "ja": "オンライン決済",
+    "ko": "온라인 결제",
+    "fr": "Paiement en ligne",
+    "de": "Onlinezahlung"
+  },
+  "加密货币": {
+    "en": "Crypto",
+    "zh-hant": "加密貨幣",
+    "ja": "暗号資産",
+    "ko": "암호화폐",
+    "fr": "Crypto",
+    "de": "Kryptowährung"
+  },
+  "总金额": {
+    "en": "Total Amount",
+    "zh-hant": "總金額",
+    "ja": "合計",
+    "ko": "총액",
+    "fr": "Montant total",
+    "de": "Gesamtbetrag"
+  },
+  "模拟续费不会产生真实扣款。": {
+    "en": "Demo renewal. No real payment will be taken.",
+    "zh-hant": "模擬續費不會實際扣款。",
+    "ja": "デモの更新では実際の請求は発生しません。",
+    "ko": "모의 갱신에는 실제 요금이 청구되지 않습니다.",
+    "fr": "Renouvellement simulé sans débit réel.",
+    "de": "Bei der Demo-Verlängerung erfolgt keine Abbuchung."
+  },
+  "确认模拟续费": {
+    "en": "Confirm demo renewal",
+    "zh-hant": "確認模擬續費",
+    "ja": "デモの更新を確定",
+    "ko": "모의 갱신 확인",
+    "fr": "Confirmer la simulation",
+    "de": "Demo-Verlängerung bestätigen"
+  },
+  "美国": {
+    "en": "United States",
+    "zh-hant": "美國",
+    "ja": "米国",
+    "ko": "미국",
+    "fr": "États-Unis",
+    "de": "USA"
+  },
+  "已复制": {
+    "en": "Copied",
+    "zh-hant": "已複製",
+    "ja": "コピーしました",
+    "ko": "복사됨",
+    "fr": "Copié",
+    "de": "Kopiert"
+  },
+  "已选中文本，请手动复制。": {
+    "en": "Text selected. Copy it manually.",
+    "zh-hant": "已選取文字，請手動複製。",
+    "ja": "選択したテキストをコピーしてください。",
+    "ko": "선택된 텍스트를 직접 복사하세요.",
+    "fr": "Copiez le texte sélectionné.",
+    "de": "Kopieren Sie den ausgewählten Text."
+  },
+  "刷新成功": {
+    "en": "Refreshed successfully",
+    "zh-hant": "重新整理成功",
+    "ja": "更新しました",
+    "ko": "새로고침 완료",
+    "fr": "Liste actualisée",
+    "de": "Aktualisiert"
+  },
+  "备注已保存": {
+    "en": "Remark saved",
+    "zh-hant": "備註已儲存",
+    "ja": "メモを保存しました",
+    "ko": "메모를 저장했습니다",
+    "fr": "Note enregistrée",
+    "de": "Notiz gespeichert"
+  },
+  "操作失败，请重试。": {
+    "en": "Action failed. Please try again.",
+    "zh-hant": "操作失敗，請重試。",
+    "ja": "操作に失敗しました。もう一度お試しください。",
+    "ko": "작업에 실패했습니다. 다시 시도하세요.",
+    "fr": "Échec de l’opération. Réessayez.",
+    "de": "Vorgang fehlgeschlagen. Bitte erneut versuchen."
+  },
+  "暂无已连接设备": {
+    "en": "No connected devices",
+    "zh-hant": "尚無已連線裝置",
+    "ja": "接続中のデバイスはありません",
+    "ko": "연결된 기기가 없습니다",
+    "fr": "Aucun appareil connecté",
+    "de": "Keine verbundenen Geräte"
+  },
+  "暂无已封禁设备": {
+    "en": "No banned devices",
+    "zh-hant": "尚無已封鎖裝置",
+    "ja": "ブロック中のデバイスはありません",
+    "ko": "차단된 기기가 없습니다",
+    "fr": "Aucun appareil bloqué",
+    "de": "Keine gesperrten Geräte"
+  },
+  "移除": {
+    "en": "Remove",
+    "zh-hant": "移除",
+    "ja": "削除",
+    "ko": "삭제",
+    "fr": "Retirer",
+    "de": "Entfernen"
+  },
+  "封禁并移出": {
+    "en": "Ban & Remove",
+    "zh-hant": "封鎖並移除",
+    "ja": "ブロックして削除",
+    "ko": "차단 및 삭제",
+    "fr": "Bloquer et retirer",
+    "de": "Sperren und entfernen"
+  },
+  "解除封禁": {
+    "en": "Unban",
+    "zh-hant": "解除封鎖",
+    "ja": "ブロック解除",
+    "ko": "차단 해제",
+    "fr": "Débloquer",
+    "de": "Entsperren"
+  },
+  "确认": {
+    "en": "Confirm",
+    "zh-hant": "確認",
+    "ja": "確認",
+    "ko": "확인",
+    "fr": "Confirmer",
+    "de": "Bestätigen"
+  },
+  "已应用演示优惠码，享受 9 折。": {
+    "en": "Demo code applied. 10% off.",
+    "zh-hant": "已套用示範優惠碼，享九折。",
+    "ja": "デモコードで 10% 割引を適用しました。",
+    "ko": "데모 코드로 10% 할인이 적용되었습니다.",
+    "fr": "Code démo appliqué. Remise de 10 %.",
+    "de": "Democode angewendet. 10 % Rabatt."
+  },
+  "演示码无效，请使用 REDROCK10。": {
+    "en": "Invalid demo code. Try REDROCK10.",
+    "zh-hant": "示範碼無效，請使用 REDROCK10。",
+    "ja": "デモコードが無効です。REDROCK10 をお試しください。",
+    "ko": "데모 코드가 유효하지 않습니다. REDROCK10을 입력하세요.",
+    "fr": "Code non valide. Essayez REDROCK10.",
+    "de": "Ungültiger Democode. Versuchen Sie REDROCK10."
+  },
+  "余额不足，请选择其他支付方式。": {
+    "en": "Insufficient balance. Select another payment method.",
+    "zh-hant": "餘額不足，請選擇其他付款方式。",
+    "ja": "残高が不足しています。別の支払い方法を選択してください。",
+    "ko": "잔액이 부족합니다. 다른 결제 방법을 선택하세요.",
+    "fr": "Solde insuffisant. Choisissez un autre moyen de paiement.",
+    "de": "Nicht genügend Guthaben. Bitte wählen Sie eine andere Zahlungsart."
+  },
+  "已模拟续费 30 天。": {
+    "en": "Demo proxy renewed for 30 days.",
+    "zh-hant": "已模擬續費 30 天。",
+    "ja": "デモの有効期限を30日間延長しました。",
+    "ko": "데모 프록시를 30일 갱신했습니다.",
+    "fr": "Proxy de démo renouvelé pour 30 jours.",
+    "de": "Demo-Proxy um 30 Tage verlängert."
+  },
+  "管理您的静态住宅代理": {
+    "en": "Manage your static residential proxies",
+    "zh-hant": "管理您的靜態住宅代理",
+    "ja": "静的住宅プロキシを管理します",
+    "ko": "고정 주거용 프록시를 관리하세요",
+    "fr": "Gérez vos proxys résidentiels statiques",
+    "de": "Verwalten Sie Ihre statischen Wohn-IP-Proxys"
+  },
+  "管理您的直播专线代理": {
+    "en": "Manage your live streaming proxies",
+    "zh-hant": "管理您的直播專線代理",
+    "ja": "ライブ配信用プロキシを管理します",
+    "ko": "라이브 스트리밍 전용 프록시를 관리하세요",
+    "fr": "Gérez vos proxys de diffusion en direct",
+    "de": "Verwalten Sie Ihre Livestream-Proxys"
+  },
+  "管理您的日租静态住宅代理": {
+    "en": "Manage your daily static residential proxies",
+    "zh-hant": "管理您的日租靜態住宅代理",
+    "ja": "日単位の静的住宅プロキシを管理します",
+    "ko": "일일 고정 주거용 프록시를 관리하세요",
+    "fr": "Gérez vos proxys résidentiels statiques à la journée",
+    "de": "Verwalten Sie Ihre tageweise gemieteten Wohn-IP-Proxys"
+  },
+  "1 天": {
+    "en": "1 Day",
+    "zh-hant": "1 天",
+    "ja": "1 日間",
+    "ko": "1일",
+    "fr": "1 jour",
+    "de": "1 Tag"
+  },
+  "已模拟续费 1 天。": {
+    "en": "Demo proxy renewed for 1 day.",
+    "zh-hant": "已模擬續費 1 天。",
+    "ja": "デモの有効期限を1日延長しました。",
+    "ko": "데모 프록시를 1일 갱신했습니다.",
+    "fr": "Proxy de démo renouvelé pour un jour.",
+    "de": "Demo-Proxy um 1 Tag verlängert."
+  },
+  "生成和管理短效住宅代理": {
+    "en": "Generate and manage short-term residential proxies",
+    "zh-hant": "產生及管理短效住宅代理",
+    "ja": "短期住宅プロキシを生成・管理します",
+    "ko": "단기 주거용 프록시를 생성하고 관리하세요",
+    "fr": "Générez et gérez vos proxys résidentiels de courte durée",
+    "de": "Kurzzeit-Wohn-IP-Proxys erstellen und verwalten"
+  },
+  "管理 Unlimited KEY 和代理配置": {
+    "en": "Manage Unlimited KEYs and proxy setup",
+    "zh-hant": "管理 Unlimited KEY 和代理設定",
+    "ja": "Unlimited KEY とプロキシ設定を管理します",
+    "ko": "Unlimited KEY와 프록시 설정을 관리하세요",
+    "fr": "Gérez vos Unlimited KEY et vos paramètres de proxy",
+    "de": "Unlimited KEYs und Proxy-Einstellungen verwalten"
+  },
+  "购买短效": {
+    "en": "Buy Short-term",
+    "zh-hant": "購買短效",
+    "ja": "短期プランを購入",
+    "ko": "단기 상품 구매",
+    "fr": "Acheter un forfait court",
+    "de": "Kurzzeittarif kaufen"
+  },
+  "购买不限量": {
+    "en": "Buy Unlimited",
+    "zh-hant": "購買不限量",
+    "ja": "無制限プランを購入",
+    "ko": "무제한 상품 구매",
+    "fr": "Acheter un forfait illimité",
+    "de": "Unbegrenzt kaufen"
+  },
+  "代理服务视图": {
+    "en": "Proxy service views",
+    "zh-hant": "代理服務檢視",
+    "ja": "プロキシサービス表示",
+    "ko": "프록시 서비스 보기",
+    "fr": "Vues du service proxy",
+    "de": "Proxy-Ansichten"
+  },
+  "代理设置": {
+    "en": "Proxy Setup",
+    "zh-hant": "代理設定",
+    "ja": "プロキシ設定",
+    "ko": "프록시 설정",
+    "fr": "Configuration du proxy",
+    "de": "Proxy-Einstellungen"
+  },
+  "我的短效住宅 IP": {
+    "en": "My Short IPs",
+    "zh-hant": "我的短效住宅 IP",
+    "ja": "短期住宅 IP 一覧",
+    "ko": "내 단기 주거용 IP",
+    "fr": "Mes IP de courte durée",
+    "de": "Meine Kurzzeit-IPs"
+  },
+  "已购买列表": {
+    "en": "Purchased",
+    "zh-hant": "已購買清單",
+    "ja": "購入済み",
+    "ko": "구매 내역",
+    "fr": "Achats",
+    "de": "Käufe"
+  },
+  "流量使用明细": {
+    "en": "Traffic usage",
+    "zh-hant": "流量使用明細",
+    "ja": "通信量の詳細",
+    "ko": "트래픽 사용량",
+    "fr": "Trafic utilisé",
+    "de": "Datenverbrauch"
+  },
+  "配置选项": {
+    "en": "Configuration Options",
+    "zh-hant": "設定選項",
+    "ja": "設定オプション",
+    "ko": "구성 옵션",
+    "fr": "Options de configuration",
+    "de": "Konfigurationsoptionen"
+  },
+  "剩余短效 IP": {
+    "en": "Remaining IPs",
+    "zh-hant": "剩餘短效 IP",
+    "ja": "残りの IP 数",
+    "ko": "남은 IP",
+    "fr": "IP restantes",
+    "de": "Verbleibende IPs"
+  },
+  "CDKEY 兑换": {
+    "en": "Redeem CDKEY",
+    "zh-hant": "兌換 CDKEY",
+    "ja": "CDKEY を引き換える",
+    "ko": "CDKEY 사용",
+    "fr": "Utiliser un CDKEY",
+    "de": "CDKEY einlösen"
+  },
+  "国家/地区": {
+    "en": "Country/Region",
+    "zh-hant": "國家/地區",
+    "ja": "国・地域",
+    "ko": "국가/지역",
+    "fr": "Pays/région",
+    "de": "Land/Region"
+  },
+  "请选择国家": {
+    "en": "Select country",
+    "zh-hant": "請選擇國家",
+    "ja": "国を選択",
+    "ko": "국가 선택",
+    "fr": "Choisir un pays",
+    "de": "Land auswählen"
+  },
+  "州/省": {
+    "en": "State/Province",
+    "zh-hant": "州/省",
+    "ja": "州・都道府県",
+    "ko": "주/도",
+    "fr": "État/province",
+    "de": "Bundesland/Provinz"
+  },
+  "全部州/省": {
+    "en": "All states",
+    "zh-hant": "所有州/省",
+    "ja": "すべての地域",
+    "ko": "모든 주/도",
+    "fr": "Toutes les régions",
+    "de": "Alle Regionen"
+  },
+  "数量": {
+    "en": "Quantity",
+    "zh-hant": "數量",
+    "ja": "数量",
+    "ko": "수량",
+    "fr": "Quantité",
+    "de": "Anzahl"
+  },
+  "单次最多 100 条": {
+    "en": "Maximum 100 per request",
+    "zh-hant": "每次最多 100 筆",
+    "ja": "1 回につき最大 100 件",
+    "ko": "한 번에 최대 100개",
+    "fr": "100 par demande maximum",
+    "de": "Maximal 100 pro Anfrage"
+  },
+  "生成代理 IP": {
+    "en": "Generate Proxy IP",
+    "zh-hant": "產生代理 IP",
+    "ja": "プロキシ IP を生成",
+    "ko": "프록시 IP 생성",
+    "fr": "Générer les IP",
+    "de": "Proxy-IPs erstellen"
+  },
+  "导出 API": {
+    "en": "Export API",
+    "zh-hant": "匯出 API",
+    "ja": "API をエクスポート",
+    "ko": "API 내보내기",
+    "fr": "Exporter l’API",
+    "de": "API exportieren"
+  },
+  "生成结果": {
+    "en": "Generated Proxies",
+    "zh-hant": "產生結果",
+    "ja": "生成結果",
+    "ko": "생성 결과",
+    "fr": "Proxys générés",
+    "de": "Erstellte Proxys"
+  },
+  "复制全部": {
+    "en": "Copy All",
+    "zh-hant": "全部複製",
+    "ja": "すべてコピー",
+    "ko": "모두 복사",
+    "fr": "Tout copier",
+    "de": "Alle kopieren"
+  },
+  "下载": {
+    "en": "Download",
+    "zh-hant": "下載",
+    "ja": "ダウンロード",
+    "ko": "다운로드",
+    "fr": "Télécharger",
+    "de": "Herunterladen"
+  },
+  "点击“生成代理 IP”按钮生成代理列表": {
+    "en": "Click “Generate Proxy IP” to create a proxy list.",
+    "zh-hant": "按一下「產生代理 IP」以建立代理清單。",
+    "ja": "「プロキシ IP を生成」を押すと一覧が表示されます。",
+    "ko": "‘프록시 IP 생성’을 눌러 목록을 만드세요.",
+    "fr": "Cliquez sur « Générer les IP » pour créer la liste.",
+    "de": "Klicken Sie auf „Proxy-IPs erstellen“, um die Liste zu erzeugen."
+  },
+  "搜索 IP": {
+    "en": "Search IP",
+    "zh-hant": "搜尋 IP",
+    "ja": "IP を検索",
+    "ko": "IP 검색",
+    "fr": "Rechercher une IP",
+    "de": "IP suchen"
+  },
+  "代理": {
+    "en": "Proxy",
+    "zh-hant": "代理",
+    "ja": "プロキシ",
+    "ko": "프록시",
+    "fr": "Proxy",
+    "de": "Proxy"
+  },
+  "创建时间": {
+    "en": "Created",
+    "zh-hant": "建立時間",
+    "ja": "作成日時",
+    "ko": "생성 시간",
+    "fr": "Création",
+    "de": "Erstellt"
+  },
+  "过期时间": {
+    "en": "Expires",
+    "zh-hant": "到期時間",
+    "ja": "有効期限",
+    "ko": "만료 시간",
+    "fr": "Expiration",
+    "de": "Ablaufdatum"
+  },
+  "暂无短效住宅 IP": {
+    "en": "No short-term IPs",
+    "zh-hant": "尚無短效住宅 IP",
+    "ja": "短期住宅 IP がありません",
+    "ko": "단기 IP가 없습니다",
+    "fr": "Aucune IP de courte durée",
+    "de": "Keine Kurzzeit-IPs"
+  },
+  "输入在 CDK 管理中生成的短效住宅演示码，兑换 IP 额度。": {
+    "en": "Enter a short-term demo code from CDK Management to add IPs.",
+    "zh-hant": "輸入在 CDK 管理中產生的短效住宅示範碼以兌換 IP 額度。",
+    "ja": "CDK 管理で発行した短期住宅用デモコードで IP 枠を追加します。",
+    "ko": "CDK 관리에서 발급한 단기 주거용 데모 코드를 입력해 IP를 추가하세요.",
+    "fr": "Saisissez un code de démo de courte durée créé dans la gestion des CDK pour ajouter des IP.",
+    "de": "Geben Sie einen Kurzzeit-Democode aus der CDK-Verwaltung ein, um IPs hinzuzufügen."
+  },
+  "请输入 CDKEY": {
+    "en": "Enter CDKEY",
+    "zh-hant": "請輸入 CDKEY",
+    "ja": "CDKEY を入力",
+    "ko": "CDKEY 입력",
+    "fr": "Saisir le CDKEY",
+    "de": "CDKEY eingeben"
+  },
+  "确定": {
+    "en": "Confirm",
+    "zh-hant": "確定",
+    "ja": "確認",
+    "ko": "확인",
+    "fr": "Confirmer",
+    "de": "Bestätigen"
+  },
+  "有效": {
+    "en": "Active",
+    "zh-hant": "有效",
+    "ja": "有効",
+    "ko": "활성",
+    "fr": "Actif",
+    "de": "Aktiv"
+  },
+  "暂无可用 Unlimited KEY": {
+    "en": "No active Unlimited KEY",
+    "zh-hant": "目前沒有可用的 Unlimited KEY",
+    "ja": "利用可能な Unlimited KEY がありません",
+    "ko": "사용 가능한 Unlimited KEY 없음",
+    "fr": "Aucune Unlimited KEY active",
+    "de": "Kein aktiver Unlimited KEY"
+  },
+  "IP 固定切换时间": {
+    "en": "IP Sticky Time",
+    "zh-hant": "IP 固定切換時間",
+    "ja": "IP 固定時間",
+    "ko": "IP 유지 시간",
+    "fr": "Durée de maintien de l’IP",
+    "de": "IP-Haltedauer"
+  },
+  "每次请求更换": {
+    "en": "Per request",
+    "zh-hant": "每次請求更換",
+    "ja": "リクエストごと",
+    "ko": "요청마다 변경",
+    "fr": "À chaque requête",
+    "de": "Bei jeder Anfrage"
+  },
+  "随机国家": {
+    "en": "Random country",
+    "zh-hant": "隨機國家",
+    "ja": "ランダムな国",
+    "ko": "무작위 국가",
+    "fr": "Pays aléatoire",
+    "de": "Zufälliges Land"
+  },
+  "生成类型": {
+    "en": "Protocol",
+    "zh-hant": "產生類型",
+    "ja": "プロトコル",
+    "ko": "프로토콜",
+    "fr": "Protocole",
+    "de": "Protokoll"
+  },
+  "生成格式": {
+    "en": "Format",
+    "zh-hant": "產生格式",
+    "ja": "形式",
+    "ko": "형식",
+    "fr": "Format",
+    "de": "Format"
+  },
+  "搜索 KEY / 订单号": {
+    "en": "Search KEY / order",
+    "zh-hant": "搜尋 KEY / 訂單編號",
+    "ja": "KEY・注文番号を検索",
+    "ko": "KEY / 주문 번호 검색",
+    "fr": "Rechercher une clé ou une commande",
+    "de": "KEY / Bestellung suchen"
+  },
+  "全部": {
+    "en": "All",
+    "zh-hant": "全部",
+    "ja": "すべて",
+    "ko": "전체",
+    "fr": "Tous",
+    "de": "Alle"
+  },
+  "选择当前页": {
+    "en": "Select current page",
+    "zh-hant": "選取目前頁面",
+    "ja": "このページを選択",
+    "ko": "현재 페이지 선택",
+    "fr": "Sélectionner la page",
+    "de": "Aktuelle Seite auswählen"
+  },
+  "带宽": {
+    "en": "Bandwidth",
+    "zh-hant": "頻寬",
+    "ja": "帯域幅",
+    "ko": "대역폭",
+    "fr": "Bande passante",
+    "de": "Bandbreite"
+  },
+  "购买时长": {
+    "en": "Duration",
+    "zh-hant": "購買時長",
+    "ja": "契約期間",
+    "ko": "구매 기간",
+    "fr": "Durée",
+    "de": "Laufzeit"
+  },
+  "订单号": {
+    "en": "Order No",
+    "zh-hant": "訂單編號",
+    "ja": "注文番号",
+    "ko": "주문 번호",
+    "fr": "N° de commande",
+    "de": "Bestellnummer"
+  },
+  "暂无 Unlimited KEY": {
+    "en": "No Unlimited KEYs",
+    "zh-hant": "尚無 Unlimited KEY",
+    "ja": "Unlimited KEY がありません",
+    "ko": "Unlimited KEY 없음",
+    "fr": "Aucune Unlimited KEY",
+    "de": "Keine Unlimited KEYs"
+  },
+  "续费动态不限量": {
+    "en": "Renew Dynamic Unlimited",
+    "zh-hant": "續費動態不限量",
+    "ja": "無制限プランを更新",
+    "ko": "무제한 상품 갱신",
+    "fr": "Renouveler le forfait illimité",
+    "de": "Unbegrenzten Tarif verlängern"
+  },
+  "请确认选中的 Unlimited KEY 和续费周期": {
+    "en": "Confirm selected Unlimited KEYs and renewal cycle",
+    "zh-hant": "請確認選取的 Unlimited KEY 和續費週期",
+    "ja": "選択した Unlimited KEY と更新期間をご確認ください",
+    "ko": "선택한 Unlimited KEY와 갱신 기간을 확인하세요",
+    "fr": "Vérifiez les Unlimited KEY sélectionnées et la durée du renouvellement.",
+    "de": "Ausgewählte Unlimited KEYs und Verlängerungsdauer prüfen"
+  },
+  "选中 KEY": {
+    "en": "Selected KEYs",
+    "zh-hant": "選取的 KEY",
+    "ja": "選択した KEY",
+    "ko": "선택한 KEY",
+    "fr": "Clés choisies",
+    "de": "Ausgewählte KEYs"
+  },
+  "增加时长": {
+    "en": "Added Time",
+    "zh-hant": "增加時長",
+    "ja": "追加期間",
+    "ko": "추가 시간",
+    "fr": "Durée ajoutée",
+    "de": "Zusätzliche Laufzeit"
+  },
+  "预计金额": {
+    "en": "Estimated Total",
+    "zh-hant": "預估金額",
+    "ja": "見積合計",
+    "ko": "예상 금액",
+    "fr": "Montant estimé",
+    "de": "Geschätzter Betrag"
+  },
+  "模拟续费成功": {
+    "en": "Demo renewal complete",
+    "zh-hant": "模擬續費成功",
+    "ja": "デモの更新が完了しました",
+    "ko": "모의 갱신 완료",
+    "fr": "Renouvellement simulé effectué",
+    "de": "Demo-Verlängerung abgeschlossen"
+  },
+  "剩余短效 IP 不足": {
+    "en": "Insufficient short IP quota",
+    "zh-hant": "剩餘短效 IP 不足",
+    "ja": "短期 IP の残数が不足しています",
+    "ko": "남은 단기 IP 수량이 부족합니다",
+    "fr": "Quota d’IP insuffisant",
+    "de": "Nicht genügend Kurzzeit-IPs"
+  },
+  "演示兑换码无效或已使用。": {
+    "en": "Demo code invalid or already used.",
+    "zh-hant": "示範兌換碼無效或已使用。",
+    "ja": "デモコードが無効または使用済みです。",
+    "ko": "유효하지 않거나 이미 사용한 데모 코드입니다.",
+    "fr": "Code de démo invalide ou déjà utilisé.",
+    "de": "Democode ungültig oder bereits eingelöst."
+  },
+  "兑换成功": {
+    "en": "Redeemed",
+    "zh-hant": "兌換成功",
+    "ja": "引き換えました",
+    "ko": "사용 완료",
+    "fr": "Code accepté",
+    "de": "Eingelöst"
+  },
+  "选择": {
+    "en": "Select",
+    "zh-hant": "選取",
+    "ja": "選択",
+    "ko": "선택",
+    "fr": "Sélectionner",
+    "de": "Auswählen"
+  },
+  "管理您的数据中心代理": {
+    "en": "Manage your datacenter proxies",
+    "zh-hant": "管理您的資料中心代理",
+    "ja": "データセンタープロキシを管理します",
+    "ko": "데이터센터 프록시를 관리하세요",
+    "fr": "Gérez vos proxys de centre de données",
+    "de": "Verwalten Sie Ihre Rechenzentrums-Proxys"
+  },
+  "批量续费": {
+    "en": "Batch Renew",
+    "zh-hant": "批次續費",
+    "ja": "一括更新",
+    "ko": "일괄 갱신",
+    "fr": "Renouveler la sélection",
+    "de": "Auswahl verlängern"
+  },
+  "批量续费代理": {
+    "en": "Batch Renew Proxies",
+    "zh-hant": "批次續費代理",
+    "ja": "プロキシの一括更新",
+    "ko": "프록시 일괄 갱신",
+    "fr": "Renouveler les proxys sélectionnés",
+    "de": "Proxys gesammelt verlängern"
+  },
+  "选择天数": {
+    "en": "Select Days",
+    "zh-hant": "選擇天數",
+    "ja": "日数を選択",
+    "ko": "기간 선택",
+    "fr": "Sélectionner la durée",
+    "de": "Laufzeit auswählen"
+  },
+  "已选择 {count} 个代理": {
+    "en": "Selected {count} proxies",
+    "zh-hant": "已選取 {count} 個代理",
+    "ja": "選択したプロキシ数：{count}",
+    "ko": "선택한 프록시 수 {count}개",
+    "fr": "Proxys sélectionnés • {count}",
+    "de": "Ausgewählte Proxys • {count}"
+  },
+  "90 天": {
+    "en": "90 Days",
+    "zh-hant": "90 天",
+    "ja": "90 日間",
+    "ko": "90일",
+    "fr": "90 jours",
+    "de": "90 Tage"
+  },
+  "已模拟续费 90 天。": {
+    "en": "Demo renewal completed for 90 days.",
+    "zh-hant": "已模擬續費 90 天。",
+    "ja": "デモの有効期限を90日間延長しました。",
+    "ko": "데모 프록시를 90일 갱신했습니다.",
+    "fr": "Simulation de renouvellement de 90 jours effectuée.",
+    "de": "Demo-Verlängerung um 90 Tage abgeschlossen."
+  }
+}

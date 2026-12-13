@@ -1,0 +1,60 @@
+<section class="workspace-heading">
+  <div class="workspace-heading-text">
+    <div class="eyebrow">[[HEADING]] / PROXY CONFIGURATION</div>
+    <h1>[[TITLE]]</h1><p>[[SUBTITLE]]</p>
+  </div>
+  <div class="workspace-heading-actions">
+    <a class="ws-button primary" href="/dashboard/purchase?tab=[[PRODUCT]]&amp;demo=1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20h.1M18 20h.1"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>[[BUY]]</a>
+  </div>
+</section>
+<div class="service-tabs" role="tablist" aria-label="代理服务视图">
+  <button type="button" role="tab" id="traffic-config-tab" aria-selected="true" aria-controls="traffic-config"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>代理设置</button>
+  <button type="button" role="tab" id="traffic-keys-tab" aria-selected="false" aria-controls="traffic-keys" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>[[LIST]]</button>
+  <!-- unlimited --><button type="button" role="tab" id="traffic-usage-tab" aria-selected="false" aria-controls="traffic-usage" tabindex="-1">流量使用明细</button><!-- end -->
+</div>
+<div id="traffic-config" role="tabpanel" aria-labelledby="traffic-config-tab" tabindex="0">
+  <div class="service-layout">
+    <section class="ws-panel">
+      <div class="service-traffic-heading"><h2>配置选项</h2><span id="setup-demo" class="ws-badge">演示数据</span></div>
+      <form class="service-form" id="setup-form">
+        [[FIELDS]]
+        <div class="setup-actions">
+          <button type="submit" class="ws-button primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>生成代理 IP</button>
+          <!-- unlimited --><button id="setup-api" class="ws-button" type="submit" value="api"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>导出 API</button><!-- end -->
+        </div>
+      </form>
+      <p id="setup-status" class="ws-status" role="status"></p>
+    </section>
+    <section class="ws-panel" aria-labelledby="setup-title">
+      <div class="service-traffic-heading">
+        <h2 id="setup-title">生成结果</h2>
+        <div class="setup-actions" id="setup-actions" hidden>
+          <button id="setup-copy" type="button" class="ws-button">复制全部</button>
+          <!-- unlimited --><button id="setup-download" type="button" class="ws-button">下载</button><!-- end -->
+        </div>
+      </div>
+      <div class="ws-empty" id="setup-empty">点击“生成代理 IP”按钮生成代理列表</div>
+      <div id="setup-results" tabindex="0" hidden></div>
+      <!-- unlimited --><textarea id="setup-url" aria-label="API URL" readonly spellcheck="false" hidden></textarea><!-- end -->
+      <p id="setup-feedback" class="ws-status" role="status"></p>
+    </section>
+  </div>
+</div>
+<section id="traffic-keys" role="tabpanel" aria-labelledby="traffic-keys-tab" tabindex="0" hidden>
+  [[INVENTORY]]
+  <div id="setup-pagination" class="setup-actions" hidden><button class="ws-button" type="button" id="setup-prev">上一页</button><span id="setup-page"></span><button class="ws-button" type="button" id="setup-next">下一页</button></div>
+  <p class="ws-status" id="setup-history-status" role="status"></p>
+</section>
+<!-- unlimited --><section id="traffic-usage" role="tabpanel" aria-labelledby="traffic-usage-tab" tabindex="0" hidden>
+  [[TRAFFIC_DETAILS]]
+</section><!-- end -->
+[[CDK]]
+<template id="setup-clipboard"><button class="setup-icon" type="button" title="复制" aria-label="复制"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button></template>
+<template id="setup-text">
+  <span data-key="copied">已复制</span><span data-key="manual">已选中文本，请手动复制。</span>
+  <span data-key="error">操作失败，请重试。</span><span data-key="refresh">刷新成功</span>
+  <span data-key="expired">已过期</span><span data-key="valid">有效</span>
+  <span data-key="renew">续费</span><span data-key="renewed">模拟续费成功</span>
+  <span data-key="quota">剩余短效 IP 不足</span><span data-key="invalid">演示兑换码无效或已使用。</span>
+  <span data-key="redeemed">兑换成功</span><span data-key="select">选择</span>
+</template>

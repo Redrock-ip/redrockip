@@ -8,6 +8,7 @@ parser=argparse.ArgumentParser(description='Build the shared workspace pages, in
 parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parent.parent)
 ROOT=parser.parse_args().root.resolve();DIST=ROOT/'dist'
 pages={
+ 'ai-dedicated-line':('AI 专线代理','workspace-ai'),
  'purchase':('购买代理','workspace-purchase'),
  'recharge':('账户充值','workspace-recharge'),
  'orders':('订单记录','workspace-records'),
@@ -17,15 +18,10 @@ pages={
 }
 service_products = {item['route']: item for item in json.loads((ROOT/'catalog-products.json').read_text())}
 purchase_date = build_purchase_data(ROOT, service_products.values())
-service_products['ai-dedicated-line'] = {
-    'id': 'ai',
-    'name': 'AI 专线代理',
-    'en': 'AI DEDICATED LINE',
-    'desc': '选择已开通的 AI 专线资源，查看 IP 数量和连接信息。',
-}
 for route, product in service_products.items():
     pages[route] = (product['name'], 'workspace-service')
 routes={
+ '/dashboard/ai-dedicated-line':'/dashboard/ai-dedicated-line',
  '/dashboard/purchase':'/dashboard/purchase',
  '/dashboard/recharge':'/dashboard/recharge',
  '/dashboard/billing':'/dashboard/recharge',
@@ -88,9 +84,67 @@ widget=(ROOT/'contact-widget-template.html').read_text()
 widget=widget.replace('src="contact-widget.js', 'src="/contact-widget.js').replace('src="assets/','src="/assets/').replace('href="assets/','href="/assets/')
 aside=aside.replace('src="assets/','src="/assets/')
 
+# These services share the IP table, with the term and price of their own plan.
+line_pages = {
+    'ai-dedicated-line': ('ai', 'AI DEDICATED LINE', '管理您的 AI 专线代理'),
+    'static-proxies': ('static', 'STATIC RESIDENTIAL', '管理您的静态住宅代理'),
+    'static-daily-proxies': ('static-daily', 'DAILY RESIDENTIAL', '管理您的日租静态住宅代理'),
+    'datacenter-proxies': ('datacenter', 'DATACENTER PROXIES', '管理您的数据中心代理'),
+    'live-proxies': ('live', 'LIVE CONNECTION', '管理您的直播专线代理'),
+}
+setup_pages = {'short-dynamic-proxies', 'unlimited-proxies'}
+templates = ROOT/'workspace-templates'
+plans = {item['id']: item['entry_plan'] for item in pricing_reference['products']}
+
+def render_lines(key, label, content):
+    code, heading, subtitle = line_pages[key]
+    plan = plans[code] if code != 'ai' else {'unit_price': 11.25, 'duration': {'days': 30}}
+    price = round(plan['unit_price'] * 100)
+    days = plan['duration']['days']
+    variant = 'datacenter' if code == 'datacenter' else 'standard'
+    sections = {variant}
+    if variant == 'standard':
+        sections.add('daily' if code == 'static-daily' else 'chooser')
+    content = re.sub(r'<!-- (standard|datacenter|daily|chooser) -->(.*?)<!-- end -->',
+                     lambda m: m[2] if m[1] in sections else '', content, flags=re.S)
+    if variant == 'datacenter':
+        catalog = json.loads((ROOT/'data/purchase-plans.json').read_text())['products'][code]
+        rates = {row['days']: round(row['unitPrice'] * 100) for row in catalog
+                 if not row['soldOut'] and row['days'] in (30, 90)}
+        content = content.replace('[[DC_PLANS]]', ''.join(
+            f'<label class="ai-plan"><input type="radio" name="plan" value="{n}" data-cents="{rates[n]}"'
+            f'{" checked" if n == days else ""}><span>{n} 天</span><strong>${rates[n]/100:.2f}</strong></label>'
+            for n in sorted(rates)))
+    return (content.replace('[[HEADING]]', heading).replace('[[TITLE]]', label)
+            .replace('[[SUBTITLE]]', subtitle).replace('[[DAYS]]', str(days))
+            .replace('[[PRICE]]', f'${price/100:.2f}').replace('[[CENTS]]',str(price))
+            .replace('[[RENEWED]]', '已模拟续费 1 天。' if days == 1 else '已模拟续费 30 天。'))
+
+def render_setup(product, content):
+    short = product['id'] == 'short'
+    fields = (templates / ('short-fields.html' if short else 'unlimited-fields.html')).read_text()
+    details = (templates/'traffic-unlimited.html').read_text() if not short else ''
+    inventory = (templates / ('short-ips.html' if short else 'unlimited-keys.html')).read_text()
+    content = (content.replace('[[FIELDS]]', fields).replace('[[INVENTORY]]', inventory)
+               .replace('[[CDK]]', (templates/'short-cdk.html').read_text() if short else '')
+               .replace('[[TRAFFIC_DETAILS]]', details)
+               .replace('[[TITLE]]', product['name']).replace('[[HEADING]]', product['en'])
+               .replace('[[SUBTITLE]]', '生成和管理短效住宅代理' if short else '管理 Unlimited KEY 和代理配置')
+               .replace('[[BUY]]', '购买短效' if short else '购买不限量')
+               .replace('[[LIST]]', '我的短效住宅 IP' if short else '已购买列表')
+               .replace('[[PRODUCT]]', product['id']))
+    content = re.sub(r'<!-- unlimited -->(.*?)<!-- end -->',
+                     lambda m: '' if short else m[1], content, flags=re.S)
+    return re.sub(r'(?m)^[ \t]+$', '', content)
+
 for key,(label,style) in pages.items():
     product = service_products.get(key)
-    fragment=ROOT/'workspace-templates'/('service.html' if product else key+'.html')
+    if key in line_pages:
+        fragment, style = templates/'ai-dedicated-line.html', 'workspace-ai'
+    elif key in setup_pages:
+        fragment = templates/'proxy-setup.html'
+    else:
+        fragment = templates/('service.html' if product else key+'.html')
     assert fragment.exists(),fragment
     page_aside=re.sub(r' aria-current="page"','',aside)
     def active(match):
@@ -108,26 +162,28 @@ for key,(label,style) in pages.items():
     if key == 'purchase':
         content = content.replace('[[PURCHASE_DATE]]', purchase_date)
         document = document.replace('</head>', '<link rel="stylesheet" href="/payment-preview.css"></head>')
-    if product:
-        mode = {'dynamic': 'generate', 'mobile': 'generate', 'unlimited': 'bandwidth', 'short': 'batch'}.get(product['id'], 'resources')
+    if key in line_pages:
+        content = render_lines(key, label, content)
+        revision = 'qr-popovers'
+        document = document.replace('/STYLE.css"', f'/STYLE.css?v={revision}"')
+        document = document.replace('src="/workspace-KEY.js"', f'src="/workspace-ai.js?v={revision}"')
+        document = document.replace('data-workspace-page="KEY"', f'data-workspace-page="{key}" data-service-mode="resources" data-service-product="{line_pages[key][0]}"')
+    elif key in setup_pages:
+        content = render_setup(product, content)
+        mode = 'batch' if product['id'] == 'short' else 'bandwidth'
+        document = document.replace('</head>', '<link rel="stylesheet" href="/workspace-setup.css"></head>')
+        usage = '<script src="/workspace-usage.js"></script>' if mode == 'bandwidth' else ''
+        document = document.replace('<script src="/workspace-KEY.js"></script>', usage +
+            '<script src="/workspace-setup.js"></script><script src="/workspace-traffic.js?v=setup"></script>')
+        document = document.replace('data-workspace-page="KEY"', f'data-workspace-page="service" data-service-mode="{mode}" data-service-product="{product["id"]}"')
+    elif product:
+        mode = 'generate' if product['id'] in ('dynamic', 'mobile') else 'resources'
         is_resource = mode == 'resources'
-        is_ai = product['id'] == 'ai'
-        purchase_action = ''
-        resource_summary = ''
-        if is_ai:
-            resource_summary = (
-                '\n    <dl class="service-details"><div><dt>IP 数量</dt>'
-                '<dd><strong id="ai-proxy-ip-count" role="status">2</strong> '
-                '<small id="ai-proxy-ip-preview">示例</small></dd></div></dl>'
-            )
-            content = content.split('<section class="ws-panel service-next">', 1)[0]
-        else:
-            purchase_action = (
-                f'\n  <a class="button" href="/dashboard/purchase?tab={product["id"]}&amp;demo=1">'
-                '模拟选购 <span aria-hidden="true">↗</span></a>'
-            )
+        purchase_action = (
+            f'\n  <a class="button" href="/dashboard/purchase?tab={product["id"]}&amp;demo=1">'
+            '模拟选购 <span aria-hidden="true">↗</span></a>'
+        )
         content = content.replace('[[SERVICE_PURCHASE_ACTION]]', purchase_action)
-        content = content.replace('[[SERVICE_RESOURCE_SUMMARY]]', resource_summary)
         placeholders = {
             'SERVICE_EYEBROW': product['en'],
             'SERVICE_NAME': product['name'], 'SERVICE_DESCRIPTION': product['desc'],
@@ -141,27 +197,17 @@ for key,(label,style) in pages.items():
                          lambda match: match.group() if mode in match[1].split() else ' hidden'+match.group(), content)
         heading, separator, configuration = content.partition('<!-- SERVICE_CONFIGURATION -->\n')
         assert separator, 'Missing service configuration marker'
-        if mode in ('generate', 'bandwidth'):
-            unlimited = mode == 'bandwidth'
-            view = (ROOT/'workspace-templates/traffic.html').read_text()
-            details = (ROOT/'workspace-templates'/('traffic-unlimited.html' if unlimited else 'traffic-daily.html')).read_text()
-            if mode == 'generate':
-                analytics = (ROOT/'workspace-templates/traffic-analytics.html').read_text()
-                details = analytics + '<div id="traffic-daily-fallback" hidden>' + details + '</div>'
-                document = document.replace('<script src="/workspace-KEY.js"></script>',
-                    '<script src="/workspace-traffic-details.js"></script><script src="/workspace-KEY.js"></script>')
-            keys_tab = '<button type="button" role="tab" id="traffic-keys-tab" aria-selected="false" aria-controls="traffic-keys" tabindex="-1">已购买列表</button>' if unlimited else ''
-            keys_panel = (ROOT/'workspace-templates/unlimited-keys.html').read_text() if unlimited else ''
-            if unlimited:
-                view = view.replace('代理配置','代理设置')
+        if mode == 'generate':
+            view = (templates/'traffic.html').read_text()
+            details = (templates/'traffic-analytics.html').read_text() + '<div id="traffic-daily-fallback" hidden>' + (templates/'traffic-daily.html').read_text() + '</div>'
             configuration = configuration.replace(
                 'href="/dashboard/usage?demo=1">查看演示用量', 'href="#traffic-usage">查看流量明细')
             content = (heading + view.replace('[[SERVICE_CONFIGURATION]]',configuration)
                 .replace('[[TRAFFIC_DETAILS]]',details)
-                .replace('[[UNLIMITED_KEYS_TAB]]',keys_tab)
-                .replace('[[UNLIMITED_KEYS_PANEL]]',keys_panel))
+                .replace('[[UNLIMITED_KEYS_TAB]]','')
+                .replace('[[UNLIMITED_KEYS_PANEL]]',''))
             document = document.replace('<script src="/workspace-KEY.js"></script>',
-                '<script src="/workspace-KEY.js"></script><script src="/workspace-usage.js"></script><script src="/workspace-traffic.js"></script>')
+                '<script src="/workspace-traffic-details.js"></script><script src="/workspace-KEY.js"></script><script src="/workspace-usage.js"></script><script src="/workspace-traffic.js"></script>')
         else:
             content = heading + configuration
         document = document.replace('data-workspace-page="KEY"', f'data-workspace-page="service" data-service-mode="{mode}" data-service-product="{product["id"]}"')
@@ -170,6 +216,10 @@ for key,(label,style) in pages.items():
         document = document.replace('</head>', '<link rel="stylesheet" href="/workspace-demo.css"></head>')
         script = f'<script src="/workspace-{key}.js"></script>'
         document = document.replace(script, '<script src="/workspace-demo.js"></script>' + script)
+    if key == 'purchase':
+        for extension in ['css', 'js']:
+            asset = 'workspace-purchase.' + extension
+            document = document.replace(asset + '"', asset + '?v=flags1"')
     (DIST/'dashboard').mkdir(exist_ok=True)
     (DIST/'dashboard'/(key+'.html')).write_text(document)
 print(f"Built {len(pages)} workspace pages with shared navigation.")

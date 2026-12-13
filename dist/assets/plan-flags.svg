@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <!-- 30 x 20 grid. The translated name beside the flag is its accessible label. -->
+  <symbol id="AU" viewBox="0 0 30 20">
+    <path fill="#102d73" d="M0 0h30v20H0z"/>
+    <path stroke="#fff" stroke-width="2" d="M0 0l15 10M15 0L0 10"/>
+    <path fill="#fff" d="M0 3h15v4H0zM5 0h5v10H5z"/>
+    <path fill="#e62b3b" d="M0 4h15v2H0zM6 0h3v10H6z"/>
+    <path fill="#fff" d="M6 12h2v2h2v2H8v2H6v-2H4v-2h2zM21 2h2v2h-2zM17 8h2v2h-2zM25 6h2v2h-2zM23 11h1v1h-1zM21 15h2v2h-2z"/>
+  </symbol>
+  <symbol id="US" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v20H0z"/>
+    <path fill="#c92940" d="M0 0h30v2H0zM0 3h30v2H0zM0 6h30v2H0zM0 9h30v2H0zM0 12h30v2H0zM0 15h30v2H0zM0 18h30v2H0z"/>
+    <path fill="#223e7a" d="M0 0h13v11H0z"/>
+    <path stroke="#fff" stroke-dasharray="1 2" d="M1 1.5h11M2 3.5h10M1 5.5h11M2 7.5h10M1 9.5h11"/>
+  </symbol>
+  <symbol id="VN" viewBox="0 0 30 20">
+    <path fill="#df1b2a" d="M0 0h30v20H0z"/>
+    <path fill="#ffeb43" d="M14 4h2v3h1v1h5v1h-2v2h-2v2h1v3h-2v-1h-1v-1h-2v1h-1v1h-2v-3h1v-2h-2V9H8V8h5V7h1z"/>
+  </symbol>
+  <symbol id="CN" viewBox="0 0 30 20">
+    <path fill="#e42b1c" d="M0 0h30v20H0z"/>
+    <path fill="#ffe24d" d="M5 2h1v2h1v1h3v1H8v1H7v1h1v2H7V9H6V8H5v1H4v1H3V8h1V7H3V6H1V5h3V4h1zM11 1h2v2h-2zM14 4h2v2h-2zM14 8h2v2h-2zM11 11h2v2h-2z"/>
+  </symbol>
+  <symbol id="CA" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v20H0z"/>
+    <path fill="#e02233" d="M0 0h7v20H0zM23 0h7v20h-7zM14 3h2v2h2v4h1V8h3v3h-2v2h-2v1h-2v3h-2v-3h-2v-1h-2v-2H8V8h3v1h1V5h2z"/>
+  </symbol>
+  <symbol id="DE" viewBox="0 0 30 20">
+    <path fill="#17171a" d="M0 0h30v7H0z"/><path fill="#e0272b" d="M0 7h30v6H0z"/><path fill="#ffcf23" d="M0 13h30v7H0z"/>
+  </symbol>
+  <symbol id="GB" viewBox="0 0 30 20">
+    <path fill="#163777" d="M0 0h30v20H0z"/>
+    <path stroke="white" stroke-width="4" d="M0 0l30 20M0 20L30 0"/><path stroke="#d92138" stroke-width="1.5" d="M0 0l30 20M0 20L30 0"/>
+    <path fill="#fff" d="M0 6h30v8H0zM11 0h8v20h-8z"/><path fill="#d92138" d="M0 8h30v4H0zM13 0h4v20h-4z"/>
+  </symbol>
+  <symbol id="ES" viewBox="0 0 30 20">
+    <path fill="#bc1926" d="M0 0h30v20H0z"/><path fill="#ffcb22" d="M0 5h30v10H0z"/>
+    <path fill="#b92025" d="M6 9h5v4H6zM7 7h3v1H7z"/><path fill="#fff3d5" d="M4 9h1v4H4zM12 9h1v4h-1zM8 9h2v2H8z"/>
+  </symbol>
+  <symbol id="FR" viewBox="0 0 30 20">
+    <path fill="#143f8d" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#f02c39" d="M20 0h10v20H20z"/>
+  </symbol>
+  <symbol id="IT" viewBox="0 0 30 20">
+    <path fill="#00935b" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#d43546" d="M20 0h10v20H20z"/>
+  </symbol>
+  <symbol id="JP" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v20H0z"/><path fill="#cf133b" d="M12 4h6v1h2v2h1v6h-1v2h-2v1h-6v-1h-2v-2H9V7h1V5h2z"/>
+  </symbol>
+  <symbol id="ID" viewBox="0 0 30 20">
+    <path fill="#e41e2c" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/>
+  </symbol>
+  <symbol id="PH" viewBox="0 0 30 20">
+    <path fill="#1546a5" d="M0 0h30v10H0z"/><path fill="#d9263e" d="M0 10h30v10H0z"/>
+    <path fill="#fff" d="M0 0l15 10L0 20z"/><path fill="#f8b921" d="M4 7h2v2h2v2H6v2H4v-2H2V9h2zM1 3h2v2H1zM1 15h2v2H1zM10 9h2v2h-2z"/>
+  </symbol>
+  <symbol id="RU" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v7H0z"/><path fill="#1942ab" d="M0 7h30v6H0z"/><path fill="#d62532" d="M0 13h30v7H0z"/>
+  </symbol>
+  <symbol id="SG" viewBox="0 0 30 20">
+    <path fill="#ed263e" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0zM4 1h3v1H5v1H4v4h1v1h2v1H4V8H3V7H2V3h1V2h1zM9 2h1v1H9zM7 4h1v1H7zM11 4h1v1h-1zM8 6h1v1H8zM10 6h1v1h-1z"/>
+  </symbol>
+  <symbol id="KR" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v20H0z"/>
+    <path fill="#164794" d="M12 5h6v1h1v1h1v6h-1v1h-1v1h-6v-1h-1v-1h-1V7h1V6h1z"/>
+    <path fill="#da2537" d="M12 5h6v1h1v1h1v2h-2V8h-2v1h-1v2h-1v1h-2v-1h-2V7h1V6h1z"/>
+    <path stroke="#111827" stroke-width="1.4" d="M3 6l4-4M5 7l4-4M3 14l4 4M5 13l4 4M21 3l4 4M23 2l4 4M21 17l4-4M23 18l4-4"/>
+  </symbol>
+  <symbol id="MX" viewBox="0 0 30 20">
+    <path fill="#06714d" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2437" d="M20 0h10v20H20z"/>
+    <path fill="#965d2a" d="M13 7h3v1h2v3h-2v1h-3v-2h1V9h-2V8h1z"/><path fill="#568141" d="M11 11h1v1h1v1h4v-1h1v-1h1v2h-2v1h-4v-1h-2z"/>
+  </symbol>
+  <symbol id="NG" viewBox="0 0 30 20">
+    <path fill="#068756" d="M0 0h30v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/>
+  </symbol>
+  <symbol id="SA" viewBox="0 0 30 20">
+    <path fill="#007b42" d="M0 0h30v20H0z"/>
+    <path fill="#fff" d="M5 6h1v4h2V6h1v3h1V5h1v6H5zM12 5h1v6h-1zM14 7h1v2h1V6h1v5h-3zM18 5h1v6h-1zM20 7h1v2h2V5h1v6h-4zM7 14h16v1H8zM20 13h1v3h-1z"/>
+  </symbol>
+  <symbol id="MY" viewBox="0 0 30 20">
+    <path fill="#fff" d="M0 0h30v20H0z"/><path fill="#d51e31" d="M0 0h30v2H0zM0 3h30v1H0zM0 6h30v1H0zM0 8h30v2H0zM0 11h30v2H0zM0 14h30v2H0zM0 17h30v2H0z"/>
+    <path fill="#123382" d="M0 0h15v11H0z"/><path fill="#ffdd41" d="M4 1h3v1H5v1H4v5h1v1h2v1H4V9H3V8H2V3h1V2h1zM9 3h2v2h2v1h-2v2H9V6H7V5h2z"/>
+  </symbol>
+  <symbol id="TH" viewBox="0 0 30 20">
+    <path fill="#ce2542" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 3h30v14H0z"/><path fill="#2b305c" d="M0 6h30v8H0z"/>
+  </symbol>
+  <symbol id="TW" viewBox="0 0 30 20">
+    <path fill="#e82327" d="M0 0h30v20H0z"/><path fill="#092b84" d="M0 0h15v10H0z"/>
+    <path fill="#fff" d="M6 2h3v1h1v1h1v2h-1v1H9v1H6V7H5V6H4V4h1V3h1z"/>
+  </symbol>
+  <symbol id="BR" viewBox="0 0 30 20">
+    <path fill="#008746" d="M0 0h30v20H0z"/><path fill="#ffdf35" d="M2 10L15 2l13 8-13 8z"/>
+    <path fill="#153979" d="M12 6h6v1h1v6h-1v1h-6v-1h-1V7h1z"/><path stroke="#fff" d="M11 9l4 1 4 2"/>
+  </symbol>
+  <symbol id="global" viewBox="0 0 30 20">
+    <path fill="#2a6bd1" d="M11 0h8v1h2v2h2v3h2v8h-2v3h-2v2h-2v1h-8v-1H9v-2H7v-3H5V6h2V3h2V1h2z"/>
+    <path fill="#80e6b9" d="M11 1h6v2h-2v2h-2v2h-2v2H7V6h1V4h2V3h1zM9 10h5v1h3v3h-2v2h-2v2h-2v-4H9zM20 4h2v2h2v6h-3v-2h-3V7h2z"/>
+  </symbol>
+</svg>

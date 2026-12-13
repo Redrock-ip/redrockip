@@ -92,10 +92,17 @@ def build(source, output, base):
             if updated != original:
                 style.write_text(updated, encoding='utf-8')
 
+        # These paths are created at runtime, after the static HTML has been rewritten.
+        for script in output.rglob('*.js'):
+            source_js = script.read_text(encoding='utf-8')
+            updated = source_js.replace("'/assets/", "'" + base + "/assets/")
+            if updated != source_js:
+                script.write_text(updated, encoding='utf-8')
+
         base_literal = json.dumps(base)
         replace_once(output / 'release-runtime.js',
-                     "const local = path => (english ? '/en' : '') + path;",
-                     f"const local = path => {base_literal} + (english ? '/en' : '') + path;")
+                     "const local = path => prefix + path;",
+                     f"const local = path => {base_literal} + prefix + path;")
         prefix = re.escape(base).replace('/', r'\/')
         for script in output.rglob('navigation-loading.js'):
             replace_once(script, 'const route = path => path.replace(',

@@ -10,7 +10,6 @@
 .ws-purchase-tab { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; padding: 13px 14px; border: 1px solid var(--control-line); border-radius: 5px; background: var(--surface); color: var(--copy); font: 500 .8125rem/1.45 'DM Sans','Noto Sans SC',sans-serif; text-align: left; cursor: pointer; transition: border-color .2s,background .2s,color .2s; }
 .ws-purchase-tab>span:first-child { display: flex; width: 27px; height: 27px; align-items: center; justify-content: center; flex: none; color: var(--copy); }
 .ws-purchase-tab svg { width: 24px; height: 24px; }
-.ws-purchase-tab .icon-detail { stroke: var(--link); }
 .ws-purchase-tab[aria-selected=true] { color: var(--ink); border-color: var(--theme-strong-border); background: var(--theme-selected); }
 .ws-purchase-tab[aria-selected=true]>span:first-child { color: var(--link); }
 .ws-purchase-tab:hover { color: var(--ink); border-color: var(--focus); }
@@ -336,3 +335,30 @@ html[data-motion=off] .ws-bandwidth-track::before, html[data-motion=off] .ws-ban
 }
 #purchase-summary-unlimited-traffic dd { color: var(--link); }
 #purchase-summary-unlimited-traffic dd { font-size: .875rem; font-weight: 600; }
+
+/* Keep the flag alongside the first line when long region names wrap. */
+.ws-purchase-plan-option .ws-plan-place,
+.ws-bandwidth-term {
+  display: flex;
+  align-items: flex-start;
+  gap: .625rem;
+  min-width: 0;
+}
+.ws-purchase-plan-option .ws-plan-place {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ws-plan-flag {
+  flex: none;
+  width: 30px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  shape-rendering: crispEdges;
+}
+.ws-plan-flag:has(use[href$="#global"]) { outline: none; }
+.ws-plan-region { color: var(--link); font-weight: 600; }
+.ws-purchase-plan-option:has(.ws-plan-place) input { margin-top: 4px; }

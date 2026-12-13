@@ -254,3 +254,137 @@ html:has(.workspace-page) { scroll-padding-bottom: calc(4rem + env(safe-area-ins
 .workspace-nav a:hover>svg,.workspace-nav a[aria-current]>svg { color: var(--workspace-text-accent); }
 .workspace-page .button { color: var(--action-text); background: var(--action); border-color: var(--action); }
 .workspace-page .button:hover { background: var(--action-hover); }
+
+/* Shared single-value fields. Keep the native element for form bindings and type-ahead. */
+.workspace-page {
+  --ws-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23ded6d9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-theme=day] .workspace-page {
+  --ws-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23455264' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#workspace-shell select:not([multiple], [size]) {
+  appearance: none;
+  color-scheme: inherit;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: .5rem 2.875rem .5rem .75rem;
+  border: 1px solid var(--control-line);
+  border-radius: .4375rem;
+  background: var(--ws-chevron) right .75rem center / 1rem 1rem no-repeat,
+              linear-gradient(var(--line), var(--line)) right 2.4375rem center / 1px 1.125rem no-repeat var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color .16s, background-color .16s, box-shadow .16s;
+}
+#workspace-shell :is(#service-form, .purchase-plan-filters, .traffic-detail-query) select {
+  min-height: 2.8125rem;
+}
+/* Keep translated filter names clear of the inset chevron. */
+#workspace-shell .workspace-order-filters select,
+#workspace-shell .setup-tools select { width: 11.25rem; }
+#workspace-shell .traffic-detail-sort { max-width: 15rem; }
+#workspace-shell #ai-filters select { width: 11.25rem; }
+@media (max-width: 1120px) {
+  #workspace-shell #ai-filters select { flex: 1 1 11.25rem; }
+}
+@media (min-width: 1401px) {
+  #workspace-shell .ws-record-filters {
+    grid-template-columns: minmax(0, 1.3fr) minmax(11rem, .85fr) minmax(0, 1.6fr) repeat(2, minmax(130px, .9fr)) auto;
+  }
+}
+@media (max-width: 560px) {
+  #workspace-shell .ws-record-filters .ws-field:has(select) { grid-column: 1 / -1; }
+}
+@media (hover: hover) {
+  #workspace-shell select:enabled:hover {
+    border-color: var(--focus);
+    background-color: var(--theme-tint);
+  }
+}
+#workspace-shell select:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--theme-focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+#workspace-shell select:focus-visible { outline-color: var(--focus); }
+#workspace-shell select:disabled {
+  background-color: var(--surface-raised);
+  color: var(--muted);
+  border-color: var(--line);
+  opacity: 1;
+  cursor: not-allowed;
+}
+#workspace-shell option { background: var(--surface); color: var(--ink); }
+@media (max-width: 800px), (pointer: coarse) {
+  #workspace-shell select:not([multiple], [size]) { min-height: 2.75rem; font-size: 1rem; }
+}
+
+/* The shared listbox is fixed below its field, outside clipped tables and panels. */
+.workspace-page::after { content: ""; display: block; height: var(--ws-menu-space, 0); }
+#workspace-shell select[aria-expanded=true] {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--theme-focus-ring);
+}
+#ws-options {
+  position: fixed;
+  z-index: 100;
+  transform-origin: top center;
+  padding: .3125rem;
+  border: 1px solid var(--control-line);
+  border-radius: .625rem;
+  background: var(--surface);
+  box-shadow: 0 10px 28px var(--theme-shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+#ws-options [role=option] {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  min-height: 2.375rem;
+  padding: .5rem .625rem;
+  border-radius: .3125rem;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .12s ease-out, color .12s ease-out;
+}
+#ws-options[inert] { pointer-events: none; }
+#ws-options [aria-disabled=true] { color: var(--subtle); cursor: not-allowed; }
+#ws-options [aria-selected=true] { color: var(--link); background: var(--theme-selected); font-weight: 600; }
+#ws-options [aria-selected=true]::after {
+  content: "";
+  flex: 0 0 .38rem;
+  height: .72rem;
+  margin: -.18rem .25rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#ws-options .is-active:not([aria-selected=true]),
+#ws-options [role=option]:not([aria-disabled]):hover { background: var(--theme-tint); }
+.workspace-page:has(select:focus-visible) #ws-options .is-active {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  #ws-options [role=option] { min-height: 2.75rem; font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  #workspace-shell select:not([multiple], [size]) { appearance: auto; background: Field; color: FieldText; padding-right: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace-shell select:not([multiple], [size]) { transition: none; }
+}

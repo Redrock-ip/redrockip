@@ -141,6 +141,14 @@ class SiteSeo:
         robots = 'index, follow, max-image-preview:large' if production and public else 'noindex, follow'
         head.append(html.Element('meta', name='robots', content=robots))
         if not public:
+            for node in head.xpath('./title | ./meta[@name="description"]'):
+                key = 'content' if node.tag == 'meta' else None
+                text = node.get(key) if key else node.text
+                updated = (text or '').replace('RED ROCK', SITE_NAME)
+                if key:
+                    node.set(key, updated)
+                else:
+                    node.text = updated
             return
 
         post = self.posts.get(route)

@@ -2,10 +2,13 @@
 import argparse
 import json
 import re
+from html import escape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from lxml import html
+
+from build_seo import SITE_NAME
 
 LOCALES = {'ja': 'ja', 'ko': 'ko', 'zh-hant': 'zh-Hant', 'fr': 'fr', 'de': 'de'}
 SVG = re.compile(r'<svg\b[^>]*>.*?</svg>', re.S | re.I)
@@ -84,9 +87,32 @@ def render_page(source, relative, locale, messages, pages, scripts, page_labels=
             else:
                 el.set(attr, urlunsplit(url._replace(path=resolved)))
 
-    # These are preview-only URLs. Avoid claiming a canonical page on another host.
+    if relative.parts[0] in {'dashboard', 'dashboard.html'}:
+        heading = doc.find('.//main//h1')
+        if heading is not None:
+            doc.find('head/title').text = heading.text_content().strip() + ' · REDROCK'
+
+    # Share the translated title and the brand without inheriting another
+    # language's URL or allowing the demo pages to be indexed.
+    public = bool(doc.xpath('//head/meta[@property="og:site_name"]'))
+    home_schema = doc.xpath('//head/script[@data-rr-seo]/text()') if relative == Path('index.html') else []
     for node in doc.xpath('//head/link[@rel="canonical" or @hreflang] | //head/meta[starts-with(@property,"og:") or starts-with(@name,"twitter:")] | //head/script[@type="application/ld+json"]'):
         node.getparent().remove(node)
+    if public:
+        head = doc.find('head')
+        social = {'site_name': SITE_NAME, 'title': head.findtext('title'),
+                  'description': head.find('meta[@name="description"]').get('content'),
+                  'type': 'article' if relative.parts[0] == 'blog' else 'website'}
+        for key, value in social.items():
+            head.append(html.Element('meta', property='og:' + key, content=value))
+        if home_schema:
+            data = json.loads(home_schema[0])
+            for node in data['@graph']:
+                if node['@type'] == 'WebSite':
+                    node.update({'inLanguage': LOCALES[locale], '@id': '#website', 'url': './'})
+            schema = html.Element('script', type='application/ld+json', **{'data-rr-seo': ''})
+            schema.text = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+            head.append(schema)
     result = html.tostring(doc, encoding='unicode', method='html', doctype='<!doctype html>')
     return re.sub(r'<span data-local-svg="(\d+)"></span>', lambda m: svgs[int(m[1])], result)
 
@@ -134,16 +160,37 @@ def build_home_entry(root):
     file.write_text(source[:head.end()] + entry + source[head.end():], encoding='utf-8')
 
 
+def pricing_redirects(dist):
+    rules = []
+    for prefix, lang in {'': 'zh-CN', 'en': 'en', **LOCALES}.items():
+        base = '/' + prefix if prefix else ''
+        target = base + '/products'
+        rules.extend(f'{base}/pricing{suffix} {target} 301\n' for suffix in ('', '/', '.html'))
+        # Sites serves static HTML on extensionless URLs. Preserve search parameters and product anchors.
+        label = html.fromstring((dist / prefix / 'products.html').read_text()).xpath('//*[@id="pricing-overview-title"]')[0].text_content()
+        (dist / prefix / 'pricing.html').write_text(
+            f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex, follow">'
+            f'<title>{escape(label)} | REDROCK</title>'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0;url={target}"></head>'
+            f'<body><a href="{target}">{escape(label)}</a></body></html>\n'
+        )
+    (dist / '_redirects').write_text(''.join(rules))
+
+
 def build(root):
     build_home_entry(root)
     dist = root / 'dist'
     folder = root / 'locales' / 'international'
-    files = sorted(p.relative_to(dist/'en') for p in (dist/'en').rglob('*.html'))
+    files = sorted(p.relative_to(dist/'en') for p in (dist/'en').rglob('*.html') if p.name != 'pricing.html')
     pages = {f.with_suffix('').as_posix() for f in files} - {'index'} | {''}
     tokens = load(folder/'script-strings.json')
     lines = load(root/'locales/ai-lines.json')
     for locale in LOCALES:
         messages = load(folder/(locale+'.json'))
+        messages.update({k.replace('RED ROCK', 'REDROCK'): v.replace('RED ROCK', 'REDROCK')
+                         for k, v in messages.items() if 'RED ROCK' in k and 'LIMITED' not in k})
         source = dist if locale == 'zh-hant' else dist/'en'
         out = dist / locale
         out.mkdir(exist_ok=True)
@@ -170,6 +217,8 @@ def build(root):
             if f.suffix in ('.html', '.js') and f.relative_to(out) not in expected:
                 f.unlink()
         print(f'{locale}: {len(files)} pages and {len(scripts)} localized scripts')
+
+    pricing_redirects(dist)
 
 
 if __name__ == '__main__':

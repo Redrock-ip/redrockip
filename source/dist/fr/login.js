@@ -100,14 +100,18 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus("Test terminé. Cette page ne permet pas de se connecter. Utilisez le lien vers le site officiel ci-dessous.");
   });
-  const providerStatus = document.querySelector('#provider-status');
+  const preview = document.querySelector('#provider-demo');
+  document.querySelector('#provider-cancel').addEventListener('click', () => preview.close());
   for (const button of document.querySelectorAll('[data-signin-provider]')) {
     button.disabled = false;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     button.addEventListener('click', () => {
-      providerStatus.textContent = button.dataset.signinProvider === 'google'
-        ? "Remplir l'inscription Google sur le site original en utilisant le lien ci-dessous."
-        : "Il s'agit d'un aperçu de l'option de connexion. L'autorisation nécessite un service de compte.";
-      providerStatus.hidden = false;
+      const logo = button.querySelector('img').cloneNode();
+      logo.width = logo.height = 24;
+      preview.querySelector('#provider-name').replaceChildren(logo, button.getAttribute('aria-label'));
+      preview.dataset.provider = button.dataset.signinProvider;
+      preview.showModal();
     });
   }
   document.querySelector('#login-submit').disabled = false;

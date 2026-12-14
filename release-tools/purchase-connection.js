@@ -79,11 +79,14 @@
    const byId = new Map(result.products.map(product => [product.id,product]));
    const updated = products.map(product => {
     const current = byId.get(product.id);
+    // Older catalogs contain eight products. Never quote a reference AI plan.
+    if (product.id === 'ai' && !current) return {...product,plans:[],starting:''};
     if (!Array.isArray(current?.plans)) throw new Error('Missing product');
     const ids = new Set();
     for (const plan of current.plans) {
      if (!/^[a-z0-9_-]+$/i.test(plan.id) || typeof plan.id !== 'string' || ids.has(plan.id) ||
          !['label','quantity','duration','areaKey','area','unit'].every(key => typeof plan[key] === 'string') ||
+         (plan.countryCode != null && !/^[A-Z]{2}$/.test(plan.countryCode)) ||
          !Number.isSafeInteger(plan.durationOrder) || plan.durationOrder < 0 ||
          !Number.isFinite(plan.total) || plan.total < 0 || typeof plan.soldOut !== 'boolean') throw new Error('Invalid plan');
      ids.add(plan.id);

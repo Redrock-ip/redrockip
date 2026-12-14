@@ -682,7 +682,7 @@
   "From $0.50/GB": "$0.50/GB부터",
   "From $0.55/IP": "$0.55/IP부터",
   "From $1.00/GB": "$1.00/GB부터",
-  "From $11.25/IP": "$11.25/IP부터",
+  "From $9.00/IP": "$9.00/IP부터",
   "From $15.00/hour": "$15.00/시간부터",
   "From $36.00/IP": "$36.00/IP부터",
   "From $6.00/IP": "$6.00/IP부터",
@@ -1808,5 +1808,13 @@
   "static residential proxies": "고정 가정용 프록시",
   "· Credentials supplied.": "· 공급된 인증서",
   "· Sample": "· 샘플",
-  "← Back to sign in": "← 다시 서명하기"
+  "← Back to sign in": "← 다시 서명하기",
+  "AI Dedicated Line · Sample plan": "AI 전용 회선 · 예시 요금제",
+  "Open dashboard ↗": "대시보드 열기 ↗",
+  "Choose a plan ↗": "요금제 선택 ↗",
+  "Sign in ↗": "로그인 ↗",
+  "Open demo dashboard ↗": "데모 대시보드 열기 ↗",
+  "You’ll enter the dashboard with a demo account. No authorization is required and no third-party account information is accessed.": "데모 계정으로 대시보드를 엽니다. 인증이 필요하지 않으며 외부 계정 정보에 접근하지 않습니다.",
+  "United States-AI Optimized Route": "미국-AI 최적화 회선",
+  "Cancel": "취소"
 }

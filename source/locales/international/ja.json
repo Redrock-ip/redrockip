@@ -682,7 +682,7 @@
   "From $0.50/GB": "$0.50/GB〜",
   "From $0.55/IP": "$0.55/IP〜",
   "From $1.00/GB": "$1.00/GB〜",
-  "From $11.25/IP": "$11.25/IP〜",
+  "From $9.00/IP": "$9.00/IP〜",
   "From $15.00/hour": "$15.00/時間〜",
   "From $36.00/IP": "$36.00/IP〜",
   "From $6.00/IP": "$6.00/IP〜",
@@ -1808,5 +1808,13 @@
   "static residential proxies": "静的住宅用プロキシ",
   "· Credentials supplied.": "●提供された証明書",
   "· Sample": "■サンプル",
-  "← Back to sign in": "← 再びサインする"
+  "← Back to sign in": "← 再びサインする",
+  "AI Dedicated Line · Sample plan": "AI専用回線 · プラン例",
+  "Open dashboard ↗": "ダッシュボードを開く ↗",
+  "Choose a plan ↗": "プランを選ぶ ↗",
+  "Sign in ↗": "ログイン ↗",
+  "Open demo dashboard ↗": "デモ画面へ ↗",
+  "You’ll enter the dashboard with a demo account. No authorization is required and no third-party account information is accessed.": "デモアカウントでダッシュボードを開きます。認証は不要で、外部アカウントの情報にはアクセスしません。",
+  "United States-AI Optimized Route": "米国-AI最適化回線",
+  "Cancel": "キャンセル"
 }

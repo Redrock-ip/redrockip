@@ -100,14 +100,18 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus("Vorschau abgeschlossen. Die Anmeldung ist hier nicht aktiv. Verwenden Sie den Link zur Hauptseite.");
   });
-  const providerStatus = document.querySelector('#provider-status');
+  const preview = document.querySelector('#provider-demo');
+  document.querySelector('#provider-cancel').addEventListener('click', () => preview.close());
   for (const button of document.querySelectorAll('[data-signin-provider]')) {
     button.disabled = false;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     button.addEventListener('click', () => {
-      providerStatus.textContent = button.dataset.signinProvider === 'google'
-        ? "Vollständige Google-Anmeldung auf der ursprünglichen Website mit dem Link unten."
-        : "Hierbei handelt es sich um eine Vorschau der Anmeldeoption.";
-      providerStatus.hidden = false;
+      const logo = button.querySelector('img').cloneNode();
+      logo.width = logo.height = 24;
+      preview.querySelector('#provider-name').replaceChildren(logo, button.getAttribute('aria-label'));
+      preview.dataset.provider = button.dataset.signinProvider;
+      preview.showModal();
     });
   }
   document.querySelector('#login-submit').disabled = false;

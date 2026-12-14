@@ -188,3 +188,22 @@ html[data-motion=off] .auth-story-copy,html[data-motion=off] .auth-card { animat
 .register-consent a { color: #f1a8b1; text-underline-offset: 3px; }
 #register-send { white-space: normal; }
 @media(max-width:500px) { .register-password-fields { display: block; } }
+
+.provider-demo {
+  width: min(412px, calc(100% - 32px));
+  padding: clamp(20px, 4vw, 30px);
+  background: #18161a;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 90px #0004;
+}
+.provider-demo::backdrop { background: rgb(8 8 14 / 58%); }
+.provider-demo h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.25rem; }
+.provider-demo p { margin: 16px 0 24px; color: var(--copy); font-size: .9375rem; line-height: 1.7; }
+.provider-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.provider-actions button { padding: 12px; font: inherit; color: var(--copy); cursor: pointer; background: none; border: none; }
+.provider-actions button:hover { color: var(--ink); }
+.provider-actions .button { white-space: normal; text-align: center; }
+html[data-theme=day] .provider-demo { background: #fff; }
+html[data-theme=day] .provider-demo[data-provider=github] img { filter: brightness(.15); }

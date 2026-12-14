@@ -3,13 +3,13 @@
   const key = 'redrock-preview-journey-v1';
   const initial = () => ({ balanceCents: 2000, nextOrder: 1, orders: [] });
   const products = {
-    dynamic: '動態住宅代理', static: '靜態住宅代理', mobile: '動態行動住宅',
-    datacenter: '資料中心代理', 'static-daily': '靜態住宅日租', live: '直播專線',
+    dynamic: '動態住宅代理', mobile: '動態行動住宅', static: '靜態住宅代理', ai: 'AI 專線代理',
+    live: '直播專線', datacenter: '資料中心代理', 'static-daily': '靜態住宅日租',
     unlimited: '動態不限量', short: '短效住宅'
   };
   const serviceRoutes = {
-    dynamic: 'proxy-generator', static: 'static-proxies', mobile: 'mobile-generator',
-    datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies', live: 'live-proxies',
+    dynamic: 'proxy-generator', mobile: 'mobile-generator', static: 'static-proxies', ai: 'ai-dedicated-line',
+    live: 'live-proxies', datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies',
     unlimited: 'unlimited-proxies', short: 'short-dynamic-proxies'
   };
   const money = cents => '$' + (cents / 100).toFixed(2);
@@ -48,6 +48,7 @@
       const order = {
         id: 'DEMO-' + String(state.nextOrder).padStart(4, '0'),
         productId, costCents, quotaMB, usedMB: 0, runs: 0,
+        planId: plan.id, units: plan.units || 1, termHours: plan.durationOrder, country: plan.countryCode,
         createdAt: now().toISOString()
       };
       state.balanceCents -= costCents;
@@ -141,7 +142,7 @@
   guide.append(guideTop);
   const steps = node('div',null,'demo-links');
   steps.append(link('瀏覽產品',prefix+'/products?demo=1#product-solutions'));
-  for (const [stage, label] of [['purchase','選購套餐'],['orders','檢視訂單'],['usage','檢視用量']]) {
+  for (const [stage, label] of [['purchase','選購方案'],['orders','檢視訂單'],['usage','檢視用量']]) {
     const action = link(label,url('/dashboard/'+stage));
     if (page === stage) action.setAttribute('aria-current','step');
     steps.append(action);
@@ -167,7 +168,12 @@
       guideStatus.textContent = '演示已重置。';
     } else guideStatus.textContent = message(result);
   });
-  foot.append(link('退出演示',prefix+'/dashboard/'+page),reset);
+  const exit = link('退出演示',prefix+'/dashboard/'+page);
+  exit.addEventListener('click',() => {
+    const params = new URLSearchParams(selectedPlan());
+    if (params.size) exit.search = params.toString();
+  });
+  foot.append(exit,reset);
   guide.append(foot,guideStatus);
 
   if (page === 'orders' || page === 'usage') {
@@ -187,7 +193,7 @@
       if (!orders.length) {
         const empty = node('div',null,'ws-empty');
         empty.append(node('h3','尚無演示訂單'),node('p','選購一個套餐後即可檢視訂單與用量。'),
-          link('選購套餐',url('/dashboard/purchase'),'button'));
+          link('選購方案',url('/dashboard/purchase'),'button'));
         content.append(empty);
         return;
       }
@@ -199,6 +205,13 @@
           const shipDate = new Date(order.createdAt).toLocaleString(document.documentElement.lang);
           details.append(node('h2',products[order.productId]),
             node('p',order.id+' · '+shipDate),node('p','已模擬購買 · '+money(order.costCents)));
+          if (/^[A-Z]{2}$/.test(order.country) && Number.isSafeInteger(order.termHours) && order.termHours > 0 && order.termHours % 24 === 0 && isCount(order.units)) {
+            const language = document.documentElement.lang;
+            const country = typeof Intl.DisplayNames === 'function'
+              ? new Intl.DisplayNames([language], {type:'region'}).of(order.country) : order.country;
+            const term = new Intl.NumberFormat(language,{style:'unit',unit:'day',unitDisplay:'long'}).format(order.termHours / 24);
+            details.append(node('p',[country,term,order.units+' IP'].join(' · ')));
+          }
           const actions = node('div',null,'demo-links');
           actions.append(link('配置預覽',url('/dashboard/'+serviceRoutes[order.productId],{order:order.id})),
             link('檢視並模擬用量',url('/dashboard/usage',{order:order.id}),'button'));

@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  // Generated from the same pricing reference as the public product menu.
- const productPrices = {"dynamic": {"starting": "From $0.50/GB", "region": "Locations depend on the plan"}, "static": {"starting": "From $6.00/IP", "region": "Multiple countries and regions"}, "mobile": {"starting": "From $1.00/GB", "region": "Locations depend on the plan"}, "datacenter": {"starting": "From $0.55/IP", "region": "Multiple countries and regions"}, "static-daily": {"starting": "From $0.18/IP", "region": "Locations depend on the plan"}, "live": {"starting": "From $36.00/IP", "region": "Multiple countries and regions"}, "unlimited": {"starting": "From $15.00/hour", "region": "Locations depend on the plan"}, "short": {"starting": "From $0.02/IP", "region": "Locations depend on the plan"}};
+ const productPrices = {"dynamic": {"starting": "From $0.50/GB", "region": "Locations depend on the plan"}, "static": {"starting": "From $6.00/IP", "region": "Multiple countries and regions"}, "mobile": {"starting": "From $1.00/GB", "region": "Locations depend on the plan"}, "datacenter": {"starting": "From $0.55/IP", "region": "Multiple countries and regions"}, "static-daily": {"starting": "From $0.18/IP", "region": "Locations depend on the plan"}, "live": {"starting": "From $36.00/IP", "region": "Multiple countries and regions"}, "unlimited": {"starting": "From $15.00/hour", "region": "Locations depend on the plan"}, "short": {"starting": "From $0.02/IP", "region": "Locations depend on the plan"}, "ai": {"starting": "From $9.00/IP", "region": "United States-AI Optimized Route"}};
  const products = [
   {
     "id": "dynamic",
@@ -91,6 +91,98 @@
         "durationOrder": 0,
         "total": 5000.0,
         "unit": "$0.50/GB",
+        "soldOut": false
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": "Rotating Mobile Residential",
+    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
+    "description": "Connect through mobile networks for mobile experience checks and application testing.",
+    "plans": [
+      {
+        "id": "3g-mobile",
+        "label": "",
+        "quantity": "3 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 9.6,
+        "unit": "$3.20/GB",
+        "soldOut": false
+      },
+      {
+        "id": "10g-mobile",
+        "label": "",
+        "quantity": "10 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 26.0,
+        "unit": "$2.60/GB",
+        "soldOut": false
+      },
+      {
+        "id": "30g-mobile",
+        "label": "",
+        "quantity": "30 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 60.0,
+        "unit": "$2.00/GB",
+        "soldOut": false
+      },
+      {
+        "id": "100g-mobile",
+        "label": "",
+        "quantity": "100 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 160.0,
+        "unit": "$1.60/GB",
+        "soldOut": false
+      },
+      {
+        "id": "300g-mobile",
+        "label": "",
+        "quantity": "300 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 390.0,
+        "unit": "$1.30/GB",
+        "soldOut": false
+      },
+      {
+        "id": "1000g-mobile",
+        "label": "",
+        "quantity": "1000 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 1100.0,
+        "unit": "$1.10/GB",
+        "soldOut": false
+      },
+      {
+        "id": "3000g-mobile",
+        "label": "",
+        "quantity": "3000 GB",
+        "duration": "Refer to the actual plan validity",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 3000.0,
+        "unit": "$1.00/GB",
         "soldOut": false
       }
     ]
@@ -447,19 +539,6 @@
         "duration": "30 days",
         "areaKey": "Asia",
         "area": "Asia",
-        "durationOrder": 720,
-        "total": 9.0,
-        "unit": "$9.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini30900",
-        "label": "United States-AI Optimized Route",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "America",
-        "area": "Americas",
         "durationOrder": 720,
         "total": 9.0,
         "unit": "$9.00/IP",
@@ -837,19 +916,6 @@
         "duration": "60 days",
         "areaKey": "Asia",
         "area": "Asia",
-        "durationOrder": 1440,
-        "total": 17.1,
-        "unit": "$17.10/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini601710",
-        "label": "United States-AI Optimized Route",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "America",
-        "area": "Americas",
         "durationOrder": 1440,
         "total": 17.1,
         "unit": "$17.10/IP",
@@ -1240,19 +1306,6 @@
         "duration": "120 days",
         "areaKey": "Asia",
         "area": "Asia",
-        "durationOrder": 2880,
-        "total": 33.48,
-        "unit": "$33.48/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini1203348",
-        "label": "United States-AI Optimized Route",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "America",
-        "area": "Americas",
         "durationOrder": 2880,
         "total": 33.48,
         "unit": "$33.48/IP",
@@ -1662,19 +1715,6 @@
         "soldOut": false
       },
       {
-        "id": "usgemin3609720",
-        "label": "United States-AI Optimized Route",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "America",
-        "area": "Americas",
-        "durationOrder": 8640,
-        "total": 97.2,
-        "unit": "$97.20/IP",
-        "soldOut": false
-      },
-      {
         "id": "asmykl3601188",
         "label": "Malaysia-Kuala Lumpur",
         "countryCode": "MY",
@@ -1820,93 +1860,381 @@
     ]
   },
   {
-    "id": "mobile",
-    "name": "Rotating Mobile Residential",
-    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
-    "description": "Connect through mobile networks for mobile experience checks and application testing.",
+    "id": "ai",
+    "name": "AI Dedicated Line",
+    "eyebrow": "AI DEDICATED LINE",
+    "description": "Network access for AI applications and model APIs.",
     "plans": [
       {
-        "id": "3g-mobile",
-        "label": "",
-        "quantity": "3 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 9.6,
-        "unit": "$3.20/GB",
+        "id": "usgemini30900",
+        "label": "United States-AI Optimized Route",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 720,
+        "total": 9.0,
+        "unit": "$9.00/IP",
         "soldOut": false
       },
       {
-        "id": "10g-mobile",
-        "label": "",
-        "quantity": "10 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 26.0,
-        "unit": "$2.60/GB",
+        "id": "usgemini601710",
+        "label": "United States-AI Optimized Route",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 1440,
+        "total": 17.1,
+        "unit": "$17.10/IP",
         "soldOut": false
       },
       {
-        "id": "30g-mobile",
-        "label": "",
-        "quantity": "30 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 60.0,
-        "unit": "$2.00/GB",
+        "id": "usgemini1203348",
+        "label": "United States-AI Optimized Route",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 2880,
+        "total": 33.48,
+        "unit": "$33.48/IP",
         "soldOut": false
       },
       {
-        "id": "100g-mobile",
-        "label": "",
-        "quantity": "100 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 160.0,
-        "unit": "$1.60/GB",
+        "id": "usgemin3609720",
+        "label": "United States-AI Optimized Route",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 8640,
+        "total": 97.2,
+        "unit": "$97.20/IP",
+        "soldOut": false
+      }
+    ]
+  },
+  {
+    "id": "live",
+    "name": "Live Connection",
+    "eyebrow": "LIVE CONNECTION",
+    "description": "IP plans for live streaming workflows, configured by location and service period.",
+    "plans": [
+      {
+        "id": "jplive30",
+        "label": "Japan-Live",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "300g-mobile",
-        "label": "",
-        "quantity": "300 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 390.0,
-        "unit": "$1.30/GB",
+        "id": "mylive30",
+        "label": "Malaysia-Live",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "1000g-mobile",
-        "label": "",
-        "quantity": "1000 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 1100.0,
-        "unit": "$1.10/GB",
+        "id": "sglive30",
+        "label": "Singapore-Live",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "3000g-mobile",
-        "label": "",
-        "quantity": "3000 GB",
-        "duration": "Refer to the actual plan validity",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 3000.0,
-        "unit": "$1.00/GB",
+        "id": "twlivechunghwa30",
+        "label": "Tai Wan-ChungHwa Operator Live",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive30",
+        "label": "United Kingdom-Live",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "Europe",
+        "area": "Europe",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive30",
+        "label": "United States-Live",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "30 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive60",
+        "label": "Japan-Live",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive60",
+        "label": "Malaysia-Live",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive60",
+        "label": "Singapore-Live",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa60",
+        "label": "Tai Wan-ChungHwa Operator Live",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive60",
+        "label": "United Kingdom-Live",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "Europe",
+        "area": "Europe",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive60",
+        "label": "United States-Live",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "60 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive120",
+        "label": "Japan-Live",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive120",
+        "label": "Malaysia-Live",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive120",
+        "label": "Singapore-Live",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa120",
+        "label": "Tai Wan-ChungHwa Operator Live",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive120",
+        "label": "United Kingdom-Live",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "Europe",
+        "area": "Europe",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive120",
+        "label": "United States-Live",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "120 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive360",
+        "label": "Japan-Live",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive360",
+        "label": "Malaysia-Live",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive360",
+        "label": "Singapore-Live",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa360",
+        "label": "Tai Wan-ChungHwa Operator Live",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "Asia",
+        "area": "Asia",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive360",
+        "label": "United Kingdom-Live",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "Europe",
+        "area": "Europe",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive360",
+        "label": "United States-Live",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "360 days",
+        "areaKey": "America",
+        "area": "Americas",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
         "soldOut": false
       }
     ]
@@ -2235,326 +2563,6 @@
         "durationOrder": 24,
         "total": 180.0,
         "unit": "$0.18/IP",
-        "soldOut": false
-      }
-    ]
-  },
-  {
-    "id": "live",
-    "name": "Live Connection",
-    "eyebrow": "LIVE CONNECTION",
-    "description": "IP plans for live streaming workflows, configured by location and service period.",
-    "plans": [
-      {
-        "id": "jplive30",
-        "label": "Japan-Live",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive30",
-        "label": "Malaysia-Live",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive30",
-        "label": "Singapore-Live",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa30",
-        "label": "Tai Wan-ChungHwa Operator Live",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive30",
-        "label": "United Kingdom-Live",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "Europe",
-        "area": "Europe",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive30",
-        "label": "United States-Live",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "30 days",
-        "areaKey": "America",
-        "area": "Americas",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive60",
-        "label": "Japan-Live",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive60",
-        "label": "Malaysia-Live",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive60",
-        "label": "Singapore-Live",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa60",
-        "label": "Tai Wan-ChungHwa Operator Live",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive60",
-        "label": "United Kingdom-Live",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "Europe",
-        "area": "Europe",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive60",
-        "label": "United States-Live",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "60 days",
-        "areaKey": "America",
-        "area": "Americas",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive120",
-        "label": "Japan-Live",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive120",
-        "label": "Malaysia-Live",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive120",
-        "label": "Singapore-Live",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa120",
-        "label": "Tai Wan-ChungHwa Operator Live",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive120",
-        "label": "United Kingdom-Live",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "Europe",
-        "area": "Europe",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive120",
-        "label": "United States-Live",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "120 days",
-        "areaKey": "America",
-        "area": "Americas",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive360",
-        "label": "Japan-Live",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive360",
-        "label": "Malaysia-Live",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive360",
-        "label": "Singapore-Live",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa360",
-        "label": "Tai Wan-ChungHwa Operator Live",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "Asia",
-        "area": "Asia",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive360",
-        "label": "United Kingdom-Live",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "Europe",
-        "area": "Europe",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive360",
-        "label": "United States-Live",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "360 days",
-        "areaKey": "America",
-        "area": "Americas",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
         "soldOut": false
       }
     ]
@@ -3105,15 +3113,19 @@
   }
 ];
  const originalTabs = { 'static-daily': 'staticDaily', mobile: 'mobileDynamic', unlimited: 'dynamicUnlimited' };
- const aliases = { staticDaily: 'static-daily', mobileDynamic: 'mobile', dynamicUnlimited: 'unlimited' };
- const quantityLimit = (product,plan) => ['static','datacenter','live'].includes(product.id) ||
+ const aliases = { 'ai-dedicated-line': 'ai', staticDaily: 'static-daily', mobileDynamic: 'mobile', dynamicUnlimited: 'unlimited' };
+ const perIP = new Set(['static', 'ai', 'datacenter', 'live']);
+ const quantityLimit = (product,plan) => perIP.has(product.id) ||
   (product.id === 'unlimited' && isTrial(plan)) ? 100 : 1;
  const clampQuantity = (quantity, product, plan) => Math.max(1,Math.min(quantityLimit(product,plan),Math.trunc(Number(quantity)) || 1));
  function readSelection(search) {
   const params = new URLSearchParams(search);
   const requested = aliases[params.get('tab')] || params.get('tab');
-  const product = products.find(item => item.id === requested) || products[0];
-  const plan = product.plans.find(item => !item.soldOut && item.id === params.get('plan')) || product.plans.find(item => !item.soldOut);
+  const planId = params.get('plan');
+  const ai = products.find(item => item.id === 'ai');
+  const product = requested === 'static' && ai?.plans.some(item => item.id === planId)
+   ? ai : products.find(item => item.id === requested) || products[0];
+  const plan = product.plans.find(item => !item.soldOut && item.id === planId) || product.plans.find(item => !item.soldOut);
   return { product, plan, quantity:clampQuantity(params.get('quantity'),product,plan) };
  }
  const money = value => '$' + Number(value).toFixed(2);
@@ -3134,6 +3146,18 @@
  if (typeof document === 'undefined') return;
  const main = document.querySelector('main[data-workspace-page="purchase"]');
  if (!main) return;
+ // Separate the region before substituting the local country name. A country
+ // name can contain its own hyphen, e.g. États-Unis or Royaume-Uni.
+ const locale = document.documentElement.lang || 'en';
+ const countryNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([locale], {type:'region'}) : null;
+ if (countryNames && !locale.startsWith('zh')) {
+  for (const product of products) for (const plan of product.plans) {
+   if (!plan.countryCode) continue;
+   const country = countryNames.of(plan.countryCode);
+   const split = plan.label === country ? -1 : plan.label.startsWith(country + '-') ? country.length : plan.label.indexOf('-');
+   plan.label = country + (split >= 0 ? plan.label.slice(split) : '');
+  }
+ }
  const $ = selector => main.querySelector(selector);
  const tabs = [...main.querySelectorAll('[data-purchase-tab]')];
  const options = $('#purchase-plan-options');
@@ -3161,7 +3185,11 @@
  let selected = readSelection(window.location.search), backdrop = false;
  let promoApplied = false;
  let animation = null, pending = null;
- const originalUrl = product => 'https://redrock-ip.com/dashboard/purchase?tab=' + encodeURIComponent(originalTabs[product.id] || product.id);
+ const originalUrl = product => product.id === 'ai'
+  ? 'https://redrock-ip.com/contact?product=ai-dedicated-line#company-contact-form'
+  : 'https://redrock-ip.com/dashboard/purchase?tab=' + encodeURIComponent(originalTabs[product.id] || product.id);
+ const externalLinks = [$('#purchase-original'), $('#purchase-order-original')];
+ const checkoutLabels = externalLinks.map(link => link.textContent);
  function updateUrl(push) {
   const url = new URL(window.location.href);
   url.searchParams.set('tab', selected.product.id);
@@ -3179,7 +3207,7 @@
  }
  function chosenQuantity() {
   const {product, plan, quantity} = selected;
-  return ['static','datacenter','live'].includes(product.id) ? quantity + ' IP' : displayQuantity(product, plan);
+  return perIP.has(product.id) ? quantity + ' IP' : displayQuantity(product, plan);
  }
  function displayQuantity(product, plan) {
   const rate = product.id === 'unlimited' ? bandwidthMbps(plan) : null;
@@ -3269,7 +3297,9 @@
  function renderPlanTitle(title, item, fallback) {
   const name = document.createElement('span');
   const text = item.label || fallback;
-  const split = item.countryCode ? text.indexOf('-') : -1;
+  const country = item.countryCode && countryNames?.of(item.countryCode);
+  const split = !item.countryCode ? -1 : country && text.startsWith(country)
+   ? (text[country.length] === '-' ? country.length : -1) : text.indexOf('-');
   name.textContent = split > 0 ? text.slice(0, split) : text;
   if (split > 0) {
    const detail = document.createElement('span');
@@ -3436,7 +3466,8 @@
   const planNote = $('#purchase-plan-note');
   if (!planNote.dataset.defaultText) planNote.dataset.defaultText = planNote.textContent;
   planNote.textContent = bandwidth ? 'Traffic is unlimited. Select a plan to adjust its bandwidth or trial hours.'
-   : traffic ? 'Included traffic is shown in GB.' : planNote.dataset.defaultText;
+   : traffic ? 'Included traffic is shown in GB.'
+   : planNote.dataset.defaultText;
   $('#purchase-config-quantity-label').textContent = label;
   $('#purchase-summary-package-label').textContent = bandwidth ? 'Selected bandwidth' : traffic ? label : 'Selected package';
   $('#purchase-summary-unlimited-traffic').hidden = !bandwidth;
@@ -3453,7 +3484,7 @@
   const areaPlans = product.plans.filter(item => item.areaKey === plan.areaKey);
   const durations = new Map(areaPlans.filter(item => !item.soldOut && item.durationOrder).sort((a,b) => a.durationOrder-b.durationOrder).map(item => [item.durationOrder,item.duration]));
   $('#purchase-area-field').hidden = !areas.size;
-  $('#purchase-duration-field').hidden = bandwidth || durations.size < 2;
+  $('#purchase-duration-field').hidden = bandwidth || (durations.size < 2 && product.id !== 'ai');
   setOptions(areaField,areas,plan.areaKey);
   setOptions(durationField,durations,plan.durationOrder);
   const visiblePlans = areaPlans.filter(item => item.durationOrder === plan.durationOrder);
@@ -3472,14 +3503,18 @@
    quantity.textContent = displayQuantity(product, item);
    price.textContent = item.soldOut ? 'Sold out' : money(item.total); condition.textContent = item.unit + ' · ' + item.duration;
    body.className = 'ws-purchase-plan-option-body'; body.append(title, quantity, condition); label.append(input, body, price); options.append(label);
-   input.addEventListener('change', () => { if (input.checked && !item.soldOut) { selected = { product, plan: item, quantity:1 }; render(); $('#purchase-plan-' + item.id)?.focus(); updateUrl(false); status.textContent = 'Selected package updated.'; } });
+   input.addEventListener('change', () => { if (input.checked && !item.soldOut) { selected = { product, plan: item, quantity:perIP.has(product.id) ? selected.quantity : 1 }; render(); $('#purchase-plan-' + item.id)?.focus(); updateUrl(false); status.textContent = 'Selected package updated.'; } });
   });
   const values = {
    'purchase-config-network': product.name, 'purchase-config-region': plan.label || productPrices[product.id].region,
    'purchase-summary-product': product.name, 'purchase-summary-region': plan.label || productPrices[product.id].region,
   };
   Object.entries(values).forEach(([id,value]) => $('#'+id).textContent = value);
-  $('#purchase-original').href = originalUrl(product); $('#purchase-order-original').href = originalUrl(product);
+  $('#purchase-original').href = originalUrl(product);
+  $('#purchase-order-original').href = originalUrl(product);
+  externalLinks.forEach((link, index) => {
+   link.textContent = product.id === 'ai' ? 'Discuss AI Dedicated Line' : checkoutLabels[index];
+  });
   if (demo) {
    $('#purchase-original').hidden = true;
    $('#purchase-order-original').hidden = true;
@@ -3499,7 +3534,7 @@
     plansByBandwidth(matching)[0];
   }
   if (!plan) return;
-  selected = { product, plan, quantity:1 }; render(); updateUrl(false);
+  selected = { product, plan, quantity:perIP.has(product.id) ? selected.quantity : 1 }; render(); updateUrl(false);
  }
  areaField.addEventListener('change', () => chooseGroup(areaField.value,selected.plan.durationOrder));
  durationField.addEventListener('change', () => chooseGroup(selected.plan.areaKey,Number(durationField.value)));
@@ -3565,8 +3600,15 @@
  tabs.forEach((tab,index) => {
   tab.addEventListener('click', () => chooseTab(tab.dataset.purchaseTab));
   tab.addEventListener('keydown', event => {
-   const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-   if (next === null) return;
+   const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+   const columns = vertical ? tabs.findIndex(item => item.offsetTop > tabs[0].offsetTop) : 0;
+   if (vertical && columns < 1) return;
+   const targets = {
+    ArrowRight:index + 1, ArrowLeft:index - 1, ArrowUp:index - columns,
+    ArrowDown:index + columns, Home:0, End:tabs.length - 1,
+   };
+   if (!Object.hasOwn(targets, event.key)) return;
+   const next = (targets[event.key] + tabs.length) % tabs.length;
    event.preventDefault(); tabs[next].focus(); chooseTab(tabs[next].dataset.purchaseTab);
   });
  });
@@ -3609,7 +3651,7 @@
   demoConfirm.hidden = false;
   demoConfirm.addEventListener('click', () => {
    if (demoConfirm.disabled || !dialog.open) return;
-   const { product, plan } = selected;
+   const { product, plan, quantity } = selected;
    const total = quote().total;
    demoConfirm.disabled = true;
    $('#purchase-payment-order').textContent = '—';
@@ -3617,7 +3659,7 @@
    showPayment('pending').focus();
    paymentTimer = window.setTimeout(() => {
     if (!dialog.open) return;
-    const result = demo.purchase(product.id, {...plan, total});
+    const result = demo.purchase(product.id, {...plan, total, units:quantity});
     if (!result.ok) {
      showPayment('review');
      demoConfirm.disabled = false;

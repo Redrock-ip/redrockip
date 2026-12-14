@@ -676,7 +676,7 @@
   "From $0.50/GB": "Ab $0.50/GB",
   "From $0.55/IP": "Ab $0.55/IP",
   "From $1.00/GB": "Ab $1.00/GB",
-  "From $11.25/IP": "Ab $11.25/IP",
+  "From $9.00/IP": "Ab $9.00/IP",
   "From $15.00/hour": "Ab $15.00/Std.",
   "From $36.00/IP": "Ab $36.00/IP",
   "From $6.00/IP": "Ab $6.00/IP",
@@ -1787,5 +1787,13 @@
   "static residential proxies": "statische Wohn-Proxys",
   "· Credentials supplied.": "• Anmeldeinformationen geliefert.",
   "· Sample": "· Probe",
-  "← Back to sign in": "← Zurück zur Anmeldung"
+  "← Back to sign in": "← Zurück zur Anmeldung",
+  "AI Dedicated Line · Sample plan": "KI-Leitung · Beispieltarif",
+  "Open dashboard ↗": "Dashboard öffnen ↗",
+  "Choose a plan ↗": "Tarif wählen ↗",
+  "Sign in ↗": "Anmelden ↗",
+  "Open demo dashboard ↗": "Demo öffnen ↗",
+  "You’ll enter the dashboard with a demo account. No authorization is required and no third-party account information is accessed.": "Das Dashboard öffnet sich mit einem Demokonto. Es ist keine Autorisierung nötig. Auf Ihr externes Konto wird nicht zugegriffen.",
+  "United States-AI Optimized Route": "USA-KI-optimierte Route",
+  "Cancel": "Abbrechen"
 }

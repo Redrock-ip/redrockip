@@ -100,14 +100,18 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus('預覽驗證完成。此頁面未連線登入服務，請透過下方“前往原站登入”使用現有帳戶。');
   });
-  const providerStatus = document.querySelector('#provider-status');
+  const preview = document.querySelector('#provider-demo');
+  document.querySelector('#provider-cancel').addEventListener('click', () => preview.close());
   for (const button of document.querySelectorAll('[data-signin-provider]')) {
     button.disabled = false;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     button.addEventListener('click', () => {
-      providerStatus.textContent = button.dataset.signinProvider === 'google'
-        ? 'Google 登入請在原站完成，可使用下方“前往原站登入”連結。'
-        : '這裡僅展示登入入口，正式授權需要接入帳號服務。';
-      providerStatus.hidden = false;
+      const logo = button.querySelector('img').cloneNode();
+      logo.width = logo.height = 24;
+      preview.querySelector('#provider-name').replaceChildren(logo, button.getAttribute('aria-label'));
+      preview.dataset.provider = button.dataset.signinProvider;
+      preview.showModal();
     });
   }
   document.querySelector('#login-submit').disabled = false;

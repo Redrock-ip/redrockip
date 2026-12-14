@@ -19,7 +19,7 @@ REMOVED = {'dashboard.js', 'workspace-demo.js', 'workspace-demo.css',
            'workspace-orders.js', 'workspace-usage.js', 'workspace-affiliate.js',
            'workspace-recharge.js', 'workspace-service.js', 'recovery-preview.js', 'registration-preview.js',
            'payment-preview.js', 'payment-preview.css'}
-PREVIEW_PAGES = {'payment-preview.html', 'payment-options.html', 'loading-options.html', 'blog-design.html'}
+PREVIEW_PAGES = {'pricing.html', 'payment-preview.html', 'payment-options.html', 'loading-options.html', 'blog-design.html'}
 SVG = re.compile(r'<svg\b[^>]*>.*?</svg>', re.DOTALL | re.IGNORECASE)
 CLASS = lambda name: f'contains(concat(" ",normalize-space(@class)," ")," {name} ")'
 
@@ -64,7 +64,8 @@ def purchase_script(content):
     content = between(content, "  $('#purchase-original').href", ' }\n function chooseGroup',
                       '  release.status(promoStatus,\'\');\n  renderSelectionDetails();\n  refreshActions();\n')
     content = content.replace("productPrices[product.id].starting;", "catalogLoaded ? product.starting || '' : productPrices[product.id].starting;")
-    content = content.replace("plan.label || productPrices[product.id].region", "productPrices[product.id].region")
+    content = content.replace("plan.label || productPrices[product.id].region",
+                              "plan.label || plan.area || (catalogLoaded ? '—' : productPrices[product.id].region)")
     content = between(content, ' function showPayment(', ' function closeDialog()', (TOOLS / 'purchase-review.js').read_text())
     content = content.replace('  window.clearTimeout(paymentTimer);\n', '')
     content = content.replace("  layout.setAttribute('aria-busy',String(active));",
@@ -183,7 +184,7 @@ def rewrite_page(path, target, seo):
             set_text(n,t('登录控制台 ↗','Sign in to the dashboard ↗'))
 
     if stem == 'login':
-        remove(class_nodes('dashboard-preview-link') + class_nodes('auth-dashboard-preview'))
+        remove(ids('provider-demo') + class_nodes('dashboard-preview-link') + class_nodes('auth-dashboard-preview'))
         remove(main.xpath(".//a[@href=$url]",url=prefix+'/login'))
         write('preview-notice',pending)
         for n in ids('auth-email','auth-password'):
@@ -531,7 +532,8 @@ def build():
         # The published site serves English at the root and Chinese under /zh.
         (target / '_redirects').write_text(''.join(
             f'{prefix}/pricing{suffix} {destination}/products 301\n'
-            for prefix, destination in (('', ''), ('/en', ''), ('/zh', '/zh'))
+            for prefix, destination in [('', ''), ('/en', ''), ('/zh', '/zh'),
+                                        *(('/' + lang, '/' + lang) for lang in EXTRA_LANGUAGES)]
             for suffix in ('', '/', '.html')
         ), encoding='utf-8')
         seo.write_sitemaps(target)

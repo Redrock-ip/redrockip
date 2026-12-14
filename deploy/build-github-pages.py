@@ -71,9 +71,12 @@ def build(source, output, base):
         update_page(page, output, base)
 
     # Pages ignores _redirects. Keep existing bookmarks for the merged pricing catalogue.
-    for locale, destination in (('', ''), ('en/', ''), ('zh/', '/zh')):
+    labels = {'': 'Products and pricing', 'en': 'Products and pricing', 'zh': '产品与价格',
+              'zh-hant': '產品與價格', 'ja': '製品と料金', 'ko': '제품 및 요금',
+              'fr': 'Produits et tarifs', 'de': 'Produkte und Preise'}
+    for locale, label in labels.items():
+        destination = '' if locale in ('', 'en') else '/' + locale
         target = base + destination + '/products'
-        label = '产品与价格' if locale == 'zh/' else 'Products and pricing'
         redirect = (
             '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, follow">'
             f'<title>{label} | REDROCK</title>'

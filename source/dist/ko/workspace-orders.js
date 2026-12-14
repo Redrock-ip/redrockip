@@ -81,7 +81,7 @@
   const fields = [
    ["주문 ID", order.id], ["제품", products[order.product]], ["계획 구성", order.specification],
    ["위치 / 노트", order.location], ["주문 금액", money(order.cents)], ["지불 상태", order.status === 'paid' ? "결제 완료" : "미결제"],
-   ["지불 방법", order.method], ["생성 일시", order.date + ' ' + order.time], ["데이터 출처", "인터페이스 샘플, 실제 거래 없음"]
+   ["지불 방법", order.method], ['Created', order.date + ' ' + order.time], ["데이터 출처", "인터페이스 샘플, 실제 거래 없음"]
   ];
   const list = $('#records-detail-list'); list.replaceChildren();
   fields.forEach(([label, value]) => { const group = make('div'); group.append(make('dt', label), make('dd', value)); list.append(group); });

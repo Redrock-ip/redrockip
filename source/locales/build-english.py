@@ -37,6 +37,9 @@ for group in groups:
         target = locale_source / path.name
         if path.resolve() != target.resolve():
             shutil.copyfile(path, target)
+# Head metadata is already branded when regenerating from a previous build.
+translations.update({k.replace('RED ROCK', 'REDROCK'): v.replace('RED ROCK', 'REDROCK')
+                     for k, v in translations.items() if 'RED ROCK' in k and 'LIMITED' not in k})
 keys = sorted(translations, key=len, reverse=True)
 # One pass avoids replacing a short source string inside an already translated value.
 pattern = re.compile('|'.join(re.escape(k) for k in keys))
@@ -66,7 +69,7 @@ shared_scripts = {'language-switch.js', 'residential-world.js', 'mesa-scenes.js'
 for page in source_pages:
     relative = page.relative_to(DIST)
     route = '' if relative.as_posix() == 'index.html' else relative.with_suffix('').as_posix()
-    if route in {'blog', 'blog-design', 'payment-options'} or route.startswith(('blog/', 'products/')):
+    if route in {'pricing', 'blog', 'blog-design', 'payment-options'} or route.startswith(('blog/', 'products/')):
         continue
     english_path = EN / relative
     english_path.parent.mkdir(parents=True, exist_ok=True)

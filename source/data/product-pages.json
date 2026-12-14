@@ -116,7 +116,6 @@
   "ai": {
     "slug": "ai-dedicated-line",
     "consultation": true,
-    "starting_price": "$11.25/IP",
     "related": ["datacenter", "static"],
     "zh": {
       "title": "AI 专线",

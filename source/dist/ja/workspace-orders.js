@@ -81,7 +81,7 @@
   const fields = [
    ["注文ID", order.id], ["製品", products[order.product]], ["計画構成", order.specification],
    ["場所 / ノート", order.location], ["注文金額", money(order.cents)], ["支払い状況", order.status === 'paid' ? "支払い済み" : "未払い"],
-   ["支払い方法", order.method], ["発行日時", order.date + ' ' + order.time], ["データ源", "インターフェイス サンプル、実際の取引なし"]
+   ["支払い方法", order.method], ['Created', order.date + ' ' + order.time], ["データ源", "インターフェイス サンプル、実際の取引なし"]
   ];
   const list = $('#records-detail-list'); list.replaceChildren();
   fields.forEach(([label, value]) => { const group = make('div'); group.append(make('dt', label), make('dd', value)); list.append(group); });

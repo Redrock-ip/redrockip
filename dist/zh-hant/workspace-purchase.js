@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  // Generated from the same pricing reference as the public product menu.
- const productPrices = {"dynamic": {"starting": "$0.50/GB 起", "region": "可用地區以套餐為準"}, "static": {"starting": "$6.00/IP 起", "region": "多個國家和地區"}, "mobile": {"starting": "$1.00/GB 起", "region": "可用地區以套餐為準"}, "datacenter": {"starting": "$0.55/IP 起", "region": "多個國家和地區"}, "static-daily": {"starting": "$0.18/IP 起", "region": "可用地區以套餐為準"}, "live": {"starting": "$36.00/IP 起", "region": "多個國家和地區"}, "unlimited": {"starting": "$15.00/小時 起", "region": "可用地區以套餐為準"}, "short": {"starting": "$0.02/IP 起", "region": "可用地區以套餐為準"}};
+ const productPrices = {"dynamic": {"starting": "$0.50/GB 起", "region": "可用地區以套餐為準"}, "static": {"starting": "$6.00/IP 起", "region": "多個國家和地區"}, "mobile": {"starting": "$1.00/GB 起", "region": "可用地區以套餐為準"}, "datacenter": {"starting": "$0.55/IP 起", "region": "多個國家和地區"}, "static-daily": {"starting": "$0.18/IP 起", "region": "可用地區以套餐為準"}, "live": {"starting": "$36.00/IP 起", "region": "多個國家和地區"}, "unlimited": {"starting": "$15.00/小時 起", "region": "可用地區以套餐為準"}, "short": {"starting": "$0.02/IP 起", "region": "可用地區以套餐為準"}, "ai": {"starting": "$9.00/IP 起", "region": "美國-AI最佳化線路"}};
  let products = [
   {
     "id": "dynamic",
@@ -91,6 +91,98 @@
         "durationOrder": 0,
         "total": 5000.0,
         "unit": "$0.50/GB",
+        "soldOut": false
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": "動態行動住宅",
+    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
+    "description": "透過行動網路建立連線，用於移動端體驗檢查與應用測試。",
+    "plans": [
+      {
+        "id": "3g-mobile",
+        "label": "",
+        "quantity": "3 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 9.6,
+        "unit": "$3.20/GB",
+        "soldOut": false
+      },
+      {
+        "id": "10g-mobile",
+        "label": "",
+        "quantity": "10 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 26.0,
+        "unit": "$2.60/GB",
+        "soldOut": false
+      },
+      {
+        "id": "30g-mobile",
+        "label": "",
+        "quantity": "30 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 60.0,
+        "unit": "$2.00/GB",
+        "soldOut": false
+      },
+      {
+        "id": "100g-mobile",
+        "label": "",
+        "quantity": "100 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 160.0,
+        "unit": "$1.60/GB",
+        "soldOut": false
+      },
+      {
+        "id": "300g-mobile",
+        "label": "",
+        "quantity": "300 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 390.0,
+        "unit": "$1.30/GB",
+        "soldOut": false
+      },
+      {
+        "id": "1000g-mobile",
+        "label": "",
+        "quantity": "1000 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 1100.0,
+        "unit": "$1.10/GB",
+        "soldOut": false
+      },
+      {
+        "id": "3000g-mobile",
+        "label": "",
+        "quantity": "3000 GB",
+        "duration": "以實際套餐有效期為準",
+        "areaKey": "",
+        "area": "",
+        "durationOrder": 0,
+        "total": 3000.0,
+        "unit": "$1.00/GB",
         "soldOut": false
       }
     ]
@@ -447,19 +539,6 @@
         "duration": "30 天",
         "areaKey": "Asia",
         "area": "亞洲",
-        "durationOrder": 720,
-        "total": 9.0,
-        "unit": "$9.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini30900",
-        "label": "美國-AI最佳化線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "America",
-        "area": "美洲",
         "durationOrder": 720,
         "total": 9.0,
         "unit": "$9.00/IP",
@@ -837,19 +916,6 @@
         "duration": "60 天",
         "areaKey": "Asia",
         "area": "亞洲",
-        "durationOrder": 1440,
-        "total": 17.1,
-        "unit": "$17.10/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini601710",
-        "label": "美國-AI最佳化線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "America",
-        "area": "美洲",
         "durationOrder": 1440,
         "total": 17.1,
         "unit": "$17.10/IP",
@@ -1240,19 +1306,6 @@
         "duration": "120 天",
         "areaKey": "Asia",
         "area": "亞洲",
-        "durationOrder": 2880,
-        "total": 33.48,
-        "unit": "$33.48/IP",
-        "soldOut": false
-      },
-      {
-        "id": "usgemini1203348",
-        "label": "美國-AI最佳化線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "America",
-        "area": "美洲",
         "durationOrder": 2880,
         "total": 33.48,
         "unit": "$33.48/IP",
@@ -1662,19 +1715,6 @@
         "soldOut": false
       },
       {
-        "id": "usgemin3609720",
-        "label": "美國-AI最佳化線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "America",
-        "area": "美洲",
-        "durationOrder": 8640,
-        "total": 97.2,
-        "unit": "$97.20/IP",
-        "soldOut": false
-      },
-      {
         "id": "asmykl3601188",
         "label": "馬來西亞-吉隆坡",
         "countryCode": "MY",
@@ -1820,93 +1860,381 @@
     ]
   },
   {
-    "id": "mobile",
-    "name": "動態行動住宅",
-    "eyebrow": "ROTATING MOBILE RESIDENTIAL",
-    "description": "透過行動網路建立連線，用於移動端體驗檢查與應用測試。",
+    "id": "ai",
+    "name": "AI 專線代理",
+    "eyebrow": "AI DEDICATED LINE",
+    "description": "面向 AI 應用與模型 API 的網路接入。",
     "plans": [
       {
-        "id": "3g-mobile",
-        "label": "",
-        "quantity": "3 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 9.6,
-        "unit": "$3.20/GB",
+        "id": "usgemini30900",
+        "label": "美國-AI最佳化線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 720,
+        "total": 9.0,
+        "unit": "$9.00/IP",
         "soldOut": false
       },
       {
-        "id": "10g-mobile",
-        "label": "",
-        "quantity": "10 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 26.0,
-        "unit": "$2.60/GB",
+        "id": "usgemini601710",
+        "label": "美國-AI最佳化線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 1440,
+        "total": 17.1,
+        "unit": "$17.10/IP",
         "soldOut": false
       },
       {
-        "id": "30g-mobile",
-        "label": "",
-        "quantity": "30 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 60.0,
-        "unit": "$2.00/GB",
+        "id": "usgemini1203348",
+        "label": "美國-AI最佳化線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 2880,
+        "total": 33.48,
+        "unit": "$33.48/IP",
         "soldOut": false
       },
       {
-        "id": "100g-mobile",
-        "label": "",
-        "quantity": "100 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 160.0,
-        "unit": "$1.60/GB",
+        "id": "usgemin3609720",
+        "label": "美國-AI最佳化線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 8640,
+        "total": 97.2,
+        "unit": "$97.20/IP",
+        "soldOut": false
+      }
+    ]
+  },
+  {
+    "id": "live",
+    "name": "直播專線",
+    "eyebrow": "LIVE CONNECTION",
+    "description": "面向直播場景的 IP 方案，按地區與使用期限選擇配置。",
+    "plans": [
+      {
+        "id": "jplive30",
+        "label": "日本-直播線路",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "300g-mobile",
-        "label": "",
-        "quantity": "300 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 390.0,
-        "unit": "$1.30/GB",
+        "id": "mylive30",
+        "label": "馬來西亞-直播線路",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "1000g-mobile",
-        "label": "",
-        "quantity": "1000 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 1100.0,
-        "unit": "$1.10/GB",
+        "id": "sglive30",
+        "label": "新加坡-直播線路",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
         "soldOut": false
       },
       {
-        "id": "3000g-mobile",
-        "label": "",
-        "quantity": "3000 GB",
-        "duration": "以實際套餐有效期為準",
-        "areaKey": "",
-        "area": "",
-        "durationOrder": 0,
-        "total": 3000.0,
-        "unit": "$1.00/GB",
+        "id": "twlivechunghwa30",
+        "label": "臺灣-中華電信直播線路",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive30",
+        "label": "英國-直播線路",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "Europe",
+        "area": "歐洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive30",
+        "label": "美國-直播線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "30 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 720,
+        "total": 36.0,
+        "unit": "$36.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive60",
+        "label": "日本-直播線路",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive60",
+        "label": "馬來西亞-直播線路",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive60",
+        "label": "新加坡-直播線路",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa60",
+        "label": "臺灣-中華電信直播線路",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive60",
+        "label": "英國-直播線路",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "Europe",
+        "area": "歐洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive60",
+        "label": "美國-直播線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "60 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 1440,
+        "total": 68.0,
+        "unit": "$68.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive120",
+        "label": "日本-直播線路",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive120",
+        "label": "馬來西亞-直播線路",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive120",
+        "label": "新加坡-直播線路",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa120",
+        "label": "臺灣-中華電信直播線路",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive120",
+        "label": "英國-直播線路",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "Europe",
+        "area": "歐洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive120",
+        "label": "美國-直播線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "120 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 2880,
+        "total": 134.0,
+        "unit": "$134.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "jplive360",
+        "label": "日本-直播線路",
+        "countryCode": "JP",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "mylive360",
+        "label": "馬來西亞-直播線路",
+        "countryCode": "MY",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "sglive360",
+        "label": "新加坡-直播線路",
+        "countryCode": "SG",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "twlivechunghwa360",
+        "label": "臺灣-中華電信直播線路",
+        "countryCode": "TW",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "Asia",
+        "area": "亞洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uklive360",
+        "label": "英國-直播線路",
+        "countryCode": "GB",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "Europe",
+        "area": "歐洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
+        "soldOut": false
+      },
+      {
+        "id": "uslive360",
+        "label": "美國-直播線路",
+        "countryCode": "US",
+        "quantity": "1 IP",
+        "duration": "360 天",
+        "areaKey": "America",
+        "area": "美洲",
+        "durationOrder": 8640,
+        "total": 389.0,
+        "unit": "$389.00/IP",
         "soldOut": false
       }
     ]
@@ -2235,326 +2563,6 @@
         "durationOrder": 24,
         "total": 180.0,
         "unit": "$0.18/IP",
-        "soldOut": false
-      }
-    ]
-  },
-  {
-    "id": "live",
-    "name": "直播專線",
-    "eyebrow": "LIVE CONNECTION",
-    "description": "面向直播場景的 IP 方案，按地區與使用期限選擇配置。",
-    "plans": [
-      {
-        "id": "jplive30",
-        "label": "日本-直播線路",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive30",
-        "label": "馬來西亞-直播線路",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive30",
-        "label": "新加坡-直播線路",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa30",
-        "label": "臺灣-中華電信直播線路",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive30",
-        "label": "英國-直播線路",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "Europe",
-        "area": "歐洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive30",
-        "label": "美國-直播線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "30 天",
-        "areaKey": "America",
-        "area": "美洲",
-        "durationOrder": 720,
-        "total": 36.0,
-        "unit": "$36.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive60",
-        "label": "日本-直播線路",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive60",
-        "label": "馬來西亞-直播線路",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive60",
-        "label": "新加坡-直播線路",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa60",
-        "label": "臺灣-中華電信直播線路",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive60",
-        "label": "英國-直播線路",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "Europe",
-        "area": "歐洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive60",
-        "label": "美國-直播線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "60 天",
-        "areaKey": "America",
-        "area": "美洲",
-        "durationOrder": 1440,
-        "total": 68.0,
-        "unit": "$68.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive120",
-        "label": "日本-直播線路",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive120",
-        "label": "馬來西亞-直播線路",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive120",
-        "label": "新加坡-直播線路",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa120",
-        "label": "臺灣-中華電信直播線路",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive120",
-        "label": "英國-直播線路",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "Europe",
-        "area": "歐洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive120",
-        "label": "美國-直播線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "120 天",
-        "areaKey": "America",
-        "area": "美洲",
-        "durationOrder": 2880,
-        "total": 134.0,
-        "unit": "$134.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "jplive360",
-        "label": "日本-直播線路",
-        "countryCode": "JP",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "mylive360",
-        "label": "馬來西亞-直播線路",
-        "countryCode": "MY",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "sglive360",
-        "label": "新加坡-直播線路",
-        "countryCode": "SG",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "twlivechunghwa360",
-        "label": "臺灣-中華電信直播線路",
-        "countryCode": "TW",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "Asia",
-        "area": "亞洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uklive360",
-        "label": "英國-直播線路",
-        "countryCode": "GB",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "Europe",
-        "area": "歐洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
-        "soldOut": false
-      },
-      {
-        "id": "uslive360",
-        "label": "美國-直播線路",
-        "countryCode": "US",
-        "quantity": "1 IP",
-        "duration": "360 天",
-        "areaKey": "America",
-        "area": "美洲",
-        "durationOrder": 8640,
-        "total": 389.0,
-        "unit": "$389.00/IP",
         "soldOut": false
       }
     ]
@@ -3105,15 +3113,19 @@
   }
 ];
  const originalTabs = { 'static-daily': 'staticDaily', mobile: 'mobileDynamic', unlimited: 'dynamicUnlimited' };
- const aliases = { staticDaily: 'static-daily', mobileDynamic: 'mobile', dynamicUnlimited: 'unlimited' };
- const quantityLimit = (product,plan) => ['static','datacenter','live'].includes(product.id) ||
+ const aliases = { 'ai-dedicated-line': 'ai', staticDaily: 'static-daily', mobileDynamic: 'mobile', dynamicUnlimited: 'unlimited' };
+ const perIP = new Set(['static', 'ai', 'datacenter', 'live']);
+ const quantityLimit = (product,plan) => perIP.has(product.id) ||
   (product.id === 'unlimited' && isTrial(plan)) ? 100 : 1;
  const clampQuantity = (quantity, product, plan) => Math.max(1,Math.min(quantityLimit(product,plan),Math.trunc(Number(quantity)) || 1));
  function readSelection(search) {
   const params = new URLSearchParams(search);
   const requested = aliases[params.get('tab')] || params.get('tab');
-  const product = products.find(item => item.id === requested) || products[0];
-  const plan = product.plans.find(item => !item.soldOut && item.id === params.get('plan')) || product.plans.find(item => !item.soldOut);
+  const planId = params.get('plan');
+  const ai = products.find(item => item.id === 'ai');
+  const product = requested === 'static' && ai?.plans.some(item => item.id === planId)
+   ? ai : products.find(item => item.id === requested) || products[0];
+  const plan = product.plans.find(item => !item.soldOut && item.id === planId) || product.plans.find(item => !item.soldOut);
   return { product, plan, quantity:plan ? clampQuantity(params.get('quantity'),product,plan) : 1 };
  }
  const money = value => '$' + Number(value).toFixed(2);
@@ -3134,6 +3146,18 @@
  if (typeof document === 'undefined') return;
  const main = document.querySelector('main[data-workspace-page="purchase"]');
  if (!main) return;
+ // Separate the region before substituting the local country name. A country
+ // name can contain its own hyphen, e.g. États-Unis or Royaume-Uni.
+ const locale = document.documentElement.lang || 'en';
+ const countryNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([locale], {type:'region'}) : null;
+ if (countryNames && !locale.startsWith('zh')) {
+  for (const product of products) for (const plan of product.plans) {
+   if (!plan.countryCode) continue;
+   const country = countryNames.of(plan.countryCode);
+   const split = plan.label === country ? -1 : plan.label.startsWith(country + '-') ? country.length : plan.label.indexOf('-');
+   plan.label = country + (split >= 0 ? plan.label.slice(split) : '');
+  }
+ }
  const $ = selector => main.querySelector(selector);
  const tabs = [...main.querySelectorAll('[data-purchase-tab]')];
  const options = $('#purchase-plan-options');
@@ -3162,7 +3186,7 @@
  function chosenQuantity() {
   if (!selected.plan) return '—';
   const {product, plan, quantity} = selected;
-  return ['static','datacenter','live'].includes(product.id) ? quantity + ' IP' : displayQuantity(product, plan);
+  return perIP.has(product.id) ? quantity + ' IP' : displayQuantity(product, plan);
  }
  function displayQuantity(product, plan) {
   const rate = product.id === 'unlimited' ? bandwidthMbps(plan) : null;
@@ -3259,11 +3283,14 @@
    const byId = new Map(result.products.map(product => [product.id,product]));
    const updated = products.map(product => {
     const current = byId.get(product.id);
+    // Older catalogs contain eight products. Never quote a reference AI plan.
+    if (product.id === 'ai' && !current) return {...product,plans:[],starting:''};
     if (!Array.isArray(current?.plans)) throw new Error('Missing product');
     const ids = new Set();
     for (const plan of current.plans) {
      if (!/^[a-z0-9_-]+$/i.test(plan.id) || typeof plan.id !== 'string' || ids.has(plan.id) ||
          !['label','quantity','duration','areaKey','area','unit'].every(key => typeof plan[key] === 'string') ||
+         (plan.countryCode != null && !/^[A-Z]{2}$/.test(plan.countryCode)) ||
          !Number.isSafeInteger(plan.durationOrder) || plan.durationOrder < 0 ||
          !Number.isFinite(plan.total) || plan.total < 0 || typeof plan.soldOut !== 'boolean') throw new Error('Invalid plan');
      ids.add(plan.id);
@@ -3316,7 +3343,9 @@
  function renderPlanTitle(title, item, fallback) {
   const name = document.createElement('span');
   const text = item.label || fallback;
-  const split = item.countryCode ? text.indexOf('-') : -1;
+  const country = item.countryCode && countryNames?.of(item.countryCode);
+  const split = !item.countryCode ? -1 : country && text.startsWith(country)
+   ? (text[country.length] === '-' ? country.length : -1) : text.indexOf('-');
   name.textContent = split > 0 ? text.slice(0, split) : text;
   if (split > 0) {
    const detail = document.createElement('span');
@@ -3483,7 +3512,8 @@
   const planNote = $('#purchase-plan-note');
   if (!planNote.dataset.defaultText) planNote.dataset.defaultText = planNote.textContent;
   planNote.textContent = bandwidth ? '流量不限量。選中套餐後可調整頻寬或試用時長。'
-   : traffic ? '每檔套餐的流量以 GB 顯示。' : planNote.dataset.defaultText;
+   : traffic ? '每檔套餐的流量以 GB 顯示。'
+   : planNote.dataset.defaultText;
   $('#purchase-config-quantity-label').textContent = label;
   $('#purchase-summary-package-label').textContent = bandwidth ? '所選頻寬' : traffic ? label : '所選套餐';
   $('#purchase-summary-unlimited-traffic').hidden = !bandwidth;
@@ -3511,7 +3541,7 @@
   const areaPlans = product.plans.filter(item => item.areaKey === plan.areaKey);
   const durations = new Map(areaPlans.filter(item => !item.soldOut && item.durationOrder).sort((a,b) => a.durationOrder-b.durationOrder).map(item => [item.durationOrder,item.duration]));
   $('#purchase-area-field').hidden = !areas.size;
-  $('#purchase-duration-field').hidden = bandwidth || durations.size < 2;
+  $('#purchase-duration-field').hidden = bandwidth || (durations.size < 2 && product.id !== 'ai');
   setOptions(areaField,areas,plan.areaKey);
   setOptions(durationField,durations,plan.durationOrder);
   const visiblePlans = areaPlans.filter(item => item.durationOrder === plan.durationOrder);
@@ -3530,11 +3560,11 @@
    quantity.textContent = displayQuantity(product, item);
    price.textContent = item.soldOut ? '已售罄' : money(item.total); condition.textContent = item.unit + ' · ' + item.duration;
    body.className = 'ws-purchase-plan-option-body'; body.append(title, quantity, condition); label.append(input, body, price); options.append(label);
-   input.addEventListener('change', () => { if (input.checked && !item.soldOut) { selected = { product, plan: item, quantity:1 }; render(); $('#purchase-plan-' + item.id)?.focus(); updateUrl(false); status.textContent = '已更新所選套餐。'; } });
+   input.addEventListener('change', () => { if (input.checked && !item.soldOut) { selected = { product, plan: item, quantity:perIP.has(product.id) ? selected.quantity : 1 }; render(); $('#purchase-plan-' + item.id)?.focus(); updateUrl(false); status.textContent = '已更新所選套餐。'; } });
   });
   const values = {
-   'purchase-config-network': product.name, 'purchase-config-region': productPrices[product.id].region,
-   'purchase-summary-product': product.name, 'purchase-summary-region': productPrices[product.id].region,
+   'purchase-config-network': product.name, 'purchase-config-region': plan.label || plan.area || (catalogLoaded ? '—' : productPrices[product.id].region),
+   'purchase-summary-product': product.name, 'purchase-summary-region': plan.label || plan.area || (catalogLoaded ? '—' : productPrices[product.id].region),
   };
   Object.entries(values).forEach(([id,value]) => $('#'+id).textContent = value);
   release.status(promoStatus,'');
@@ -3552,7 +3582,7 @@
     plansByBandwidth(matching)[0];
   }
   if (!plan) return;
-  selected = { product, plan, quantity:1 }; render(); updateUrl(false);
+  selected = { product, plan, quantity:perIP.has(product.id) ? selected.quantity : 1 }; render(); updateUrl(false);
  }
  areaField.addEventListener('change', () => chooseGroup(areaField.value,selected.plan.durationOrder));
  durationField.addEventListener('change', () => chooseGroup(selected.plan.areaKey,Number(durationField.value)));
@@ -3619,8 +3649,15 @@
  tabs.forEach((tab,index) => {
   tab.addEventListener('click', () => chooseTab(tab.dataset.purchaseTab));
   tab.addEventListener('keydown', event => {
-   const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-   if (next === null) return;
+   const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+   const columns = vertical ? tabs.findIndex(item => item.offsetTop > tabs[0].offsetTop) : 0;
+   if (vertical && columns < 1) return;
+   const targets = {
+    ArrowRight:index + 1, ArrowLeft:index - 1, ArrowUp:index - columns,
+    ArrowDown:index + columns, Home:0, End:tabs.length - 1,
+   };
+   if (!Object.hasOwn(targets, event.key)) return;
+   const next = (targets[event.key] + tabs.length) % tabs.length;
    event.preventDefault(); tabs[next].focus(); chooseTab(tabs[next].dataset.purchaseTab);
   });
  });
@@ -3639,7 +3676,7 @@
    details.replaceChildren();
    row(details,release.t('产品','Product'),product.name);
    row(details,release.t('套餐数量','Package quantity'),chosenQuantity());
-   row(details,release.t('地区','Regions'),plan.area || productPrices[product.id].region);
+   row(details,release.t('地区','Regions'),plan.label || plan.area || '—');
    row(details,release.t('使用期限','Term'),chosenDuration());
    if (current.discountCents) row(details,release.t('优惠金额','Discount'),'−' + money(current.discountCents/100));
    $('#purchase-order-total').textContent = money(current.totalCents/100);

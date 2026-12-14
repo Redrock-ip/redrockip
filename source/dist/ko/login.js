@@ -100,14 +100,18 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus("미리보기 확인이 끝났습니다. 이 페이지에서는 로그인할 수 없습니다. 아래 공식 사이트 링크를 이용하세요.");
   });
-  const providerStatus = document.querySelector('#provider-status');
+  const preview = document.querySelector('#provider-demo');
+  document.querySelector('#provider-cancel').addEventListener('click', () => preview.close());
   for (const button of document.querySelectorAll('[data-signin-provider]')) {
     button.disabled = false;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     button.addEventListener('click', () => {
-      providerStatus.textContent = button.dataset.signinProvider === 'google'
-        ? "아래의 링크를 사용하여 공식 사이트에 Google 로그인을 완료하십시오."
-        : "이것은 로그인 옵션의 미리 보기입니다. 승인은 계정 서비스가 필요합니다.";
-      providerStatus.hidden = false;
+      const logo = button.querySelector('img').cloneNode();
+      logo.width = logo.height = 24;
+      preview.querySelector('#provider-name').replaceChildren(logo, button.getAttribute('aria-label'));
+      preview.dataset.provider = button.dataset.signinProvider;
+      preview.showModal();
     });
   }
   document.querySelector('#login-submit').disabled = false;

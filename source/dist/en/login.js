@@ -100,14 +100,18 @@
     } catch { /* Validation remains available without storage. */ }
     showStatus('Preview validation complete. This page is not connected to a sign-in service. Use the original-site sign-in link below to access your account.');
   });
-  const providerStatus = document.querySelector('#provider-status');
+  const preview = document.querySelector('#provider-demo');
+  document.querySelector('#provider-cancel').addEventListener('click', () => preview.close());
   for (const button of document.querySelectorAll('[data-signin-provider]')) {
     button.disabled = false;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     button.addEventListener('click', () => {
-      providerStatus.textContent = button.dataset.signinProvider === 'google'
-        ? 'Complete Google sign-in on the original site using the link below.'
-        : 'This is a preview of the sign-in option. Authorization requires an account service.';
-      providerStatus.hidden = false;
+      const logo = button.querySelector('img').cloneNode();
+      logo.width = logo.height = 24;
+      preview.querySelector('#provider-name').replaceChildren(logo, button.getAttribute('aria-label'));
+      preview.dataset.provider = button.dataset.signinProvider;
+      preview.showModal();
     });
   }
   document.querySelector('#login-submit').disabled = false;

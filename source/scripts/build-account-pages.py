@@ -21,7 +21,7 @@ def build(route, title, description, heading, preview_script, script):
     main = '<main class="auth-main">' + story.group(1) + panel + '</main>'
     page, count = re.subn(r'<main class="auth-main".*?</main>',lambda _:main,shell,count=1,flags=re.S)
     assert count == 1, 'Missing account page shell'
-    page = page.replace('<title>登录 · RED ROCK</title>',f'<title>{title} · RED ROCK</title>')
+    page = re.sub(r'<title>.*?</title>', f'<title>{title} · REDROCK</title>', page, count=1)
     page = re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{description}">',page,count=1)
     page = page.replace('href="#login-form">跳转到登录表单',f'href="#{heading}">跳转到{title}')
     scripts = ('account-challenge.js',preview_script,script)

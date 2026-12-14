@@ -11,7 +11,7 @@
    details.replaceChildren();
    row(details,release.t('产品','Product'),product.name);
    row(details,release.t('套餐数量','Package quantity'),chosenQuantity());
-   row(details,release.t('地区','Regions'),plan.area || productPrices[product.id].region);
+   row(details,release.t('地区','Regions'),plan.label || plan.area || '—');
    row(details,release.t('使用期限','Term'),chosenDuration());
    if (current.discountCents) row(details,release.t('优惠金额','Discount'),'−' + money(current.discountCents/100));
    $('#purchase-order-total').textContent = money(current.totalCents/100);

@@ -393,7 +393,8 @@
     "Demo allowance used up",
     "Recorded demo usage of ",
     "Recorded one simulated connection.",
-    "Back to orders"
+    "Back to orders",
+    "AI Dedicated Line"
   ],
   "workspace-orders.js": [
     "Rotating Residential",
@@ -633,7 +634,13 @@
     "Unlimited",
     "Discount",
     "This browser does not support the preview dialog. Review the summary and continue on the original site.",
-    "Your demo balance is too low. Simulate a top-up to continue."
+    "Your demo balance is too low. Simulate a top-up to continue.",
+    "AI Dedicated Line",
+    "From $9.00/IP",
+    "Network access for AI applications and model APIs.",
+    "Contact the team to confirm available routes",
+    "AI Dedicated Line · Sample plan",
+    "Discuss AI Dedicated Line"
   ],
   "workspace-recharge.js": [
     "Online payment",

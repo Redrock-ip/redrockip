@@ -3,13 +3,13 @@
   const key = 'redrock-preview-journey-v1';
   const initial = () => ({ balanceCents: 2000, nextOrder: 1, orders: [] });
   const products = {
-    dynamic: "ローテーション住宅用プロキシ", static: "固定住宅用プロキシ", mobile: "モバイル住宅用プロキシ（回転式）",
-    datacenter: "データセンタープロキシ", 'static-daily': "住宅用IPの日額プラン", live: "ライブ配信専用回線",
+    dynamic: "ローテーション住宅用プロキシ", mobile: "モバイル住宅用プロキシ（回転式）", static: "固定住宅用プロキシ", ai: "AI専用回線",
+    live: "ライブ配信専用回線", datacenter: "データセンタープロキシ", 'static-daily': "住宅用IPの日額プラン",
     unlimited: "帯域幅プラン", short: "短期住宅用プロキシ"
   };
   const serviceRoutes = {
-    dynamic: 'proxy-generator', static: 'static-proxies', mobile: 'mobile-generator',
-    datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies', live: 'live-proxies',
+    dynamic: 'proxy-generator', mobile: 'mobile-generator', static: 'static-proxies', ai: 'ai-dedicated-line',
+    live: 'live-proxies', datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies',
     unlimited: 'unlimited-proxies', short: 'short-dynamic-proxies'
   };
   const money = cents => '$' + (cents / 100).toFixed(2);
@@ -48,6 +48,7 @@
       const order = {
         id: 'DEMO-' + String(state.nextOrder).padStart(4, '0'),
         productId, costCents, quotaMB, usedMB: 0, runs: 0,
+        planId: plan.id, units: plan.units || 1, termHours: plan.durationOrder, country: plan.countryCode,
         createdAt: now().toISOString()
       };
       state.balanceCents -= costCents;
@@ -167,7 +168,12 @@
       guideStatus.textContent = "デモが再開されました。";
     } else guideStatus.textContent = message(result);
   });
-  foot.append(link("デモを終了",prefix+'/dashboard/'+page),reset);
+  const exit = link("デモを終了",prefix+'/dashboard/'+page);
+  exit.addEventListener('click',() => {
+    const params = new URLSearchParams(selectedPlan());
+    if (params.size) exit.search = params.toString();
+  });
+  foot.append(exit,reset);
   guide.append(foot,guideStatus);
 
   if (page === 'orders' || page === 'usage') {
@@ -199,6 +205,13 @@
           const shipDate = new Date(order.createdAt).toLocaleString(document.documentElement.lang);
           details.append(node('h2',products[order.productId]),
             node('p',order.id+' · '+shipDate),node('p',"デモ購入完了 "+money(order.costCents)));
+          if (/^[A-Z]{2}$/.test(order.country) && Number.isSafeInteger(order.termHours) && order.termHours > 0 && order.termHours % 24 === 0 && isCount(order.units)) {
+            const language = document.documentElement.lang;
+            const country = typeof Intl.DisplayNames === 'function'
+              ? new Intl.DisplayNames([language], {type:'region'}).of(order.country) : order.country;
+            const term = new Intl.NumberFormat(language,{style:'unit',unit:'day',unitDisplay:'long'}).format(order.termHours / 24);
+            details.append(node('p',[country,term,order.units+' IP'].join(' · ')));
+          }
           const actions = node('div',null,'demo-links');
           actions.append(link("設定プレビュー",url('/dashboard/'+serviceRoutes[order.productId],{order:order.id})),
             link("使用を表示し、シミュレーションする",url('/dashboard/usage',{order:order.id}),'button'));

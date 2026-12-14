@@ -669,7 +669,7 @@
   "From $0.50/GB": "Dès $0.50/GB",
   "From $0.55/IP": "Dès $0.55/IP",
   "From $1.00/GB": "Dès $1.00/GB",
-  "From $11.25/IP": "Dès $11.25/IP",
+  "From $9.00/IP": "Dès $9.00/IP",
   "From $15.00/hour": "Dès $15.00/h",
   "From $36.00/IP": "Dès $36.00/IP",
   "From $6.00/IP": "Dès $6.00/IP",
@@ -1792,5 +1792,13 @@
   "static residential proxies": "Proxys résidentielles statiques",
   "· Credentials supplied.": "· Pouvoirs fournis.",
   "· Sample": "· Échantillon",
-  "← Back to sign in": "← Retour à la connexion"
+  "← Back to sign in": "← Retour à la connexion",
+  "AI Dedicated Line · Sample plan": "Ligne dédiée à l’IA · Exemple de forfait",
+  "Open dashboard ↗": "Ouvrir le tableau de bord ↗",
+  "Choose a plan ↗": "Choisir une offre ↗",
+  "Sign in ↗": "Se connecter ↗",
+  "Open demo dashboard ↗": "Ouvrir la démo ↗",
+  "You’ll enter the dashboard with a demo account. No authorization is required and no third-party account information is accessed.": "Vous accéderez au tableau de bord avec un compte de démonstration. Aucune autorisation ne sera demandée et aucune donnée de votre compte externe ne sera consultée.",
+  "United States-AI Optimized Route": "États-Unis-Route optimisée pour l’IA",
+  "Cancel": "Annuler"
 }

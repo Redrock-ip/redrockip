@@ -1,7 +1,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import argparse, html, json, re
-from pricing_display import coverage, starting_price
+from pricing_display import ai_entry, ai_rate, coverage, starting_price
 from purchase_display import build_purchase_data
 
 parser=argparse.ArgumentParser(description='Build the shared workspace pages, including CDK management.')
@@ -17,7 +17,8 @@ pages={
  'usage':('用量统计','workspace-records')
 }
 service_products = {item['route']: item for item in json.loads((ROOT/'catalog-products.json').read_text())}
-purchase_date = build_purchase_data(ROOT, service_products.values())
+ai_page = json.loads((ROOT/'data/product-pages.json').read_text())['ai']
+ai_plan = ai_entry(ROOT)
 for route, product in service_products.items():
     pages[route] = (product['name'], 'workspace-service')
 routes={
@@ -40,6 +41,7 @@ for product in pricing_reference['products']:
     zh_region, en_region = coverage(product)
     price_labels[product['id']] = {'starting': zh_price, 'region': zh_region}
     price_translations.update({zh_price: en_price, zh_region: en_region})
+price_labels['ai'] = {'starting': ai_rate(ROOT) + ' 起', 'region': '美国-AI优化线路'}
 purchase_script = DIST/'workspace-purchase.js'
 purchase_source = purchase_script.read_text()
 purchase_source, count = re.subn(
@@ -84,6 +86,31 @@ widget=(ROOT/'contact-widget-template.html').read_text()
 widget=widget.replace('src="contact-widget.js', 'src="/contact-widget.js').replace('src="assets/','src="/assets/').replace('href="assets/','href="/assets/')
 aside=aside.replace('src="assets/','src="/assets/')
 
+# Use the navigation order, labels and SVGs directly so tabs cannot drift from the sidebar.
+purchase_routes = {**service_products, ai_page['slug']: {
+    'id': 'ai', 'en': 'AI DEDICATED LINE', 'desc': ai_page['zh']['menu'],
+}}
+purchase_products, purchase_tabs = [], []
+for route, icon, name in re.findall(
+    r'<a [^>]*href="/dashboard/([a-z-]+)"[^>]*>(<svg\b.*?</svg>)<span>([^<]+)</span></a>', aside, re.S
+):
+    if route not in purchase_routes:
+        continue
+    item = purchase_routes[route]
+    key = item['id']
+    selected = not purchase_tabs
+    purchase_products.append({**item, 'name': name})
+    icon = icon.replace('class="workspace-feature-icon"', 'class="product-icon"')
+    purchase_tabs.append(
+        f'<button class="ws-purchase-tab" id="purchase-tab-{key}" type="button" role="tab" '
+        f'data-purchase-tab="{key}" aria-controls="purchase-product-panel" '
+        f'aria-selected="{str(selected).lower()}" tabindex="{0 if selected else -1}">'
+        f'<span aria-hidden="true">{icon}</span><span>{html.escape(name)}</span></button>'
+    )
+if len(purchase_tabs) != len(purchase_routes) or {p['id'] for p in purchase_products} != set(price_labels):
+    raise ValueError('Purchase products, sidebar and price index must match')
+purchase_date = build_purchase_data(ROOT, purchase_products)
+
 # These services share the IP table, with the term and price of their own plan.
 line_pages = {
     'ai-dedicated-line': ('ai', 'AI DEDICATED LINE', '管理您的 AI 专线代理'),
@@ -98,7 +125,7 @@ plans = {item['id']: item['entry_plan'] for item in pricing_reference['products'
 
 def render_lines(key, label, content):
     code, heading, subtitle = line_pages[key]
-    plan = plans[code] if code != 'ai' else {'unit_price': 11.25, 'duration': {'days': 30}}
+    plan = plans[code] if code != 'ai' else {'unit_price': ai_plan['unitPrice'], 'duration': {'days': ai_plan['days']}}
     price = round(plan['unit_price'] * 100)
     days = plan['duration']['days']
     variant = 'datacenter' if code == 'datacenter' else 'standard'
@@ -160,7 +187,7 @@ for key,(label,style) in pages.items():
     document='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="robots" content="noindex"><title>LABEL · RED ROCK</title><meta name="description" content="RED ROCK LABEL设计预览。"><link rel="icon" href="/assets/logo.jpg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/dashboard.css?v=black-background"><link rel="stylesheet" href="/workspace-pages.css?v=black-background"><link rel="stylesheet" href="/STYLE.css"><link rel="stylesheet" href="/contact-widget.css?v=contact-fade"></head><body class="workspace-page workspace-extension"><a class="skip-link" href="#main">跳转到控制台内容</a>ASIDE<button class="workspace-overlay" id="workspace-overlay" type="button" aria-label="关闭导航" tabindex="-1" hidden></button><div class="workspace-shell" id="workspace-shell">HEADER<main class="workspace-main" id="main" data-workspace-page="KEY">FRAGMENT</main>FOOTER</div>MOTION<script src="/workspace-shell.js"></script><script src="/workspace-KEY.js"></script>WIDGET</body></html>'''
     content = fragment.read_text()
     if key == 'purchase':
-        content = content.replace('[[PURCHASE_DATE]]', purchase_date)
+        content = content.replace('[[PURCHASE_DATE]]', purchase_date).replace('[[PURCHASE_TABS]]', '\n'.join(purchase_tabs))
         document = document.replace('</head>', '<link rel="stylesheet" href="/payment-preview.css"></head>')
     if key in line_pages:
         content = render_lines(key, label, content)
@@ -181,7 +208,7 @@ for key,(label,style) in pages.items():
         is_resource = mode == 'resources'
         purchase_action = (
             f'\n  <a class="button" href="/dashboard/purchase?tab={product["id"]}&amp;demo=1">'
-            '模拟选购 <span aria-hidden="true">↗</span></a>'
+            '选购套餐 <span aria-hidden="true">↗</span></a>'
         )
         content = content.replace('[[SERVICE_PURCHASE_ACTION]]', purchase_action)
         placeholders = {
@@ -219,7 +246,7 @@ for key,(label,style) in pages.items():
     if key == 'purchase':
         for extension in ['css', 'js']:
             asset = 'workspace-purchase.' + extension
-            document = document.replace(asset + '"', asset + '?v=flags1"')
+            document = document.replace(asset + '"', asset + '?v=ai-terms"')
     (DIST/'dashboard').mkdir(exist_ok=True)
     (DIST/'dashboard'/(key+'.html')).write_text(document)
 print(f"Built {len(pages)} workspace pages with shared navigation.")

@@ -1,6 +1,6 @@
 from pathlib import Path
 import argparse, html, json, re
-from pricing_display import AI_LINE_ICON, PRODUCT_PRICE_GROUPS, coverage, starting_price
+from pricing_display import ai_rate, AI_LINE_ICON, PRODUCT_PRICE_GROUPS, coverage, starting_price
 
 parser = argparse.ArgumentParser(description='Build pricing navigation and the product catalogue price comparison.')
 parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
@@ -59,12 +59,12 @@ def product_path(key, lang):
 def product_copy(key, lang):
     if key == 'ai':
         ai = product_pages['ai']
-        price = ai['starting_price']
+        price = ai_rate(ROOT)
         pairs = (
             (ai['zh']['title'], ai['en']['title']),
             (ai['zh']['menu'], ai['en']['menu']),
             (f'{price} 起', f'From {price}'),
-            ('联系团队确认线路', 'Contact the team to confirm available routes'),
+            ('美国', 'United States'),
         )
     else:
         pairs = ((zh_products[key]['name'], en_products[key]['name']), copy[key],

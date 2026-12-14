@@ -97,7 +97,7 @@
     "desc": "Choose daily static residential plans by location and validity period, and review connection details and expiry times.",
     "tags": [
       "Daily plans",
-      "Static residential"
+      "Static Residential"
     ],
     "scenario": "Residential network access scheduled around task duration",
     "focus": "The selected plan determines validity. Confirm renewal and expiry arrangements in advance.",

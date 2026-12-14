@@ -3,13 +3,13 @@
   const key = 'redrock-preview-journey-v1';
   const initial = () => ({ balanceCents: 2000, nextOrder: 1, orders: [] });
   const products = {
-    dynamic: "Rotierende Residential-Proxys", static: "Statische Residential-Proxys", mobile: "Rotierende mobile Residential-Proxys",
-    datacenter: "Rechenzentrums-Proxys", 'static-daily': "Residential-IP im Tagestarif", live: "Streaming-Leitung",
+    dynamic: "Rotierende Residential-Proxys", mobile: "Rotierende mobile Residential-Proxys", static: "Statische Residential-Proxys", ai: "KI-Leitung",
+    live: "Streaming-Leitung", datacenter: "Rechenzentrums-Proxys", 'static-daily': "Residential-IP im Tagestarif",
     unlimited: "Bandbreitentarife", short: "Residential-Proxys auf Zeit"
   };
   const serviceRoutes = {
-    dynamic: 'proxy-generator', static: 'static-proxies', mobile: 'mobile-generator',
-    datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies', live: 'live-proxies',
+    dynamic: 'proxy-generator', mobile: 'mobile-generator', static: 'static-proxies', ai: 'ai-dedicated-line',
+    live: 'live-proxies', datacenter: 'datacenter-proxies', 'static-daily': 'static-daily-proxies',
     unlimited: 'unlimited-proxies', short: 'short-dynamic-proxies'
   };
   const money = cents => '$' + (cents / 100).toFixed(2);
@@ -48,6 +48,7 @@
       const order = {
         id: 'DEMO-' + String(state.nextOrder).padStart(4, '0'),
         productId, costCents, quotaMB, usedMB: 0, runs: 0,
+        planId: plan.id, units: plan.units || 1, termHours: plan.durationOrder, country: plan.countryCode,
         createdAt: now().toISOString()
       };
       state.balanceCents -= costCents;
@@ -167,7 +168,12 @@
       guideStatus.textContent = "Die Demo wurde zurückgesetzt.";
     } else guideStatus.textContent = message(result);
   });
-  foot.append(link("Demo beenden",prefix+'/dashboard/'+page),reset);
+  const exit = link("Demo beenden",prefix+'/dashboard/'+page);
+  exit.addEventListener('click',() => {
+    const params = new URLSearchParams(selectedPlan());
+    if (params.size) exit.search = params.toString();
+  });
+  foot.append(exit,reset);
   guide.append(foot,guideStatus);
 
   if (page === 'orders' || page === 'usage') {
@@ -199,6 +205,13 @@
           const shipDate = new Date(order.createdAt).toLocaleString(document.documentElement.lang);
           details.append(node('h2',products[order.productId]),
             node('p',order.id+' · '+shipDate),node('p',"Demo-Kauf abgeschlossen · "+money(order.costCents)));
+          if (/^[A-Z]{2}$/.test(order.country) && Number.isSafeInteger(order.termHours) && order.termHours > 0 && order.termHours % 24 === 0 && isCount(order.units)) {
+            const language = document.documentElement.lang;
+            const country = typeof Intl.DisplayNames === 'function'
+              ? new Intl.DisplayNames([language], {type:'region'}).of(order.country) : order.country;
+            const term = new Intl.NumberFormat(language,{style:'unit',unit:'day',unitDisplay:'long'}).format(order.termHours / 24);
+            details.append(node('p',[country,term,order.units+' IP'].join(' · ')));
+          }
           const actions = node('div',null,'demo-links');
           actions.append(link("Konfigurationsvorschau",url('/dashboard/'+serviceRoutes[order.productId],{order:order.id})),
             link("Nutzung anzeigen und simulieren",url('/dashboard/usage',{order:order.id}),'button'));

@@ -162,5 +162,11 @@
   "展开二维码": "Show QR code",
   "收起二维码": "Hide QR code",
   "企业微信二维码待补充。你可以先通过 Telegram 或邮箱联系。": "The WeCom QR code is not yet available. Contact us via Telegram or email in the meantime.",
-  "邮件支持": "Email support"
+  "邮件支持": "Email support",
+  "打开控制台 ↗": "Open dashboard ↗",
+  "选购套餐 ↗": "Choose a plan ↗",
+  "登录 ↗": "Sign in ↗",
+  "进入演示控制台 ↗": "Open demo dashboard ↗",
+  "将以演示账户进入控制台。无需授权，也不会读取你的第三方账户信息。": "You’ll enter the dashboard with a demo account. No authorization is required and no third-party account information is accessed.",
+  ">取消<": ">Cancel<"
 }

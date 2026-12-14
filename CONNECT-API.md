@@ -22,7 +22,7 @@
 | `createOrder` | `{quoteId}` | `{orderId, redirect?}`，按服务端报价生成订单，然后进入订单页或真实支付页 |
 | `createRecharge` | `{amountCents, paymentMethod}`，通道为 `online` 或 `crypto` | `{redirect}`，真实充值订单的支付地址 |
 | `loadPaymentStatus` | `{paymentRef}`，支付返回页传来的查询标识 | `{status, orderId?, totalCents?}`，`status` 为 `pending`、`paid` 或 `failed` |
-| `loadTrafficDetails` | `{productId, from, to, interval}` | 住宅动态代理和移动代理的汇总、趋势、国家分布和目标域名 |
+| `loadTrafficDetails` | `{productId, from, to, interval}` | 动态住宅代理和动态移动住宅的汇总、趋势、国家分布和目标域名 |
 | `loadUsage` | `{productId, days}` | `{rows: [{date, gb}]}`，代理生成页的每日流量 |
 | `loadUnlimitedKeys` | `{}` | `{keys: [{id, label, status?, purchasedAt?}]}`，不限量已购买列表与密钥筛选 |
 | `loadUnlimitedUsage` | `{keyId, range}` | 总流量、上传与下载、带宽、连接数和趋势序列 |
@@ -49,19 +49,20 @@
 
 ## 产品目录和订单
 
-八类产品的 ID 为 `dynamic`、`static`、`mobile`、`datacenter`、`static-daily`、`live`、`unlimited`、`short`。接口按这些产品 ID 提供各自的套餐和可选的 `starting` 文案。价格展示采用 `$` 符号。地区展示使用概括名称。
+购买页与侧栏使用相同的九类产品顺序，依次为 `dynamic`、`mobile`、`static`、`ai`、`live`、`datacenter`、`static-daily`、`unlimited`、`short`。接口按这些产品 ID 提供各自的套餐和可选的 `starting` 文案。价格展示采用 `$` 符号。地区展示使用概括名称。
 
 ```text
 products[] → { id, starting?, plans[] }
-plans[]    → { id, label, quantity, duration, areaKey, area,
+plans[]    → { id, label, countryCode?, quantity, duration, areaKey, area,
                 durationOrder, total, unit, soldOut }
 ```
 
 - `id` 是接口识别的套餐 ID，可用字母、数字、下划线、短横线。每个产品的套餐 ID 在该产品下唯一。
 - `label`、`quantity`、`duration`、`areaKey`、`area`、`unit` 均为字符串。`areaKey` 相同的套餐归为一组，`area` 用于分组的地区概括。产品无地区选择时这两个字段为空串。
 - `durationOrder` 是非负整数，供期限排序与分组。无期限分组时用 `0`。`total` 是非负数，按界面显示的 `$` 单位返回。`soldOut` 是布尔值。
-- 返回全部八类产品。暂时无库存时可返回空的套餐数组或全部售罄的套餐，该产品仍可切换查看，购买操作停用。
-- 普通套餐内的资源数量已计入套餐。静态住宅、数据中心和直播专线按 IP 数量下单，动态不限量的一小时套餐可调小时数。服务端重新校验数量、库存、地区、期限、优惠和结算币种。
+- 地区套餐使用两位大写的 `countryCode` 选择像素国旗。缺省时显示全球图标。
+- 返回全部九类产品。兼容旧版八类目录，缺少 `ai` 时仅 AI 专线停用下单。暂时无库存时可返回空的套餐数组或全部售罄的套餐，该产品仍可切换查看，购买操作停用。
+- 普通套餐内的资源数量已计入套餐。静态住宅、AI 专线、数据中心和直播专线按 IP 数量下单，动态不限量的一小时套餐可调小时数。服务端重新校验数量、库存、地区、期限、优惠和结算币种。
 - 报价需要由服务端绑定当前账号、套餐与有效期。优惠码和最终成交价以此报价为准。确认下单时仅提交 `quoteId`。服务端对订单创建与充值做幂等校验，并根据支付回调确认到账。
 - 账户充值当前界面允许 $10–$2,000。若正式业务规则变更，请同步更新 `dist/dashboard/recharge.html`、`dist/en/dashboard/recharge.html` 和 `release-tools/release-runtime.js` 的范围与文字。
 
@@ -73,15 +74,15 @@ plans[]    → { id, label, quantity, duration, areaKey, area,
 
 ## 代理生成页的流量使用明细
 
-- 住宅动态代理和移动代理在仅配置 `loadUsage` 时仍可展示每日明细表。`productId` 是 `dynamic` 或 `mobile`，`days` 是 7、14 或 30。`date` 为业务时区的 `YYYY-MM-DD`，每天一行，`gb` 为非负数字，单位 GB。该区间无记录时返回 `{rows: []}`。
+- 动态住宅代理和动态移动住宅在仅配置 `loadUsage` 时仍可展示每日明细表。`productId` 是 `dynamic` 或 `mobile`，`days` 是 7、14 或 30。`date` 为业务时区的 `YYYY-MM-DD`，每天一行，`gb` 为非负数字，单位 GB。该区间无记录时返回 `{rows: []}`。
 - 动态不限量的下拉筛选和「已购买列表」使用 `loadUnlimitedKeys`。请返回当前账号可以查看的生效及历史记录。`id` 使用不透明的记录 ID，`label` 返回脱敏后的名称或密钥尾号，不能使用完整密钥。`status` 为可选的本地化状态文本，`purchasedAt` 为带时区的 ISO 时间。
 - `loadUnlimitedUsage` 的 `keyId` 为上述记录 ID 或 `null`。`null` 查询当前账号全部可查密钥，含历史记录。`range` 为 `1h`、`2h`、`24h` 或 `3d`。服务端需要检查当前账号可见范围。
 - 不限量汇总字段为 `totalBytes`、`uploadBytes`、`downloadBytes`、`averageMbps`、`peakMbps`、`maxConnections`。趋势字段 `points` 为数组，每项含 `at`、`bandwidthMbps`、`downloadMbps`、`uploadMbps`、`maxConnections`、`activeConnections`。数值为非负数字。`at` 使用带时区的 ISO 时间，前端按 UTC+8 显示。无记录的区间可返回零值汇总及空的 `points`。
 - 上述接口均可单独启用。密钥清单未接入时，「全部密钥」仍可用，前提是已配置 `loadUnlimitedUsage`。正式包在未收到数据时显示空状态，加载失败可用「刷新」或「重试」。
 
-### 住宅动态代理和移动代理的完整明细
+### 动态住宅代理和动态移动住宅的完整明细
 
-`loadTrafficDetails` 查询当前登录账号的住宅动态代理或移动代理。`productId` 为 `dynamic` 或 `mobile`。`from` 和 `to` 由界面的 UTC+8 时间转换成 ISO UTC 字符串。时间区间须为正数且不超过 30 天。`interval` 为 `hour` 或 `day`。按 UTC+8 划分统计桶并为趋势时间戳提供时区。
+`loadTrafficDetails` 查询当前登录账号的动态住宅代理或动态移动住宅。`productId` 为 `dynamic` 或 `mobile`。`from` 和 `to` 由界面的 UTC+8 时间转换成 ISO UTC 字符串。时间区间须为正数且不超过 30 天。`interval` 为 `hour` 或 `day`。按 UTC+8 划分统计桶并为趋势时间戳提供时区。
 
 | 返回字段 | 格式 |
 | --- | --- |

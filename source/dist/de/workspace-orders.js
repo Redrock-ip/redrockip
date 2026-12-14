@@ -81,7 +81,7 @@
   const fields = [
    ["Auftragsnummer", order.id], ["Produkte", products[order.product]], ["Plankonfiguration", order.specification],
    ["Ort/Notizen", order.location], ["Bestellbetrag", money(order.cents)], ["Zahlungsstatus", order.status === 'paid' ? "Bezahlt" : "Unbezahlt"],
-   ["Zahlungsmethode", order.method], ["Erstellt am", order.date + ' ' + order.time], ["Datenquelle", "Schnittstellenbeispiel, keine echte Transaktion"]
+   ["Zahlungsmethode", order.method], ['Created', order.date + ' ' + order.time], ["Datenquelle", "Schnittstellenbeispiel, keine echte Transaktion"]
   ];
   const list = $('#records-detail-list'); list.replaceChildren();
   fields.forEach(([label, value]) => { const group = make('div'); group.append(make('dt', label), make('dd', value)); list.append(group); });

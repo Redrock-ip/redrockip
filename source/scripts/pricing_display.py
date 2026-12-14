@@ -1,3 +1,6 @@
+import json
+
+
 PRODUCT_PRICE_GROUPS = (
     (('动态住宅', 'Rotating Residential'), ('dynamic', 'mobile', 'unlimited')),
     (('静态住宅', 'Static Residential'), ('static', 'static-daily', 'live', 'ai')),
@@ -42,3 +45,25 @@ def rate(plan):
 def starting_price(product):
     zh, en = rate(lowest_plan(product))
     return f'{zh} 起', f'From {en}'
+
+
+def purchase_catalogue(root):
+    snapshot = json.loads((root / 'data/purchase-plans.json').read_text())
+    products = snapshot['products']
+    # Use the same route grouping as the AI resource screen for this preview.
+    location = '美洲-美国-AI优化线路'
+    products['ai'] = sorted(
+        (plan for plan in products['static'] if plan['locationZh'] == location),
+        key=lambda plan: plan['days'],
+    )
+    products['static'] = [plan for plan in products['static'] if plan['locationZh'] != location]
+    return snapshot
+
+
+def ai_entry(root):
+    plans = purchase_catalogue(root)['products']['ai']
+    return min((plan for plan in plans if not plan['soldOut']), key=lambda plan: plan['unitPrice'])
+
+
+def ai_rate(root):
+    return money(ai_entry(root)['unitPrice']) + '/IP'

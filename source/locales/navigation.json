@@ -60,7 +60,7 @@
   "短效住宅": "Short-Term Residential",
   "数据中心代理": "Datacenter Proxies",
   "直播专线": "Live Connection",
-  "$11.25/IP 起": "From $11.25/IP",
+  "$9.00/IP 起": "From $9.00/IP",
   "联系团队确认线路": "Contact the team to confirm available routes",
   "数据中心与专线": "Datacenter and Dedicated Lines",
   "价格": "Pricing",
@@ -82,5 +82,6 @@
   "接入常见问题": "Setup FAQ",
   "Claude 环境检测": "Claude Environment Check",
   "扫描 11 项浏览器信号，查看地区设置匹配度。": "Scan 11 browser signals and review your regional settings.",
-  "在本机运行，结果仅供参考。": "Local checks for reference only."
+  "在本机运行，结果仅供参考。": "Local checks for reference only.",
+  "美国": "United States"
 }

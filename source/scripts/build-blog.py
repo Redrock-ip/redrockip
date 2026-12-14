@@ -173,7 +173,8 @@ def write_page(relative, language, title, description, main):
     target = base / relative
     seo.update_head(document.find('head'), target.relative_to(dist), production=False)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(html.tostring(document, encoding='unicode', doctype='<!doctype html>') + '\n')
+    markup = html.tostring(document, encoding='unicode', doctype='<!doctype html>')
+    target.write_text(markup.replace(' viewbox=', ' viewBox=') + '\n')
 
 
 for language in ('zh', 'en'):

@@ -10,7 +10,7 @@ from urllib.parse import quote, urljoin, urlsplit
 from lxml import html
 
 from build_seo import SiteSeo
-from pricing_display import AI_LINE_ICON, PRODUCT_PRICE_GROUPS, coverage, lowest_plan, rate
+from pricing_display import ai_rate, AI_LINE_ICON, PRODUCT_PRICE_GROUPS, coverage, lowest_plan, rate
 
 
 def load(root, name):
@@ -187,19 +187,16 @@ def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
     guide = ''
     if product.get('guide'):
         guide = f'<a href="{prefix}/blog/{product["guide"]}">{word("阅读住宅代理指南", "Read the residential proxy guide")}</a>'
-    rate_note = ''
-    rate_value = ''
+    action_href = f'{prefix}/dashboard/purchase?tab={key}&amp;demo=1'
+    action_text = word('查看可选套餐', 'View available plans')
+    rate_note = ' data-release-rate-note'
+    rate_value = f' data-release-rate="{key}" data-release-rate-unit-only'
     terms = ''
     if product.get('consultation'):
-        action_href = f'{prefix}/contact?product={product["slug"]}#company-contact-form'
-        action_text = word('咨询 AI 专线', 'Discuss AI Dedicated Line')
         price = escape(product['starting_price'])
+        guide = f'<a href="{prefix}/contact?product={product["slug"]}#company-contact-form">{word("咨询 AI 专线", "Discuss AI Dedicated Line")}</a>'
     else:
-        action_href = f'{prefix}/dashboard/purchase?tab={key}'
-        action_text = word('查看可选套餐', 'View available plans')
         price = escape(rate(lowest_plan(pricing))[int(en)])
-        rate_note = ' data-release-rate-note'
-        rate_value = f' data-release-rate="{key}" data-release-rate-unit-only'
         locations = escape(coverage(pricing)[int(en)])
         terms = f'''
       <dl class="product-detail-terms" id="plan-overview">
@@ -271,7 +268,8 @@ def detail_markup(key, product, catalog, all_products, pricing, lang, prefix):
 </main>'''
 
 
-def build_catalogue(source, product, lang, prefix):
+def build_catalogue(source, products, lang, prefix):
+    product = products['ai']
     en = lang == 'en'
     word = lambda zh, english: english if en else zh
     item = product[lang]
@@ -287,7 +285,7 @@ def build_catalogue(source, product, lang, prefix):
 <div class="catalog-product-copy"><p>{escape(item["menu"])}</p><div class="catalog-card-tags"><span class="chip">{word('模型 API', 'Model APIs')}</span><span class="chip">{word('专线配置', 'Dedicated Line Setup')}</span></div></div>
 <div class="catalog-product-specs"><div class="catalog-usecase"><h3>{word('使用方向', 'Typical uses')}</h3><p>{uses}</p></div><div class="catalog-billing"><h3>{word('计费与配置', 'Billing &amp; Configuration')}</h3><p>{billing}</p></div></div>
 <details class="catalog-config"><summary>{word('配置前需要确认', 'Before You Configure')} <span aria-hidden="true">+</span></summary><ul>{checks}</ul></details>
-<div class="catalog-product-actions"><a class="text-link" href="mailto:support@redrock-ip.com?subject={subject}" data-open-contact data-contact-product="{title}" aria-haspopup="dialog" aria-controls="contact-dialog">{word('咨询此产品', 'Ask About This Product')} ↗</a><a class="button catalog-purchase-action" href="{path}">{word('查看线路与价格', 'View Route &amp; Pricing')} ↗</a></div>
+<div class="catalog-product-actions"><a class="text-link" href="mailto:support@redrock-ip.com?subject={subject}" data-open-contact data-contact-product="{title}" aria-haspopup="dialog" aria-controls="contact-dialog">{word('咨询此产品', 'Ask About This Product')} ↗</a></div>
 </article>'''
     groups = [(keys[0], labels[int(en)], keys) for labels, keys in PRODUCT_PRICE_GROUPS]
     order = [key for _, _, keys in groups for key in keys]
@@ -306,6 +304,17 @@ def build_catalogue(source, product, lang, prefix):
         markup = re.findall(r'(<article\b[^>]*\bid="([^"]+)"[^>]*>.*?</article>)', match[2], re.S)
         cards = {key: card for card, key in markup}
         cards['ai'] = ai_card
+        # All nine cards have identical destinations and action order.
+        for key, card in cards.items():
+            detail = f'{prefix}/products/{products[key]["slug"]}'
+            contact = re.search(r'<a [^>]*data-open-contact[^>]*>.*?</a>', card, re.S)[0]
+            actions = (
+                f'<div class="catalog-product-actions">'
+                f'<a class="text-link" href="{detail}">{word("了解计费方式", "Review Billing")} ↗</a>'
+                f'{contact}<a class="button catalog-purchase-action" '
+                f'href="{prefix}/dashboard/purchase?tab={key}&amp;demo=1">{word("选购套餐", "Choose a plan")} ↗</a></div>'
+            )
+            cards[key] = re.sub(r'<div class="catalog-product-actions">.*?</div>', lambda _: actions, card, count=1, flags=re.S)
         ordered = [
             re.sub(r'data-product-family="[^"]+"', f'data-product-family="{family}"', cards[key], count=1)
             for family, _, keys in groups for key in keys
@@ -369,6 +378,8 @@ def write_detail(dist, base, prefix, slug, main, seo):
         node.set('class', node.get('class').replace(' is-active', ''))
     for node in document.xpath('//nav[@id="nav"]//a[@href=$url]', url=prefix + '/products/' + slug):
         node.set('aria-current', 'page')
+    for section in document.xpath('//*[@id="nav-pricing-label"]/../..'):
+        section.set('class', 'nav-split is-active')
     for node in document.xpath('//a[@data-language-switch]'):
         node.set('href', ('' if prefix else '/en') + '/products/' + slug)
     target = base / 'products' / (slug + '.html')
@@ -397,6 +408,7 @@ def build(root):
     dist = root / 'dist'
     seo = SiteSeo(root)
     products = load(root, 'data/product-pages.json')
+    products['ai']['starting_price'] = ai_rate(root)
     prices = {item['id']: item for item in load(root, 'data/pricing-reference.json')['products']}
     logos = load(root, 'data/home-website-logos.json')
     catalogues = {'zh': load(root, 'catalog-products.json'), 'en': load(root, 'locales/catalog-products.en.json')}
@@ -407,7 +419,7 @@ def build(root):
             path = base / (name + '.html')
             source = link_products(path.read_text(encoding='utf-8'), products, prefix, name == 'products')
             if name == 'products':
-                source = build_catalogue(source, products['ai'], lang, prefix)
+                source = build_catalogue(source, products, lang, prefix)
             else:
                 source = update_homepage(source, lang, logos, products['ai'])
             path.write_text(source, encoding='utf-8')

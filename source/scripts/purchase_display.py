@@ -3,6 +3,8 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from pricing_display import purchase_catalogue
+
 
 # Use the source location before translating the label. Product IDs do not
 # encode a country consistently (some start with a continent or carrier).
@@ -22,7 +24,7 @@ def plan_country(location):
 
 
 def build_purchase_data(root, products):
-    snapshot = json.loads((root/'data/purchase-plans.json').read_text())
+    snapshot = purchase_catalogue(root)
     stamp = datetime.fromisoformat(snapshot['checked_at_utc']).astimezone(ZoneInfo('Asia/Shanghai'))
     translations = {}
     areas = {

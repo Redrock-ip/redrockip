@@ -19,6 +19,25 @@ def page(relative):
 
 
 class CatalogueTest(unittest.TestCase):
+    def test_shared_proxy_client_picker(self):
+        routes = ('static-proxies', 'static-daily-proxies', 'datacenter-proxies',
+                  'ai-dedicated-line', 'live-proxies')
+        for lang in LANGUAGES:
+            for route in routes:
+                with self.subTest(locale=lang, route=route):
+                    doc = page(Path(lang) / 'dashboard' / (route + '.html'))
+                    self.assertEqual(doc.xpath('//*[@id="ai-address"]//button/@class'),
+                                     ['ai-icon ai-copy', 'ai-icon ai-qr'])
+                    self.assertEqual(doc.xpath('//*[@id="ai-qr"]//*[@role="tab"]/@id'),
+                                     ['qr-sr', 'qr-nb', 'qr-v2', 'qr-clash'])
+                    self.assertEqual(len(doc.xpath('//*[@id="ai-clash"]//button')), 2)
+                    self.assertFalse(doc.xpath('//*[@id="ai-more" or @class="dc-link" or @data-clash]'))
+                    self.assertEqual(len(doc.xpath('//*[@id="ai-row"]//td')),
+                                     len(doc.xpath('//*[@id="ai-scroll"]//th')))
+                    if route == 'datacenter-proxies':
+                        self.assertTrue(doc.xpath('//*[@id="dc-all"]'))
+                        self.assertTrue(doc.xpath('//*[@id="dc-batch"]'))
+
     def test_product_destinations(self):
         for lang in LANGUAGES:
             with self.subTest(locale=lang):

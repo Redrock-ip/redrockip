@@ -129,11 +129,8 @@ def render_lines(key, label, content):
     price = round(plan['unit_price'] * 100)
     days = plan['duration']['days']
     variant = 'datacenter' if code == 'datacenter' else 'standard'
-    sections = {variant}
-    if variant == 'standard':
-        sections.add('daily' if code == 'static-daily' else 'chooser')
-    content = re.sub(r'<!-- (standard|datacenter|daily|chooser) -->(.*?)<!-- end -->',
-                     lambda m: m[2] if m[1] in sections else '', content, flags=re.S)
+    content = re.sub(r'<!-- (standard|datacenter) -->(.*?)<!-- end -->',
+                     lambda m: m[2] if m[1] == variant else '', content, flags=re.S)
     if variant == 'datacenter':
         catalog = json.loads((ROOT/'data/purchase-plans.json').read_text())['products'][code]
         rates = {row['days']: round(row['unitPrice'] * 100) for row in catalog
@@ -191,7 +188,7 @@ for key,(label,style) in pages.items():
         document = document.replace('</head>', '<link rel="stylesheet" href="/payment-preview.css"></head>')
     if key in line_pages:
         content = render_lines(key, label, content)
-        revision = 'qr-popovers'
+        revision = 'client-picker'
         document = document.replace('/STYLE.css"', f'/STYLE.css?v={revision}"')
         document = document.replace('src="/workspace-KEY.js"', f'src="/workspace-ai.js?v={revision}"')
         document = document.replace('data-workspace-page="KEY"', f'data-workspace-page="{key}" data-service-mode="resources" data-service-product="{line_pages[key][0]}"')

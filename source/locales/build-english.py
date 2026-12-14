@@ -65,7 +65,7 @@ source_pages = sorted(p for p in DIST.rglob('*.html') if p.relative_to(DIST).par
 loading_css = '<link data-navigation-loading rel="stylesheet" href="/loading-spinner.css">'
 loading_script = '<script data-navigation-loading src="/navigation-loading.js"></script>'
 loading_excluded = {'dashboard/purchase', 'payment-preview', 'payment-options', 'loading-options'}
-shared_scripts = {'language-switch.js', 'residential-world.js', 'mesa-scenes.js', 'mesa-cast.js', 'workspace-ai.js', 'workspace-setup.js', 'workspace-select.js', 'qrcode-generator.js', 'export-sheet.js'}
+shared_scripts = {'language-switch.js', 'residential-world.js', 'mesa-scenes.js', 'mesa-cast.js', 'workspace-ai.js', 'workspace-setup.js', 'workspace-select.js', 'qrcode-generator.js', 'export-sheet.js', 'clash-profile.js', 'js-yaml.js'}
 for page in source_pages:
     relative = page.relative_to(DIST)
     route = '' if relative.as_posix() == 'index.html' else relative.with_suffix('').as_posix()

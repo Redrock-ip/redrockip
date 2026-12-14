@@ -31,8 +31,6 @@
 <!-- end --><!-- datacenter -->      <thead><tr>
         <th scope="col"><input type="checkbox" id="dc-all" aria-label="选择当前页"></th>
         <th scope="col">位置</th><th scope="col">到期时间</th><th scope="col">原始 IP</th>
-        <th scope="col"><span class="dc-wide">Shadowrocket </span><span class="dc-wide">二维码</span><span class="dc-narrow">QR</span></th>
-        <th scope="col"><span class="dc-wide">Nekobox </span><span class="dc-wide">二维码</span><span class="dc-narrow">QR</span></th>
         <th scope="col">备注</th><th scope="col">操作</th>
       </tr></thead>
 <!-- end -->      <tbody id="ai-rows"></tbody>
@@ -47,42 +45,40 @@
   <tr>
 <!-- standard -->    <td></td><td></td><td><time></time></td><td></td><td></td><td></td>
 <!-- end --><!-- datacenter -->    <td><input type="checkbox" class="dc-select" aria-label="选择"></td>
-    <td></td><td><time></time></td><td><code class="dc-ip"></code></td>
-    <td><button class="dc-link" type="button" aria-label="Shadowrocket" aria-haspopup="dialog"><span class="dc-wide">Shadowrocket</span><span class="dc-narrow">SR</span></button></td>
-    <td><button class="dc-link" type="button" aria-label="Nekobox" aria-haspopup="dialog"><span class="dc-wide">Nekobox</span><span class="dc-narrow">NB</span></button></td>
+    <td></td><td><time></time></td><td></td>
 <!-- end -->    <td><button type="button" class="ai-note" title="点击编辑" aria-label="编辑备注"></button></td>
-    <td><div class="ai-actions"><!-- standard --><button type="button" class="ws-button" data-devices>查看设备</button><!-- end --><!-- datacenter --><button type="button" class="ws-button" data-copy aria-label="复制"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span class="dc-wide">复制</span></button><!-- end --><button type="button" class="ws-button" data-renew>续费</button></div></td>
+    <td><div class="ai-actions"><!-- standard --><button type="button" class="ws-button" data-devices>查看设备</button><!-- end --><button type="button" class="ws-button" data-renew>续费</button></div></td>
   </tr>
 </template>
-<!-- standard --><template id="ai-address">
+<template id="ai-address">
   <div class="ai-address">
     <span></span>
     <button class="ai-icon ai-copy" type="button" aria-label="复制" title="复制"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
-<!-- end --><!-- chooser -->    <button class="ai-icon ai-qr" type="button" aria-label="二维码" title="二维码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h4v4m-4 0h.1M21 14v2m0 4v1"/></svg></button>
-<!-- end --><!-- standard -->  </div>
-</template>
-<!-- end --><!-- daily --><template id="ai-daily">
-  <div class="daily-qr">
-    <button type="button" class="ai-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h4v4m-4 0h.1M21 14v2m0 4v1"/></svg>Shadowrocket</button>
-    <button type="button" class="daily-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="ai-more">更多二维码<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="ai-icon ai-qr" type="button" aria-label="二维码" title="二维码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h4v4m-4 0h.1M21 14v2m0 4v1"/></svg></button>
   </div>
 </template>
-<div class="qr-pop" id="ai-more" role="dialog" aria-label="更多二维码" popover="manual" hidden>
-  <button type="button">Shadowrocket</button>
-  <button type="button">Nekobox</button>
-</div>
-<!-- end --><template id="ai-edit">
+<template id="ai-edit">
   <form class="ws-field ai-edit"><input aria-label="编辑备注" maxlength="120" autocomplete="off"><button type="submit" class="ws-button">保存</button><button type="button" class="ws-button">取消</button></form>
 </template>
 <div class="qr-pop" id="ai-qr" role="dialog" aria-labelledby="ai-qr-title" popover="manual" hidden>
   <span id="ai-qr-title" hidden>二维码</span>
-<!-- chooser -->  <div class="ai-options" role="tablist" aria-labelledby="ai-qr-title">
+  <div class="ai-options" role="tablist" aria-labelledby="ai-qr-title">
     <button type="button" role="tab" id="qr-sr" aria-controls="ai-code" aria-selected="true">Shadowrocket</button>
     <button type="button" role="tab" id="qr-nb" aria-controls="ai-code" aria-selected="false" tabindex="-1">Nekobox</button>
     <button type="button" role="tab" id="qr-v2" aria-controls="ai-code" aria-selected="false" tabindex="-1">V2ray</button>
+    <button type="button" role="tab" id="qr-clash" aria-controls="ai-code" aria-selected="false" tabindex="-1">Clash</button>
   </div>
-<!-- end -->  <div id="ai-code"></div>
+  <div id="ai-code" role="tabpanel"></div>
 </div>
+<template id="ai-clash">
+  <div class="ai-clash">
+    <strong id="ai-clash-title">Clash Verge Rev / Mihomo</strong>
+    <div class="ai-clash-meta"><span data-protocol></span><span data-access></span></div>
+    <button class="ws-button primary" type="button" data-download disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 YAML</button>
+    <button class="ws-button" type="button" data-copy-config disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>复制配置</button>
+    <p role="status">配置在本机生成，含代理凭证，请妥善保管。</p>
+  </div>
+</template>
 <!-- standard --><dialog class="ws-dialog" id="ai-devices" aria-labelledby="ai-devices-title">
   <div class="ai-title-row"><h2 id="ai-devices-title">设备管理</h2><button type="button" class="ai-close" aria-label="关闭">×</button></div>
   <p class="ai-which"></p>
@@ -110,6 +106,10 @@
   </form>
 </dialog>
 <template id="ai-labels">
+  <span data-key="original">原始 IP</span><span data-key="gateway">网关</span>
+  <span data-key="invalidNode">请检查接入地址、端口及协议，仅支持 HTTP 和 SOCKS5。</span>
+  <span data-key="copyFailed">无法复制，请允许剪贴板访问或下载 YAML。</span>
+  <span data-key="downloading">已发起下载，请妥善保管配置文件。</span>
 <!-- datacenter -->  <span data-key="batch">批量续费代理</span><span data-key="days">选择天数</span>
   <span data-key="selected">已选择 {count} 个代理</span><span data-key="extended">已模拟续费 90 天。</span>
 <!-- end -->  <span data-key="us">美国</span><span data-key="copied">已复制</span><span data-key="select">已选中文本，请手动复制。</span>

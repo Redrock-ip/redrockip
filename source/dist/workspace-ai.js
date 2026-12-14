@@ -93,104 +93,106 @@
     }
   }
 
-  // One anchored QR preview per table. Daily plans also have a client menu.
-  const qrPanel = $('qr'), morePanel = $('more'), qrCode = $('code');
+  // Every proxy list uses the same picker, anchored to the chosen address.
+  const qrPanel = $('qr'), qrCode = $('code');
   const qrButtons = Array.from(qrPanel.querySelectorAll('[role=tab]'));
-  const chooser = qrButtons.length > 0;
-  let qrAnchor, moreAnchor, moreFormats, hoverTimer, pinned;
-  let qrFormats = [], qrIndex = 0;
-  if (chooser) qrCode.setAttribute('role', 'tabpanel');
+  const clashIndex = qrButtons.indexOf(document.getElementById('qr-clash'));
+  let qrAnchor = null, qrFormats = [], qrIndex = 0;
 
-  function placePanel(panel, anchor) {
-    const center = panel === qrPanel && chooser;
-    const target = anchor.getBoundingClientRect();
-    // Keep a nested preview clear of the other client in the daily menu.
-    const edge = morePanel?.contains(anchor) ? morePanel.getBoundingClientRect() : target;
-    const w = panel.offsetWidth, h = panel.offsetHeight;
+  function placePanel() {
+    const target = qrAnchor.getBoundingClientRect();
+    const w = qrPanel.offsetWidth, h = qrPanel.offsetHeight;
     const width = document.documentElement.clientWidth || innerWidth;
     const height = document.documentElement.clientHeight || innerHeight;
-    const gap = 4, pad = center ? 16 : 8;
-    const above = edge.top - gap - pad, below = height - edge.bottom - gap - pad;
-    const top = center ? above >= h || above > below : below < h && above > below;
-    const x = target.left + (center ? (target.width - w) / 2 : 0);
-    const y = top ? edge.top - gap - h : edge.bottom + gap;
-    panel.style.left = Math.max(pad, Math.min(x, width - w - pad)) + 'px';
-    panel.style.top = Math.max(pad, Math.min(y, height - h - pad)) + 'px';
-    panel.dataset.side = top ? 'top' : 'bottom';
-  }
-  function reveal(panel, anchor) {
-    anchor.setAttribute('aria-expanded', 'true');
-    panel.hidden = false;
-    panel.showPopover?.();
-    placePanel(panel, anchor);
-  }
-  function dismiss(panel, anchor) {
-    if (!anchor) return;
-    anchor.setAttribute('aria-expanded', 'false');
-    panel.hidePopover?.();
-    panel.hidden = true;
+    const gap = 4, pad = 16;
+    const above = target.top - gap - pad, below = height - target.bottom - gap - pad;
+    const top = above >= h || above > below;
+    const x = target.left + (target.width - w) / 2;
+    const y = top ? target.top - gap - h : target.bottom + gap;
+    qrPanel.style.left = Math.max(pad, Math.min(x, width - w - pad)) + 'px';
+    qrPanel.style.top = Math.max(pad, Math.min(y, height - h - pad)) + 'px';
+    qrPanel.dataset.side = top ? 'top' : 'bottom';
   }
   function closeQR() {
-    clearTimeout(hoverTimer);
-    dismiss(qrPanel, qrAnchor);
+    if (!qrAnchor) return;
+    qrAnchor.setAttribute('aria-expanded', 'false');
+    qrPanel.hidePopover?.();
+    qrPanel.hidden = true;
     qrAnchor = null;
     qrFormats = [];
-    pinned = false;
     qrCode.replaceChildren();
-  }
-  function closePanels() {
-    closeQR();
-    dismiss(morePanel, moreAnchor);
-    moreAnchor = moreFormats = null;
+    qrCode.removeAttribute('data-clash');
+    qrPanel.setAttribute('aria-labelledby', 'ai-qr-title');
   }
   function followAnchor() {
-    const trigger = moreAnchor || qrAnchor;
-    if (!trigger) return;
-    const rect = trigger.getBoundingClientRect(), clip = $('scroll').getBoundingClientRect();
-    if (!trigger.isConnected || rect.bottom <= 0 || rect.top >= innerHeight ||
-        rect.right <= Math.max(0, clip.left) || rect.left >= Math.min(innerWidth, clip.right)) return closePanels();
-    if (moreAnchor) placePanel(morePanel, moreAnchor);
-    if (qrAnchor) placePanel(qrPanel, qrAnchor);
+    if (!qrAnchor) return;
+    const rect = qrAnchor.getBoundingClientRect(), clip = $('scroll').getBoundingClientRect();
+    if (!qrAnchor.isConnected || rect.bottom <= 0 || rect.top >= innerHeight ||
+        rect.right <= Math.max(0, clip.left) || rect.left >= Math.min(innerWidth, clip.right)) return closeQR();
+    placePanel();
   }
   document.addEventListener('scroll', followAnchor, true);
   window.addEventListener('resize', followAnchor);
-  if (window.ResizeObserver) {
-    const observer = new ResizeObserver(followAnchor);
-    observer.observe(qrPanel);
-    if (morePanel) observer.observe(morePanel);
-  }
+  if (window.ResizeObserver) new ResizeObserver(followAnchor).observe(qrPanel);
   function outside(event) {
-    if (!qrAnchor && !moreAnchor) return;
-    const node = event.target;
-    if (qrPanel.contains(node) || qrAnchor?.contains(node)) return;
-    if (morePanel?.contains(node) || moreAnchor?.contains(node)) {
-      if (qrAnchor) closeQR();
-    } else closePanels();
+    if (qrAnchor && !qrPanel.contains(event.target) && !qrAnchor.contains(event.target)) closeQR();
   }
   document.addEventListener('pointerdown', outside);
   document.addEventListener('click', outside, true);
   document.addEventListener('focusin', outside);
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !(qrAnchor || moreAnchor)) return;
+    if (event.key !== 'Escape' || !qrAnchor) return;
     event.preventDefault();
-    const anchor = qrAnchor || moreAnchor;
-    if (qrAnchor) closeQR();
-    else closePanels();
+    const anchor = qrAnchor;
+    closeQR();
     anchor.focus({preventScroll:true});
   });
+
+  async function showClash(selection) {
+    const view = fragment('clash');
+    const download = view.querySelector('[data-download]');
+    const copyConfig = view.querySelector('[data-copy-config]');
+    const status = view.querySelector('[role=status]');
+    const access = selection.key === 'directIp' ? labels.gateway : labels.original;
+    view.querySelector('[data-access]').textContent = [access, selection.region].join(' · ');
+    qrCode.append(view);
+    qrPanel.setAttribute('aria-labelledby', 'ai-clash-title');
+    let clash, profile;
+    try { clash = await import('/assets/clash-profile.js'); }
+    catch { status.textContent = labels.failed; return; }
+    if (!qrCode.contains(view)) return;
+    try { profile = clash.createProfile(selection); }
+    catch { status.textContent = labels.invalidNode; return; }
+    view.querySelector('[data-protocol]').textContent = profile.protocol;
+    download.disabled = copyConfig.disabled = false;
+    download.addEventListener('click', () => {
+      try {
+        clash.downloadProfile(profile);
+        status.textContent = labels.downloading;
+      } catch { status.textContent = labels.failed; }
+    });
+    copyConfig.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(profile.serialize());
+        status.textContent = labels.copied;
+      } catch { status.textContent = labels.copyFailed; }
+    });
+  }
 
   // Encode locally, with no QR service requests or credentials in the URL bar.
   async function showQR(index) {
     qrIndex = index;
-    if (chooser) {
-      qrButtons.forEach((button,i) => {
-        button.setAttribute('aria-selected', String(i === index));
-        button.tabIndex = i === index ? 0 : -1;
-      });
-      qrCode.setAttribute('aria-labelledby', qrButtons[index].id);
-    }
+    qrButtons.forEach((button,i) => {
+      button.hidden = !qrFormats[i];
+      button.setAttribute('aria-selected', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    qrCode.setAttribute('aria-labelledby', qrButtons[index].id);
     const payload = qrFormats[index];
     qrCode.replaceChildren();
+    qrCode.toggleAttribute('data-clash', index === clashIndex);
+    if (index === clashIndex) return showClash(payload);
+    qrPanel.setAttribute('aria-labelledby', 'ai-qr-title');
     try {
       const {default: qrcode} = await import('/assets/vendor/qrcode-generator.js');
       if (qrFormats[index] !== payload || qrIndex !== index) return;
@@ -198,9 +200,9 @@
       code.addData(payload);
       code.make();
       // Draw complete modules at high resolution. The white surround is in CSS.
-      const size = code.getModuleCount(), unit = Math.ceil((chooser ? 400 : 300)/size);
+      const size = code.getModuleCount(), unit = Math.ceil(400/size);
       const canvas = document.createElement('canvas');
-      const name = chooser ? qrButtons[index].textContent : qrAnchor.getAttribute('aria-label') || qrAnchor.textContent;
+      const name = qrButtons[index].textContent;
       canvas.setAttribute('aria-label', name + ' ' + $('qr-title').textContent);
       canvas.setAttribute('role','img');
       canvas.width = canvas.height = unit*size;
@@ -218,73 +220,32 @@
   qrButtons.forEach((button,i) => {
     button.addEventListener('click', () => showQR(i));
     button.addEventListener('keydown', event => {
-      const count = qrButtons.length;
-      const next = {ArrowLeft:(i+count-1)%count, ArrowRight:(i+1)%count, Home:0, End:count-1}[event.key];
+      const available = qrButtons.filter(tab => !tab.hidden);
+      const count = available.length, current = available.indexOf(button);
+      const next = {ArrowLeft:(current+count-1)%count, ArrowRight:(current+1)%count, Home:0, End:count-1}[event.key];
       if (next == null) return;
       event.preventDefault();
-      qrButtons[next].focus({preventScroll:true});
-      showQR(next);
+      available[next].focus({preventScroll:true});
+      showQR(qrButtons.indexOf(available[next]));
     });
   });
-  function openQR(target, index, formats, hover = false) {
-    clearTimeout(hoverTimer);
-    if (qrAnchor === target) {
-      if (!hover && pinned) closeQR();
-      else if (!hover) pinned = true;
-      return;
-    }
-    if (morePanel?.contains(target)) closeQR();
-    else closePanels();
-    qrAnchor = target;
-    pinned = !hover;
-    qrFormats = formats;
-    showQR(index);
-    reveal(qrPanel, target);
-    if (chooser) qrButtons[index].focus({preventScroll:true});
-  }
-  function leavePreview() {
-    clearTimeout(hoverTimer);
-    if (!pinned) hoverTimer = setTimeout(closeQR, 80);
-  }
-  function bindQR(button, index, formats) {
+  function bindQR(button, formats) {
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-expanded','false');
     button.setAttribute('aria-controls',qrPanel.id);
-    const links = () => formats || moreFormats;
-    button.addEventListener('click', () => openQR(button,index,links()));
-    if (!morePanel) return;
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => openQR(button,index,links(),true), 80);
+    button.addEventListener('click', () => {
+      if (qrAnchor === button) return closeQR();
+      closeQR();
+      qrAnchor = button;
+      qrFormats = formats;
+      const index = formats.findIndex(Boolean);
+      showQR(index);
+      button.setAttribute('aria-expanded', 'true');
+      qrPanel.hidden = false;
+      qrPanel.showPopover?.();
+      placePanel();
+      qrButtons[index].focus({preventScroll:true});
     });
-    button.addEventListener('pointerleave', leavePreview);
-  }
-  if (morePanel) {
-    qrPanel.addEventListener('pointerenter', () => clearTimeout(hoverTimer));
-    qrPanel.addEventListener('pointerleave', leavePreview);
-    const icon = $('daily').content.querySelector('.ai-qr svg');
-    morePanel.querySelectorAll('button').forEach((btn,i) => {
-      btn.append(icon.cloneNode(true));
-      bindQR(btn,i);
-    });
-  }
-  function dailyLinks(cell, formats, transit) {
-    const links = fragment('daily'), more = links.querySelector('.daily-more');
-    const sr = links.querySelector('.ai-qr');
-    bindQR(sr,0,formats);
-    more.addEventListener('click', () => {
-      const collapse = moreAnchor === more;
-      closePanels();
-      if (collapse) return;
-      moreFormats = formats;
-      moreAnchor = more;
-      const clients = morePanel.querySelectorAll('button');
-      clients[1].hidden = !transit;
-      reveal(morePanel,more);
-      clients[0].focus({preventScroll:true});
-    });
-    cell.append(links);
   }
 
   function qrLinks(value, location) {
@@ -300,16 +261,34 @@
       'socks://' + encoded + '#' + tag
     ];
   }
-  function address(cell, value, location, transit) {
+  function addressText(value) {
+    if (!value || typeof value === 'string') return value;
+    return [value.server || value.host || value.ip, value.port].filter(Boolean).join(':');
+  }
+  function clientFormats(item, key, number) {
+    // Preserve the expiry date in existing datacenter QR labels.
+    const location = datacenter ? region(item) + '-' + expires(item).slice(0,10) : region(item);
+    const value = item[key];
+    const formats = (typeof value === 'string' && qrLinks(value, location)) || [];
+    if (value && key !== 'outIp') {
+      formats[clashIndex] = {
+        item, key, number, region:region(item),
+        product:document.querySelector('#main h1').textContent.trim()
+      };
+    }
+    return formats;
+  }
+  function address(cell, item, key, number) {
+    const value = addressText(item[key]);
     if (!value) { cell.textContent = '—'; return; }
     const box = fragment('address'), span = box.querySelector('span');
+    box.dataset.address = key;
     span.textContent = value;
     box.querySelector('.ai-copy').addEventListener('click', () => copy(span));
     cell.append(box);
-    const formats = qrLinks(value,location), qr = box.querySelector('.ai-qr');
-    if (!formats) qr?.remove();
-    else if (morePanel) dailyLinks(cell,formats,transit);
-    else bindQR(qr,0,formats);
+    const formats = clientFormats(item,key,number), qr = box.querySelector('.ai-qr');
+    if (formats.length) bindQR(qr,formats);
+    else qr.remove();
   }
 
   function editNote(button, item) {
@@ -365,7 +344,7 @@
       finally { button.disabled = false; }
     });
   }
-  function datacenterFields(row, item) {
+  function datacenterFields(row, item, number) {
     const select = row.querySelector('.dc-select');
     select.checked = selected.has(item.id);
     select.setAttribute('aria-label', select.getAttribute('aria-label') + ' ' + String(item.ip || item.id).split(':')[0]);
@@ -375,24 +354,16 @@
       updateSelection();
     });
     row.cells[1].textContent = region(item);
-    const ip = row.querySelector('.dc-ip');
-    ip.textContent = item.ip || '—';
-    const copyButton = row.querySelector('[data-copy]');
-    copyButton.disabled = !item.ip;
-    copyButton.addEventListener('click', () => copy(ip));
-    const formats = qrLinks(item.ip || '', region(item) + '-' + expires(item).slice(0,10));
-    row.querySelectorAll('.dc-link').forEach((button,index) => {
-      if (!formats) button.replaceWith('—');
-      else bindQR(button,index,formats);
-    });
+    address(row.cells[3],item,'ip',number);
   }
-  function makeRow(item) {
+  function makeRow(item, index) {
     const row = fragment('row'), cells = row.cells;
-    if (datacenter) datacenterFields(row,item);
+    const number = (page-1)*pageSize + index + 1;
+    if (datacenter) datacenterFields(row,item,number);
     else {
       cells[0].textContent = region(item);
       cells[1].textContent = typeName(item);
-      [item.outIp, item.ip, item.directIp].forEach((value,i) => address(cells[i+3],value,region(item),i === 2));
+      ['outIp', 'ip', 'directIp'].forEach((key,i) => address(cells[i+3],item,key,number));
       const devices = row.querySelector('[data-devices]');
       devices.disabled = !provider.devices;
       devices.addEventListener('click', () => openDevices(item));
@@ -418,7 +389,7 @@
     return row;
   }
   function render() {
-    closePanels();
+    closeQR();
     const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.max(1, Math.min(totalPages, page));
     $('rows').replaceChildren(...visibleRows().map(makeRow));
@@ -475,7 +446,7 @@
   $('next').addEventListener('click', () => { page++; render(); });
   $('export').addEventListener('click', () => {
     const columns = Array.from($('scroll').querySelectorAll('th'), th => th.textContent);
-    const header = datacenter ? [1,2,3,6].map(i => columns[i]) : columns.slice(0,-1);
+    const header = columns.slice(datacenter ? 1 : 0, -1);
     const lines = matches.map(row => datacenter ? [region(row),expires(row),row.ip,row.remark] :
       [region(row), typeName(row), expires(row), row.outIp, row.ip, row.directIp, row.remark]);
     const quote = value => {

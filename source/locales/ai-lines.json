@@ -1,4 +1,60 @@
 {
+  "网关": {
+    "en": "Gateway",
+    "zh-hant": "閘道",
+    "ja": "ゲートウェイ",
+    "ko": "게이트웨이",
+    "fr": "Passerelle",
+    "de": "Gateway"
+  },
+  "下载 YAML": {
+    "en": "Download YAML",
+    "zh-hant": "下載 YAML",
+    "ja": "YAML をダウンロード",
+    "ko": "YAML 다운로드",
+    "fr": "Télécharger le YAML",
+    "de": "YAML herunterladen"
+  },
+  "复制配置": {
+    "en": "Copy Configuration",
+    "zh-hant": "複製設定",
+    "ja": "設定をコピー",
+    "ko": "설정 복사",
+    "fr": "Copier la configuration",
+    "de": "Konfiguration kopieren"
+  },
+  "配置在本机生成，含代理凭证，请妥善保管。": {
+    "en": "Generated locally. Keep this file private as it contains proxy credentials.",
+    "zh-hant": "設定在本機產生，含代理憑證，請妥善保管。",
+    "ja": "端末上で生成します。認証情報を含むため、安全に保管してください。",
+    "ko": "기기에서 생성되며 인증 정보가 포함되어 있으니 안전하게 보관하세요.",
+    "fr": "Ce fichier généré localement contient vos identifiants. Gardez-le privé.",
+    "de": "Lokal erstellt. Diese Datei enthält Zugangsdaten. Bewahren Sie sie sicher auf."
+  },
+  "请检查接入地址、端口及协议，仅支持 HTTP 和 SOCKS5。": {
+    "en": "Check the address, port and protocol. Only HTTP and SOCKS5 are supported.",
+    "zh-hant": "請檢查連線位址、連接埠及協定，僅支援 HTTP 和 SOCKS5。",
+    "ja": "アドレス、ポート、プロトコルを確認してください。HTTP と SOCKS5 のみ対応しています。",
+    "ko": "주소, 포트 및 프로토콜을 확인하세요. HTTP와 SOCKS5만 지원합니다.",
+    "fr": "Vérifiez l’adresse, le port et le protocole. Seuls HTTP et SOCKS5 sont pris en charge.",
+    "de": "Adresse, Port und Protokoll prüfen. Nur HTTP und SOCKS5 werden unterstützt."
+  },
+  "无法复制，请允许剪贴板访问或下载 YAML。": {
+    "en": "Allow clipboard access or download the YAML file.",
+    "zh-hant": "無法複製，請允許存取剪貼簿或下載 YAML。",
+    "ja": "クリップボードへのアクセスを許可するか、YAML をダウンロードしてください。",
+    "ko": "클립보드 접근을 허용하거나 YAML 파일을 다운로드하세요.",
+    "fr": "Autorisez l’accès au presse-papiers ou téléchargez le fichier YAML.",
+    "de": "Zugriff auf die Zwischenablage erlauben oder YAML herunterladen."
+  },
+  "已发起下载，请妥善保管配置文件。": {
+    "en": "Download started. Keep the configuration private.",
+    "zh-hant": "已開始下載，請妥善保管設定檔。",
+    "ja": "ダウンロードを開始しました。設定ファイルは安全に保管してください。",
+    "ko": "다운로드가 시작되었습니다. 설정 파일을 안전하게 보관하세요.",
+    "fr": "Téléchargement lancé. Conservez le fichier en lieu sûr.",
+    "de": "Download gestartet. Bewahren Sie die Datei sicher auf."
+  },
   "管理您的 AI 专线代理": {
     "en": "Manage your AI Dedicated Line proxies",
     "zh-hant": "管理您的 AI 專線代理",

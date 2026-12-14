@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap');
-
 :root {
   color-scheme: dark;
   --red: #f5757d;
@@ -290,6 +288,9 @@ html:not([data-theme=day]) .solutions-logo .website-logo-mark {
   transition: filter .24s ease, opacity .24s ease;
 }
 .solutions-logo-access img { opacity: .52; }
+/* Hide only the image and mask. Keep tile dimensions and keyboard targets intact. */
+html[data-defer-logos] .solutions-logo-layer:not(:focus-within) .website-logo-mark::after,
+html[data-defer-logos] .solutions-logo-layer:not(:focus-within) .website-logo-mark img { display: none; }
 .solutions-logo[data-logo-category] img { opacity: .61; }
 .solutions-logo[data-logo-front-row] img { opacity: .74; }
 .solutions-logo:is(:hover, :focus-visible) img { opacity: .85; }

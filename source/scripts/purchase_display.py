@@ -23,6 +23,23 @@ def plan_country(location):
     return COUNTRY_CODES.get(country)
 
 
+def compact_products(products):
+    """Store repeated plan fields once per product. Only the built-in snapshot uses this format."""
+    records = []
+    for product in products:
+        plans = product['plans']
+        if plans and all(plan.keys() == plans[0].keys() for plan in plans):
+            columns = {}
+            for key in plans[0]:
+                values = [plan[key] for plan in plans]
+                # The id array also gives the row count for single-plan products.
+                shared = key != 'id' and all(value == values[0] for value in values)
+                columns[key] = values[0] if shared else values
+            product = {**product, 'plans': columns}
+        records.append(json.dumps(product, ensure_ascii=False, separators=(',', ':')))
+    return '[\n  ' + ',\n  '.join(records) + '\n]'
+
+
 def build_purchase_data(root, products):
     snapshot = purchase_catalogue(root)
     stamp = datetime.fromisoformat(snapshot['checked_at_utc']).astimezone(ZoneInfo('Asia/Shanghai'))
@@ -88,7 +105,7 @@ def build_purchase_data(root, products):
     ]
     controller = root/'dist/workspace-purchase.js'
     source, count = re.subn(r'(?s) const products = \[.*?\n\];',
-                           lambda _: ' const products = '+json.dumps(result,ensure_ascii=False,indent=2)+';',
+                           lambda _: ' const products = '+compact_products(result)+';',
                            controller.read_text(), count=1)
     assert count == 1
     controller.write_text(source)

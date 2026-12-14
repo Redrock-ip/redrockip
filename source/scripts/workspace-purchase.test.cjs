@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
+const snapshot = require('../data/purchase-plans.json').products;
 
 for (const locale of ['', 'en', 'zh-hant', 'ja', 'ko', 'fr', 'de']) {
   const root = join(__dirname, '..', 'dist', locale);
@@ -9,6 +10,20 @@ for (const locale of ['', 'en', 'zh-hant', 'ja', 'ko', 'fr', 'de']) {
   const {products, readSelection} = require(join(root, 'workspace-purchase.js'));
   const {demoStore} = require(join(root, 'workspace-demo.js'));
   const lang = locale || 'zh-CN';
+
+  test(lang + ' expanded catalogue retains all plan IDs, prices, terms and availability', () => {
+    for (const [id, source] of Object.entries(snapshot)) {
+      // The published snapshot lists AI plans alongside static residential plans.
+      const plans = products.filter(p => p.id === id || (id === 'static' && p.id === 'ai'))
+        .flatMap(p => p.plans);
+      const byId = (a, b) => a[0].localeCompare(b[0]);
+      assert.deepEqual(
+        plans.map(p => [p.id, p.total, p.durationOrder, p.soldOut]).sort(byId),
+        source.map(p => [p.id, p.total, p.days * 24 || p.hours || 0, p.soldOut]).sort(byId),
+        id
+      );
+    }
+  });
 
   test(lang + ' purchase tabs match the sidebar and select the correct product', () => {
     const tabs = [...page.matchAll(/data-purchase-tab="([^"]+)"/g)].map(m => m[1]);

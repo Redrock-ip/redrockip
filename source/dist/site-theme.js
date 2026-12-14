@@ -7,6 +7,32 @@
   const nightColor = themeColor?.content;
   let toggle;
 
+  // Set this before the parser reaches the logo masks, which ignore img loading="lazy".
+  if ('IntersectionObserver' in window) {
+    root.dataset.deferLogos = '';
+    document.addEventListener('DOMContentLoaded', () => {
+      const logos = document.querySelector('[data-solutions-logo-layer]');
+      if (!logos) {
+        delete root.dataset.deferLogos;
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        delete root.dataset.deferLogos;
+        observer.disconnect();
+      }, { rootMargin: '360px 0px' });
+      observer.observe(logos);
+    }, { once: true });
+  }
+
+  // Keep the existing font families and weights, even on slow font connections.
+  const fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.media = 'print';
+  fonts.addEventListener('load', () => { fonts.media = 'all'; }, { once: true });
+  fonts.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap';
+  document.head.append(fonts);
+
   function applyTheme(theme) {
     const day = theme === 'day';
     root.dataset.theme = day ? 'day' : 'night';

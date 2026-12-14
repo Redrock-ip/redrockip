@@ -35,6 +35,14 @@ AI 专线详情页位于 `/products/ai-dedicated-line` 和 `/zh/products/ai-dedi
 
 ## 本地查看
 
+在仓库根目录运行 `python -B deploy/preview.py` 可查看[中文演示版](http://127.0.0.1:4173/?lang=zh-CN)。运行 `python -B deploy/preview.py --release` 可查看[中文发布版](http://127.0.0.1:4174/zh)。二者仅监听本机，支持无扩展名路由、Gzip 和 ETag 文件校验。
+
+运行 `python -B deploy/test_preview.py` 可逐个请求两套站点的 HTML、CSS 和 JavaScript，核对解压后内容并统计传输体积。统计范围只含代码，不含图片与外部字体。浏览器不接受 Gzip 时仍可读取原文件。
+
+正式部署时请合并 [Nginx 路由片段](deploy/nginx-routes.conf) 中静态文件的 Gzip 配置，或在托管平台启用等效压缩。上线后用浏览器网络面板核对响应头 `Content-Encoding` 和实际传输量。仅复制 `dist/` 无法更改服务器的压缩设置。
+
+也可以用 Python 的基础静态服务器直接检查文件。
+
 ```sh
 python -m http.server 8000 --directory dist
 ```
